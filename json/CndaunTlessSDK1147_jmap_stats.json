@@ -1,0 +1,48 @@
+{
+  "objects": 56238,
+  "by_type": {
+    "Package": 3859,
+    "Object": 8489,
+    "Class": 7935,
+    "Function": 30544,
+    "ScriptStruct": 3724,
+    "Enum": 1687
+  },
+  "image_base": "0x7ff68bad0000",
+  "engine_offsets": {
+    "guobject_array": "0x7ff692929ec0",
+    "gmalloc": "0x7ff6928eeb58",
+    "gnatives": "0x7ff6929285c0",
+    "process_event": "0x7ff68e331880",
+    "process_internal": "0x7ff68e331c20",
+    "fname_to_string": "0x7ff68e1301a0"
+  },
+  "function_flags": {
+    "FUNC_Static": 3952,
+    "FUNC_Public": 20861,
+    "FUNC_HasOutParms": 7339,
+    "FUNC_BlueprintCallable": 20969,
+    "FUNC_BlueprintEvent": 15360,
+    "FUNC_BlueprintPure": 5386,
+    "FUNC_Final": 12891,
+    "FUNC_UbergraphFunction": 1130,
+    "FUNC_HasDefaults": 4409,
+    "FUNC_Protected": 2957,
+    "FUNC_Event": 5476,
+    "FUNC_Net": 1059,
+    "FUNC_NetServer": 442,
+    "FUNC_NetReliable": 855,
+    "FUNC_NetMulticast": 369,
+    "FUNC_Delegate": 1405,
+    "FUNC_BlueprintCosmetic": 1061,
+    "FUNC_NetClient": 248,
+    "FUNC_Const": 3618,
+    "FUNC_Private": 1272,
+    "FUNC_BlueprintAuthorityOnly": 363,
+    "FUNC_Native": 13414,
+    "FUNC_MulticastDelegate": 796,
+    "FUNC_Exec": 230,
+    "FUNC_NetValidate": 324,
+    "FUNC_RequiredAPI": 137
+  }
+}

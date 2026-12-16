@@ -1,0 +1,10 @@
+{
+  "scan": 4244,
+  "generated": 4244,
+  "skip_have": 0,
+  "skip_nofile": 0,
+  "confirmed": 1940,
+  "assumed": 2304,
+  "new_cpp": 23,
+  "packages_touched": 1053
+}

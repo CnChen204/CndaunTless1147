@@ -1,0 +1,1878 @@
+{
+   "AcceptedQuestKeys": [
+      "Key",
+      "FText"
+   ],
+   "AccessoryLabels": [
+      "EAccessorySlot",
+      "FText"
+   ],
+   "ActionKeyCount": [
+      "EArchonAttackActionKey",
+      "int32"
+   ],
+   "ActionKeyMaxCount": [
+      "EArchonAttackActionKey",
+      "int32"
+   ],
+   "ActionMappingNameMap": [
+      "FName",
+      "FText"
+   ],
+   "ActivatedElementalDebuffs": [
+      "FName",
+      "EArchonElementType"
+   ],
+   "ActiveFacialMorphValues": [
+      "FName",
+      "float"
+   ],
+   "ActiveGameModeContentPerRound": [
+      "int32",
+      "GameModeContentList"
+   ],
+   "ActiveParticipants": [
+      "UniqueNetIdRepl",
+      "PlayerHUDDisplayItem"
+   ],
+   "ActiveScalarCurves_66_025D75BC4FDFC021CD7DDC818A1CA06F": [
+      "FName",
+      "CurveFloat"
+   ],
+   "ActiveScalarParameters_36_029D86084F7E26AB14368D8073428A18": [
+      "FName",
+      "float"
+   ],
+   "ActiveTextureParameters_53_1E9B7E754E6107955601D3990BCDC6EB": [
+      "FName",
+      "Texture2D"
+   ],
+   "ActiveVectorParameters_54_A4E915E046112F56234E6D9C0A34F942": [
+      "FName",
+      "Vector"
+   ],
+   "ActorsToIgnoreOnHitSweep": [
+      "Actor",
+      "float"
+   ],
+   "AirshipPlayerStartMap": [
+      "Controller",
+      "PlayerStart"
+   ],
+   "AllContentBindings": [
+      "Guid",
+      "MagicLeapARPinObjectIdList"
+   ],
+   "AllInfoActors": [
+      "Guid",
+      "MagicLeapARPinInfoActorBase"
+   ],
+   "AmmoConfigs": [
+      "EAmmoQuality",
+      "SpearAmmoConfig"
+   ],
+   "AnimData": [
+      "ArchonTelemetryData_AnimKey",
+      "ArchonTelemetryData_AnimData"
+   ],
+   "AoeElementToParticle": [
+      "EArchonElementType",
+      "ParticleSystem"
+   ],
+   "AppearanceData": [
+      "EArchonAppearanceKey",
+      "FName"
+   ],
+   "AppearanceEntitlementDataTables": [
+      "FName",
+      "DataTable"
+   ],
+   "AppliedEffectsMap": [
+      "int32",
+      "ArchonGameplayModifierGroup"
+   ],
+   "ArchonProjectileQueryByEQSQueryInstanceMap": [
+      "EnvQueryInstanceBlueprintWrapper",
+      "SpawnArchonProjectileQuery"
+   ],
+   "Arm-Left_56_2E4B315D42389666EEAF639C4B08FB7B": [
+      "ECharacterBodyType",
+      "float"
+   ],
+   "Arm-Right_57_6576A70E470947F38FF7848CCB24BAE0": [
+      "ECharacterBodyType",
+      "float"
+   ],
+   "ArmorTitleTexts": [
+      "EArmorType",
+      "FText"
+   ],
+   "ArmorTypeIcons": [
+      "EArmorType",
+      "Texture2D"
+   ],
+   "ArmourCutmasks": [
+      "ECharacterBodyType",
+      "Texture2D"
+   ],
+   "ArmourMeshes": [
+      "ECharacterBodyType",
+      "SkeletalMesh"
+   ],
+   "ArmsHidingShrinkingSettings": [
+      "ECharacterBodyType",
+      "ArmsHidingShrinkingSettings"
+   ],
+   "ArmsInteractionsShrinkingHeightDepthByBodyType": [
+      "ECharacterBodyType",
+      "ChestSleeveShrinkSettings"
+   ],
+   "AssignSwitcherPanels": [
+      "FName",
+      "LoadoutAssignPanel"
+   ],
+   "AttachedInstanceComponents": [
+      "SceneComponent",
+      "Transform"
+   ],
+   "AttachedMeshCapsules": [
+      "ECharacterBodyType",
+      "StaticMesh"
+   ],
+   "AttachedMeshes": [
+      "ECharacterBodyType",
+      "SkeletalMesh"
+   ],
+   "AttackMoveEntryModels": [
+      "EUIMoveAttackType",
+      "MoveEntryModels"
+   ],
+   "AttributeBlendModes": [
+      "FName",
+      "ECustomAttributeBlendType"
+   ],
+   "Attributes": [
+      "FName",
+      "ArchonAttribute"
+   ],
+   "AudioCharacterArmourMap": [
+      "AkAudioBank",
+      "FName"
+   ],
+   "BackgroundPanelsVisibility": [
+      "int32",
+      "ESlateVisibility"
+   ],
+   "BalanceMap": [
+      "FString",
+      "int32"
+   ],
+   "BehemothAreaViewModelsMap": [
+      "FName",
+      "BehemothAreaViewModel"
+   ],
+   "BehemothBreakPartOverrides": [
+      "behemoth_bodypart_type",
+      "name_int_pair"
+   ],
+   "BehemothToCinematicMarkerClass": [
+      "Class",
+      "Class"
+   ],
+   "BehemothViewModels": [
+      "ArchonBehemoth",
+      "BehemothAreaViewModel"
+   ],
+   "BehemothsAndBuffs": [
+      "ArchonBehemoth",
+      "ArchonBuff"
+   ],
+   "BindingGroups": [
+      "FName",
+      "MovieSceneObjectBindingIDs"
+   ],
+   "BindingIdToReferences": [
+      "Guid",
+      "LevelSequenceBindingReferenceArray"
+   ],
+   "BlendShapes": [
+      "EARFaceBlendShape",
+      "float"
+   ],
+   "BodyTypeData_30_65B9FF3448BE642D1D70ED98CEAA49C3": [
+      "ECharacterBodyType",
+      "SkeletalMesh"
+   ],
+   "BoneCache": [
+      "FName",
+      "bool"
+   ],
+   "BoundActorComponents": [
+      "Guid",
+      "FName"
+   ],
+   "BountiesByIdMap": [
+      "FName",
+      "Bounty"
+   ],
+   "BountyViewModels_Weekly": [
+      "int32",
+      "BountyViewModels"
+   ],
+   "BranchPrefixMap": [
+      "FString",
+      "EFeatureBranches"
+   ],
+   "BreadcrumbItemWidgetMap": [
+      "FName",
+      "BreadcrumbHUDNotificationItemWidget"
+   ],
+   "BreakEventRegistrations": [
+      "PrimitiveComponent",
+      "BreakEventCallbackWrapper"
+   ],
+   "BreakPartTables": [
+      "FString",
+      "DataTable"
+   ],
+   "BuffOverrides": [
+      "Class",
+      "buff_override_struct"
+   ],
+   "BuffsOnProc": [
+      "EArchonElementType",
+      "Class"
+   ],
+   "ButtonWidgets": [
+      "Key",
+      "Class"
+   ],
+   "Buttons": [
+      "Key",
+      "FText"
+   ],
+   "CachedAllCurrencyBalances": [
+      "FString",
+      "int32"
+   ],
+   "CachedArmourResistanceTablesByLevel": [
+      "EUpgradeableItemLevel",
+      "DataTable"
+   ],
+   "CachedCurrencyBalances": [
+      "EOnlineStorePhoenixCurrency",
+      "int32"
+   ],
+   "CachedItemLevels": [
+      "FString",
+      "EUpgradeableItemLevel"
+   ],
+   "CachedMatchmakerHuntData": [
+      "FName",
+      "MatchmakerHuntTableData"
+   ],
+   "CachedPlayerHunts": [
+      "FName",
+      "CachedPlayerHunt"
+   ],
+   "CachedPlayerIslandHuntData": [
+      "FName",
+      "IslandViewModel"
+   ],
+   "CachedTriggerProcess": [
+      "FString",
+      "int32"
+   ],
+   "CachedUnlockConditions": [
+      "Class",
+      "UnlockCondition"
+   ],
+   "CachedWeaponPowerTablesByLevel": [
+      "EUpgradeableItemLevel",
+      "DataTable"
+   ],
+   "CalcAnimState_SpeedWeight": [
+      "EArchonLocomotionState",
+      "float"
+   ],
+   "CameraPresentations": [
+      "EArchonCharacterPresentation",
+      "PaperDollCameraSettings"
+   ],
+   "Catalog": [
+      "FString",
+      "ArchonCatalogItem"
+   ],
+   "Categories": [
+      null,
+      null
+   ],
+   "CategoriesMap": [
+      null,
+      null
+   ],
+   "CategoryContainers": [
+      "ESocialCategories",
+      "VerticalBox"
+   ],
+   "CategoryInfo": [
+      "FString",
+      "InboxCategoryInfo"
+   ],
+   "CategorySubheadings": [
+      "EItemGroupType",
+      "FText"
+   ],
+   "CellDisplayInfos": [
+      "ECellType",
+      "CellDisplayInfo"
+   ],
+   "CellExchangeEquipped": [
+      "int32",
+      "w_cell_list_exchange_entry_bpw_C"
+   ],
+   "CellExtractionCosts": [
+      "EItemRarityLevelType",
+      "ItemAmountPairList"
+   ],
+   "CellTypeInfo": [
+      "ECellType",
+      "LoadoutCellInfo"
+   ],
+   "ChannelDefinitionMap": [
+      "FName",
+      "ChannelDefinition"
+   ],
+   "CharacterToRootMotionForcesMap": [
+      "Actor",
+      "int_list"
+   ],
+   "CharsAndEffects": [
+      "ArchonCharacter",
+      "ActiveGameplayEffectHandle"
+   ],
+   "CharsAndEffectsMovement": [
+      "ArchonCharacter",
+      "ActiveGameplayEffectHandle"
+   ],
+   "ChatRoomsById": [
+      "FString",
+      "SocialChatRoom"
+   ],
+   "Chest-ShrinkDepth_69_06AAAA584A8406123C9C96B52F0B2C41": [
+      "ECharacterBodyType",
+      "float"
+   ],
+   "ChestSleeveShrinkSettings": [
+      "ECharacterBodyType",
+      "ChestSleeveShrinkSettings"
+   ],
+   "ChestSleeveShrinkSettings_88_A67E8A874249294D69F94DB2117119F1": [
+      "ECharacterBodyType",
+      "ah_arms_shrinking_struct"
+   ],
+   "ChestSleevesHidingbyBodyType_23_C98B46734DBB374D3BF4B0B3D7723D51": [
+      "ECharacterBodyType",
+      "ah_arms_settings_struct"
+   ],
+   "ChestSleevesHidingbyBodyType_24_C98B46734DBB374D3BF4B0B3D7723D51": [
+      "ECharacterBodyType",
+      "ah_arms_shrinking_struct"
+   ],
+   "ClothConfigs": [
+      "FName",
+      "ClothConfigBase"
+   ],
+   "CollisionCapsules": [
+      "ECharacterBodyType",
+      "StaticMesh"
+   ],
+   "CollisionEventRegistrations": [
+      "PrimitiveComponent",
+      "ChaosHandlerSet"
+   ],
+   "CollisionOverrideHandles": [
+      "ECollisionChannel",
+      "PhxGameplayPropertyOverrideHandle"
+   ],
+   "ComboAttackInfo": [
+      "ui_combo_attacktype",
+      "ui_combo_attack_info"
+   ],
+   "ComponentRendererWarningsPerClass": [
+      "FString",
+      "FText"
+   ],
+   "ConditionTimerMap": [
+      "FString",
+      "float"
+   ],
+   "ConsideringResultRanges": [
+      "EArchonConsideringResult",
+      "Int32Range"
+   ],
+   "ConstraintDataToTargets": [
+      "int32",
+      "int32"
+   ],
+   "ConsumableSlotViewModels": [
+      "ELoadoutQuickItemSlot",
+      "LoadoutConsumableSlotViewModel"
+   ],
+   "Content": [
+      "int32",
+      "EncounteredContentList"
+   ],
+   "ContentInclusionRules": [
+      "EEncounterDifficultyOptionType",
+      "EscalationConditionalTagsList"
+   ],
+   "ContextMenuCache": [
+      "Class",
+      "ArchonContextMenu"
+   ],
+   "ControlChannelMap": [
+      "FName",
+      "ChannelMapInfo"
+   ],
+   "ControlRigBoneMapping": [
+      "FName",
+      "uint16"
+   ],
+   "ControlRigCurveMapping": [
+      "FName",
+      "uint16"
+   ],
+   "CookedComponentInstancingData": [
+      "FName",
+      "BlueprintCookedComponentInstancingData"
+   ],
+   "CoreStacksMap": [
+      "EMedalType",
+      "CoreStackInfo"
+   ],
+   "CoreTitleNameMap": [
+      "EMedalType",
+      "FText"
+   ],
+   "CoreTypeDescriptionMap": [
+      "EMedalType",
+      "FText"
+   ],
+   "CoreTypeIconMap": [
+      "EMedalType",
+      "Texture2D"
+   ],
+   "CoreTypeNameMap": [
+      "EMedalType",
+      "FText"
+   ],
+   "CrCToNameLookup": [
+      "uint32",
+      "FString"
+   ],
+   "CraftingFOV": [
+      "EEquipmentVendorType",
+      "float"
+   ],
+   "CraftingItemWidgetClasses": [
+      "EEquipmentVendorType",
+      "Class"
+   ],
+   "CurrencyDisplayInfo": [
+      "EOnlineStorePhoenixCurrency",
+      "CurrencyDisplayInfo"
+   ],
+   "CurrentGCScreenOverrideCounts": [
+      "EUIMajorScreen",
+      "int32"
+   ],
+   "CurrentLookAtPerBoneAlpha": [
+      "FString",
+      "float"
+   ],
+   "CurrentStageElementalHealthData": [
+      "EArchonElementType",
+      "int32"
+   ],
+   "CurrentStageTimeSinceLastHit": [
+      "EArchonElementType",
+      "float"
+   ],
+   "CustomLODMapping": [
+      "FName",
+      "LODMappingData"
+   ],
+   "DPBarrelAudioBankLoadingDict": [
+      "FString",
+      "AkAudioBank"
+   ],
+   "DPWeaponPartAudioBankLoadingDict": [
+      "FString",
+      "AkAudioBank"
+   ],
+   "DataSources": [
+      "FName",
+      "Object"
+   ],
+   "DebuffsOnProc": [
+      "EArchonElementType",
+      "Class"
+   ],
+   "DecreasePerHit": [
+      "EArchonSkyfishRarity",
+      "float"
+   ],
+   "DefaultLookAtPerBoneAlpha": [
+      "FString",
+      "float"
+   ],
+   "DirectChannelsByTargetUser": [
+      "SocialUser",
+      "SocialPrivateMessageChannel"
+   ],
+   "DirectorInstances": [
+      "MovieSceneSequenceID",
+      "Object"
+   ],
+   "DisplayNameMap": [
+      "FName",
+      "FText"
+   ],
+   "DyeConfigurations": [
+      "ELoadoutItemSlotType",
+      "DyeVariant"
+   ],
+   "DynamicFields": [
+      "FString",
+      "FString"
+   ],
+   "EQSQueryByOwnerObject": [
+      "Object",
+      "EnvQueryInstanceBlueprintWrapper"
+   ],
+   "ElementToAudio": [
+      "EArchonElementType",
+      "FString"
+   ],
+   "ElementToParticle": [
+      "EArchonElementType",
+      "ParticleSystem"
+   ],
+   "ElementToParticles": [
+      "EArchonElementType",
+      "ParticleSystem"
+   ],
+   "ElementToSuperParticle": [
+      "EArchonElementType",
+      "ParticleSystem"
+   ],
+   "ElementTypeDisplayInfos": [
+      "EArchonElementType",
+      "ElementTypeDisplayInfo"
+   ],
+   "ElementTypeTextures": [
+      "EArchonElementType",
+      "Texture2D"
+   ],
+   "ElementalDamageSpec": [
+      "EArchonElementType",
+      "GameplayEffectSpecHandle"
+   ],
+   "ElementalHealthStageData_Native": [
+      "EArchonElementType",
+      "ElementalStageData"
+   ],
+   "ElementalHealthState": [
+      "EArchonElementType",
+      "bool"
+   ],
+   "ElementalMaxHealthSpec": [
+      "EArchonElementType",
+      "GameplayEffectSpecHandle"
+   ],
+   "ElementalToNames": [
+      "EArchonElementType",
+      "FName"
+   ],
+   "Elements_34_A3C8E04F48E0659FF1B273A45487B9A0": [
+      "EArchonElementType",
+      "emitter_options_array_struct"
+   ],
+   "EncounterAreaPhaseViewModels": [
+      "GameplayTag",
+      "EncounterAreaPhaseViewModel"
+   ],
+   "EncounterAreaViewModelsIDMap": [
+      "Guid",
+      "EncounterAreaViewModel"
+   ],
+   "EncounterContentOptions": [
+      "EEncounterDifficultyOptionType",
+      "EncounterDifficultyOptionList"
+   ],
+   "EncounterParticipantIDMap": [
+      "Guid",
+      "EncounterParticipationData"
+   ],
+   "EncounteredContentCache": [
+      "EEncounteredContentType",
+      "EncounteredContentList"
+   ],
+   "EndOfMissionDurationMap": [
+      "EndOfMatch_GameType",
+      "int32"
+   ],
+   "EntitlementTagTitlesMap": [
+      "FString",
+      "FText"
+   ],
+   "EntityComponentFields": [
+      "int32",
+      "MovieSceneEntityComponentField"
+   ],
+   "Entries": [
+      "FName",
+      "CustomizedToolMenuEntry"
+   ],
+   "EntryOrder": [
+      "FName",
+      "CustomizedToolMenuNameArray"
+   ],
+   "EqsContextMap": [
+      "FName",
+      "eqs_context_item"
+   ],
+   "EquipedResistSummary": [
+      "EArmorType",
+      "ResistSummary"
+   ],
+   "EquipmentCatalogItemMap": [
+      "FName",
+      "EquipmentCatalogItem"
+   ],
+   "EquippedCells": [
+      "ELoadoutItemSlotType",
+      "EquippedCellDataNest"
+   ],
+   "EquippedItemLevels": [
+      "ELoadoutItemSlotType",
+      "EUpgradeableItemLevel"
+   ],
+   "EquippedItemParts": [
+      "ELoadoutItemSlotType",
+      "EquippedWeaponPartDataNest"
+   ],
+   "EquippingVisibilityBlocker": [
+      "EArmorType",
+      "bool"
+   ],
+   "ErrorMessageMap": [
+      null,
+      null
+   ],
+   "EscalationTalentTypeTuning": [
+      "EEscalationTalentType",
+      "EscalationTalentTypeTuning"
+   ],
+   "EventToIndex": [
+      "FName",
+      "int32"
+   ],
+   "ExchangeSlotsMap": [
+      "int32",
+      "cell_exchange_slot_data"
+   ],
+   "ExpansionStates": [
+      "FString",
+      "MovieSceneExpansionState"
+   ],
+   "ExperienceTracksByType": [
+      "EExperienceType",
+      "DataTableRowHandle"
+   ],
+   "ExpiredPooledShakesMap": [
+      "Class",
+      "PooledCameraShakes"
+   ],
+   "FailureTextMap": [
+      "EIslandContentType",
+      "FText"
+   ],
+   "FixedItemActions": [
+      "uint32",
+      "ItemBehavior_Individual"
+   ],
+   "ForwardSettingMap": [
+      "FName",
+      "ShaderPlatformQualitySettings"
+   ],
+   "FrostbiteReductionTracking": [
+      "FString",
+      "float"
+   ],
+   "FunctionSpecifiers": [
+      "FName",
+      "FName"
+   ],
+   "GUIDByRequestOwner": [
+      "Object",
+      "Guid"
+   ],
+   "GameActivities": [
+      "FName",
+      "GameActivity"
+   ],
+   "GameStatesForBanks": [
+      "FName",
+      "int32"
+   ],
+   "GameplayAttributeValues": [
+      "FName",
+      "float"
+   ],
+   "GameplayEffectOverrides": [
+      "Class",
+      "ge_override_struct"
+   ],
+   "GearSetMap": [
+      "FName",
+      "DebugGearViewModel_GearSet"
+   ],
+   "GenericActionOverrides": [
+      "behemoth_generic_action_type",
+      "montage_list"
+   ],
+   "GizmoBuilders": [
+      "FString",
+      "InteractiveGizmoBuilder"
+   ],
+   "GliderSpecLookup": [
+      "FName",
+      "ArchonGliderSpec"
+   ],
+   "GraphAssetPlayerInformation": [
+      "FName",
+      "GraphAssetPlayerInformation"
+   ],
+   "GraphBlendOptions": [
+      "FName",
+      "AnimGraphBlendOptions"
+   ],
+   "GraphNameAssetPlayers": [
+      "FName",
+      "GraphAssetPlayerInformation"
+   ],
+   "GroupChannels": [
+      "UniqueNetIdRepl",
+      "SocialGroupChannel"
+   ],
+   "HACK_PerPlayerSeasonalPowerStacks": [
+      "PlayerController",
+      "int32"
+   ],
+   "HLODActors": [
+      "HLODProxyDesc",
+      "HLODProxyMesh"
+   ],
+   "HUDOverrideRequiredFeatureFlags": [
+      "Class",
+      "bool"
+   ],
+   "HandIKOffset": [
+      "FName",
+      "Vector"
+   ],
+   "HardwareCursors": [
+      "EMouseCursor",
+      "HardwareCursorReference"
+   ],
+   "HatMeshes": [
+      "ECharacterBodyType",
+      "SkeletalMesh"
+   ],
+   "HelmHidingbyBodyType_26_C98B46734DBB374D3BF4B0B3D7723D51": [
+      "ECharacterBodyType",
+      "ah_helm_struct"
+   ],
+   "HelmShrinkDepth_145_BEB7A51247B0E653D2B4A7A15617A852": [
+      "float",
+      "float"
+   ],
+   "HelmShrinkHeight_146_978705F94103226E47E773ABDC0C2EE7": [
+      "float",
+      "float"
+   ],
+   "HiddenStateMap": [
+      "SceneComponent",
+      "bool"
+   ],
+   "HidingandShrinkingSides_34_C98B46734DBB374D3BF4B0B3D7723D51": [
+      "ah_sides_enum",
+      "ah_hiding_shrinking_struct"
+   ],
+   "HidingandShrinkingbyBodyType_35_C98B46734DBB374D3BF4B0B3D7723D51": [
+      "ECharacterBodyType",
+      "ah_side_struct"
+   ],
+   "Hierarchies": [
+      "int32",
+      "MovieSceneSequenceHierarchy"
+   ],
+   "Hierarchy": [
+      "MovieSceneSequenceID",
+      "MovieSceneSequenceHierarchyNode"
+   ],
+   "Highlighters": [
+      "EUIInputType",
+      "Material"
+   ],
+   "HitForceFeedback": [
+      "GameplayTag",
+      "ForceFeedbackEffect"
+   ],
+   "HitImpactVFX": [
+      "EArchonElementType",
+      "ParticleSystem"
+   ],
+   "HuntTables": [
+      "EArenaDifficulty",
+      "DataTable"
+   ],
+   "IceChunks": [
+      "ParticleSystemComponent",
+      "Vector"
+   ],
+   "IconsMap": [
+      "EEquipmentCategory",
+      "Texture2D"
+   ],
+   "Identifiers": [
+      "FName",
+      "FName"
+   ],
+   "ImageColorIndicatorColors": [
+      "ESocialUserStatus",
+      "LinearColor"
+   ],
+   "ImpostersStaticMeshComponents": [
+      "MaterialInterface",
+      "InstancedStaticMeshComponent"
+   ],
+   "InactiveScalarParameters_50_C2874D7440BFF89CD73327A0C7183767": [
+      "FName",
+      "float"
+   ],
+   "InactiveTextureParameters_52_AB11B58B4181BBA7AFCD009B95497527": [
+      "FName",
+      "Texture2D"
+   ],
+   "InactiveVectorParameters_51_15747ECE4E04B7E6C2886286978A4AA4": [
+      "FName",
+      "Vector"
+   ],
+   "IncreasePerMiss": [
+      "EArchonSkyfishRarity",
+      "float"
+   ],
+   "IndexMap": [
+      "EWeaponRole",
+      "EWeaponAttachmentSockets"
+   ],
+   "InfoDataModelMap": [
+      null,
+      null
+   ],
+   "InputConfigurations": [
+      "EArchonPlayerInputConfiguration",
+      "ArchonInputConfigurationDataAsset"
+   ],
+   "InputKeyTextBlockMap": [
+      "Key",
+      "TextBlock"
+   ],
+   "InputLastPressedTimeMap": [
+      "quest_button_input_types_enum",
+      "float"
+   ],
+   "InputMapping": [
+      "FName",
+      "FName"
+   ],
+   "InputProperties": [
+      "FName",
+      "CachedPropertyPath"
+   ],
+   "InputToCurveMappingUIDs": [
+      "FName",
+      "uint16"
+   ],
+   "InstanceIdCrCMap": [
+      "uint32",
+      "FString"
+   ],
+   "IntToStr": [
+      "int32",
+      "FString"
+   ],
+   "InteractionDataOverrides": [
+      "EInteractionTypes",
+      "InteractionUIData"
+   ],
+   "IslandExploreMusicStates": [
+      "FName",
+      "FName"
+   ],
+   "IslandPlayerStartMap": [
+      "Controller",
+      "PlayerStart"
+   ],
+   "ItemTypeNames": [
+      "EItemGroupType",
+      "FText"
+   ],
+   "ItemsByInstanceIdCache": [
+      "FString",
+      "ArchonInventoryItem"
+   ],
+   "KeyToIndex": [
+      "RigElementKey",
+      "int32"
+   ],
+   "LArmourHidingMap": [
+      "EArmorType",
+      "EArmorType"
+   ],
+   "LHairCutmaskMap": [
+      "SkeletalMesh",
+      "Texture2D"
+   ],
+   "LODToFrameSkipMap": [
+      "int32",
+      "int32"
+   ],
+   "LSkinHidingMap": [
+      "EArmorType",
+      "EArmorType"
+   ],
+   "L_ActiveMorphs": [
+      "FName",
+      "float"
+   ],
+   "LastHitTimePerActor": [
+      "Actor",
+      "float"
+   ],
+   "LastSelectedItems": [
+      null,
+      null
+   ],
+   "LeftArm-ChestShrinkDepth_112_7DBFEC854308F8C7308358A11E5E48F1": [
+      "float",
+      "float"
+   ],
+   "LeftArm-ChestShrinkHeight_117_4362FFB14E886B9FC31803AD34ED96DB": [
+      "float",
+      "float"
+   ],
+   "LeftArm-HeightDepth_132_7DBFEC854308F8C7308358A11E5E48F1": [
+      "float",
+      "float"
+   ],
+   "LeftArmHeightDepth": [
+      "float",
+      "float"
+   ],
+   "LeftArmHidingShrinking": [
+      "float",
+      "float"
+   ],
+   "LegsHidingbyBodyType_26_C98B46734DBB374D3BF4B0B3D7723D51": [
+      "ECharacterBodyType",
+      "ah_legs_settings_struct"
+   ],
+   "LevelPagedWidgets": [
+      "int32",
+      "LevelWidgets"
+   ],
+   "LinkedSlayersStatusIcons": [
+      "ELinkInviteStatus",
+      "Texture2D"
+   ],
+   "LoadedBountyItems": [
+      "BountyItemWidget",
+      "bool"
+   ],
+   "LocalHatMeshes": [
+      "ECharacterBodyType",
+      "SkeletalMesh"
+   ],
+   "LocaleToOverlaysMap": [
+      "FString",
+      "BasicOverlays"
+   ],
+   "LocalizedStrings": [
+      "FString",
+      "FString"
+   ],
+   "LocoLean_TimeConstantValues": [
+      "EArchonLocomotionState",
+      "float"
+   ],
+   "LongTimeFormats": [
+      "ETimeFormatTypes",
+      "FText"
+   ],
+   "LookAtAlpha": [
+      "FString",
+      "float"
+   ],
+   "LookAtAlphaOverride_46_41A47AD2469E0184C3DBBE840E316F70": [
+      "FString",
+      "float"
+   ],
+   "LookAts": [
+      "FString",
+      "float"
+   ],
+   "LootActor": [
+      "Actor",
+      "glider_loot_actor_C"
+   ],
+   "LootDropsAllowedByPlayer": [
+      "PlayerState",
+      "name_int_map"
+   ],
+   "Magnitudes": [
+      "FName",
+      "float"
+   ],
+   "ManagedRenderTargets": [
+      "uint64",
+      "TextureRenderTarget2DArray"
+   ],
+   "Map": [
+      null,
+      null
+   ],
+   "MapSheenToMaterialParameterName": [
+      "EArmourDyeSurfaceType",
+      "FName"
+   ],
+   "MarkerCountByGroup": [
+      "FName",
+      "int32"
+   ],
+   "MarkerQuestSprites": [
+      "EMarkerQuestStatus",
+      "MaterialInterface"
+   ],
+   "MasteryCardsByObjectId": [
+      "FString",
+      "MasteryCard"
+   ],
+   "MasteryCardsByObjectiveId": [
+      "FString",
+      "MasteryCard"
+   ],
+   "MasteryCardsMap": [
+      "FString",
+      "MasteryCard"
+   ],
+   "Materials_93_D2F35D354AF3183761908ABF580CDB00": [
+      "vfx_components",
+      "MaterialInstance"
+   ],
+   "MaxProgression": [
+      "FName",
+      "int32"
+   ],
+   "MedalTypeColours": [
+      "EMedalType",
+      "LinearColor"
+   ],
+   "Meshes": [
+      "ECharacterBodyType",
+      "SkeletalMesh"
+   ],
+   "MetaData": [
+      "FName",
+      "FString"
+   ],
+   "MinDeflectionAnglesByPlayerState": [
+      "EPlayerStatesDefault",
+      "float"
+   ],
+   "ModeDescriptions": [
+      "EFrostfallSnowballMode",
+      "FText"
+   ],
+   "ModeTitles": [
+      "EFrostfallSnowballMode",
+      "FText"
+   ],
+   "MonsterPartCache": [
+      "FName",
+      "ActorComponent"
+   ],
+   "MontageOverrides": [
+      "AnimMontage",
+      "AnimMontage"
+   ],
+   "MontageToPlayerLocationFalloffAmount": [
+      "AnimMontage",
+      "float"
+   ],
+   "NPCVendors": [
+      "EEquipmentVendor",
+      "EquipmentVendorDisplayInfo"
+   ],
+   "NameIntMap_4_D7D8CC524D35DB0F99A9929F14606305": [
+      "FName",
+      "int32"
+   ],
+   "NameMap": [
+      "FName",
+      "int32"
+   ],
+   "NameToIndexMapping": [
+      "FName",
+      "int32"
+   ],
+   "NetworkFailureMessages": [
+      "ENetworkFailure",
+      "FText"
+   ],
+   "NewHuntTables": [
+      "EArenaDifficulty",
+      "DataTable"
+   ],
+   "NodeActors": [
+      "FName",
+      "PlayerJourneyNodeActor"
+   ],
+   "NodeConnectionMaterials": [
+      "EPlayerJourneyNodeStatus",
+      "MaterialInterface"
+   ],
+   "NodeConnections": [
+      "FName",
+      "PlayerJourneyNodeConnection"
+   ],
+   "NodeNameToIndexMapping": [
+      "FName",
+      "int32"
+   ],
+   "NodePlacements": [
+      "FName",
+      "PlayerJourneyNodePlacement"
+   ],
+   "NodeTypes": [
+      "EPlayerJourneyNodeType",
+      "Class"
+   ],
+   "NotifyData": [
+      "AnimNotifyState",
+      "Object"
+   ],
+   "NumHitsPerActor": [
+      "Actor",
+      "int32"
+   ],
+   "ObjectivesById": [
+      "FString",
+      "Objective"
+   ],
+   "OnExplodeActionList": [
+      "EProjectileExplodeType",
+      "ProjectileActionExplodeList"
+   ],
+   "OnHitActionList": [
+      "EProjectileExplodeType",
+      "ProjectileActionHitList"
+   ],
+   "OrderedSavedPoseIndicesMap": [
+      "FName",
+      "CachedPoseIndices"
+   ],
+   "OrigMatMap": [
+      "vfx_components",
+      "material_array_struct"
+   ],
+   "OrigWpnMatMap": [
+      "EWeaponRole",
+      "material_array_struct"
+   ],
+   "OstianRepeaterWeaponParts": [
+      "EWeaponPartType",
+      "ArchonInventoryItem_WeaponPart"
+   ],
+   "OstianRepeaterWeaponPartsData": [
+      "EWeaponPartType",
+      "PlayerLoadoutWeaponData"
+   ],
+   "OutputMapping": [
+      "FName",
+      "FName"
+   ],
+   "OutputProperties": [
+      "FName",
+      "CachedPropertyPath"
+   ],
+   "OutstandingHits_Server": [
+      "Guid",
+      "PendingHitEntry_Server"
+   ],
+   "PairedAnimationData": [
+      null,
+      null
+   ],
+   "ParameterMap_DangerBorder": [
+      "FName",
+      "DangerMaterialParameterArray"
+   ],
+   "ParameterMap_DangerFill": [
+      "FName",
+      "DangerMaterialParameterArray"
+   ],
+   "ParameterMap_DangerHigh": [
+      "FName",
+      "DangerMaterialParameterArray"
+   ],
+   "ParameterMap_DangerPulse": [
+      "FName",
+      "DangerMaterialParameterArray"
+   ],
+   "ParametersNameMap": [
+      "FName",
+      "int32"
+   ],
+   "PartAndNumHits": [
+      "monster_part_ability_actor_bp_C",
+      "int32"
+   ],
+   "PartAndRepresentativeHit": [
+      "monster_part_ability_actor_bp_C",
+      "HitResult"
+   ],
+   "PartBoneMap": [
+      "FName",
+      "monsterpart_bpc_C"
+   ],
+   "PartComboAttackInfo": [
+      "ui_combo_attacktype",
+      "ui_combo_attack_info"
+   ],
+   "PartResistMultipliers": [
+      "Guid",
+      "part_resist_multiplier"
+   ],
+   "PartTypeToButtonMap": [
+      "EWeaponPartType",
+      "WeaponCustomizationPartButton"
+   ],
+   "ParticipationScoreForLoot": [
+      "int32",
+      "DataTableRowHandle"
+   ],
+   "ParticlesAndVariance": [
+      "ParticleSystemComponent",
+      "float"
+   ],
+   "PartyMembersById": [
+      "UniqueNetIdRepl",
+      "PartyMember"
+   ],
+   "PartyStatusTextColors": [
+      "ESocialUserStatus",
+      "SlateColor"
+   ],
+   "PendingFrustration": [
+      "EBehemothFrustrationReason",
+      "TargetPendingFrustration"
+   ],
+   "PerBranchSettings": [
+      "EFeatureBranches",
+      "bool"
+   ],
+   "PerConfigurationSettings": [
+      "ENativeBuildConfiguration",
+      "bool"
+   ],
+   "PerEnvironmentSettings": [
+      "FName",
+      "bool"
+   ],
+   "PerInstigatorAccumulatedDamage": [
+      "Controller",
+      "float"
+   ],
+   "PercentChanceModifiersIfTargetMetaTagsExist_13_3F450EF84DEBF1D6AF18A29779241BF1": [
+      "GameplayTag",
+      "float"
+   ],
+   "PhaseData": [
+      null,
+      null
+   ],
+   "PhysicsAssetMap": [
+      "EWeaponRole",
+      "PhysicsAsset"
+   ],
+   "PhysicsBodyNameMap": [
+      "EWeaponRole",
+      "WeaponPhysicsBodyData"
+   ],
+   "PlatformIconMappings": [
+      "FString",
+      "PlatformImages"
+   ],
+   "PlatformSettings": [
+      "FName",
+      "MoviePlatformSettings"
+   ],
+   "PlatformUserFacingNames": [
+      "FString",
+      "FText"
+   ],
+   "PlayerConnectionInfoCache": [
+      "FString",
+      "PlayerConnectionInfo"
+   ],
+   "PossessedObjects": [
+      "FString",
+      "LevelSequenceObject"
+   ],
+   "PrerolledLootRequests": [
+      "Guid",
+      "shiny_loot_infos"
+   ],
+   "PrestigeStoreTagsToDescriptionMap": [
+      "FString",
+      "FText"
+   ],
+   "PrimaryWeaponSheathedAttachmentSocketMap": [
+      "weapon_type_enum",
+      "FName"
+   ],
+   "ProjectileElementToParticle": [
+      "EArchonElementType",
+      "ParticleSystem"
+   ],
+   "PropertyMetaData": [
+      "FName",
+      "FString"
+   ],
+   "PropertySetterParameterDefaults": [
+      "FString",
+      "FString"
+   ],
+   "PylonsAndDynamicHeals": [
+      "Actor",
+      "float"
+   ],
+   "PylonsAndTotalHeals": [
+      "Actor",
+      "float"
+   ],
+   "QuestMarkerTextures": [
+      "EMarkerQuestStatus",
+      "Texture2D"
+   ],
+   "QuestStatusMarkers": [
+      "EMarkerQuestStatus",
+      "Class"
+   ],
+   "RarityColours": [
+      "EItemRarityLevelType",
+      "LinearColor"
+   ],
+   "ReadOnlyChannelsByDisplayName": [
+      "FString",
+      "SocialReadOnlyChatChannel"
+   ],
+   "RelatedActors": [
+      "FName",
+      "Actor"
+   ],
+   "RelicUpgrades": [
+      "FName",
+      "int32"
+   ],
+   "RequestGUIDByProjectile": [
+      "ArchonProjectile",
+      "Guid"
+   ],
+   "RequiredFeatureFlags": [
+      "Class",
+      "bool"
+   ],
+   "ResultCount": [
+      "EEncounterGenerationResultType",
+      "int32"
+   ],
+   "RewardsMap": [
+      "EUIMasteryCategories",
+      "MasteryRewardItemViewModels"
+   ],
+   "RightArm-ChestShrinkDepth_118_35ED3EFB402D4657A24389BC58AB9FB7": [
+      "float",
+      "float"
+   ],
+   "RightArm-ChestShrinkHeight_119_F04225984F1DA310314668A532F8B7D3": [
+      "float",
+      "float"
+   ],
+   "RightArm-HeightDepth_131_35ED3EFB402D4657A24389BC58AB9FB7": [
+      "float",
+      "float"
+   ],
+   "RightArmHeightDepth": [
+      "float",
+      "float"
+   ],
+   "RightArmHidingShrinking": [
+      "float",
+      "float"
+   ],
+   "RoleMontages": [
+      "EWeaponRole",
+      "AnimMontage"
+   ],
+   "RollbackNetStartupActors": [
+      "FString",
+      "RollbackNetStartupActorInfo"
+   ],
+   "RowsRuntimeData": [
+      "FName",
+      "DialogTableRowRuntimeData"
+   ],
+   "RuntimeMapDataList": [
+      "FName",
+      "PlayerJourneyMapRuntimeData"
+   ],
+   "RuntimeNodeMap": [
+      "FName",
+      "PlayerJourneyNode"
+   ],
+   "ScalarParameterValues": [
+      "FName",
+      "float"
+   ],
+   "ScreenInfoMap": [
+      "EUIMajorScreen",
+      "ScreenInfo"
+   ],
+   "SecondaryWeaponSheathedAttachmentSocketMap": [
+      "weapon_type_enum",
+      "FName"
+   ],
+   "Sections": [
+      "FName",
+      "CustomizedToolMenuSection"
+   ],
+   "SheatheStateAttachmentMap": [
+      "EWeaponSheatheState",
+      "WeaponRoleAttachmentIndexMap"
+   ],
+   "ShieldParameters": [
+      "FName",
+      "shield_parameters"
+   ],
+   "ShootingLookAtAlpha": [
+      "FString",
+      "float"
+   ],
+   "ShortTimeFormats": [
+      "ETimeFormatTypes",
+      "FText"
+   ],
+   "SkyfishSpawnChances": [
+      "EArchonSkyfishRarity",
+      "float"
+   ],
+   "SocialInterationDisplayNamesMap": [
+      "FString",
+      "FText"
+   ],
+   "SoftwareCursors": [
+      "EMouseCursor",
+      "SoftClassPath"
+   ],
+   "SourceItems": [
+      "FName",
+      "NodeItem"
+   ],
+   "SourceToTarget": [
+      "FName",
+      "FName"
+   ],
+   "Sources": [
+      "FString",
+      "uint32"
+   ],
+   "SpawnPools": [
+      "FName",
+      "int32"
+   ],
+   "SpawnedCloseToProcEmitters": [
+      "EArchonElementType",
+      "ParticleSystemComponent"
+   ],
+   "SpawnedProjectilesByGUID": [
+      "Guid",
+      "SpawnedProjectileList"
+   ],
+   "Spawners": [
+      "FName",
+      "ProjectileSpawnerDataStruct"
+   ],
+   "SpecificProjectileBuffOverrides": [
+      "Class",
+      "buff_override_struct"
+   ],
+   "SpecificTracking": [
+      "FName",
+      "GameplayTag"
+   ],
+   "StageData_39_AFE8350C40F4FF7405B8138071E0391B": [
+      "EArchonElementType",
+      "elemental_health_init_updated_data"
+   ],
+   "StarBonus": [
+      "int32",
+      "float"
+   ],
+   "StartingPlayerProgress": [
+      "FString",
+      "PlayerProgress"
+   ],
+   "StaticSwitchParameters": [
+      "FName",
+      "bool"
+   ],
+   "StatusAvailabilityTime": [
+      "GameplayTag",
+      "float"
+   ],
+   "StrToStr": [
+      "FString",
+      "FString"
+   ],
+   "StrToStruct": [
+      "FString",
+      "StructSerializerBuiltinTestStruct"
+   ],
+   "StrToVec": [
+      "FString",
+      "Vector"
+   ],
+   "StringTables": [
+      "FName",
+      "StringTableDefinition"
+   ],
+   "SubSectionRanges": [
+      "Guid",
+      "MovieSceneFrameRange"
+   ],
+   "SubSequences": [
+      "MovieSceneSequenceID",
+      "MovieSceneSubSequenceData"
+   ],
+   "SurveyOptions": [
+      "FString",
+      "FText"
+   ],
+   "TabButtonClassOverrides": [
+      "EEquipmentVendorType",
+      "Class"
+   ],
+   "TabsIcons": [
+      "EQuickWheelPanelType",
+      "Texture2D"
+   ],
+   "TargetItems": [
+      "FName",
+      "NodeItem"
+   ],
+   "TargetLocationTextMap": [
+      "EBehemothLocation",
+      "FText"
+   ],
+   "TargetThreatMap": [
+      "Actor",
+      "threat_details"
+   ],
+   "TextureParameterValues": [
+      "FName",
+      "Texture"
+   ],
+   "TicketModifiers": [
+      "Guid",
+      "ticket_modifier"
+   ],
+   "TicketRequesterMap": [
+      "Actor",
+      "ticket_requester_info"
+   ],
+   "TimeLimitIncreaseEvents": [
+      "EGauntletTimerEvent",
+      "float"
+   ],
+   "TokenMap_Gamepad": [
+      "FName",
+      "FText"
+   ],
+   "TokenMap_Keyboard": [
+      "FName",
+      "FText"
+   ],
+   "TokenMap_PS4": [
+      "FName",
+      "FText"
+   ],
+   "ToolBuilders": [
+      "FString",
+      "InteractiveToolBuilder"
+   ],
+   "TrackMap": [
+      "FName",
+      "int32"
+   ],
+   "TrackSignatureToTrackIdentifier": [
+      "Guid",
+      "MovieSceneTrackIdentifier"
+   ],
+   "TrackTemplateFields": [
+      "int32",
+      "MovieSceneEvaluationField"
+   ],
+   "TrackTemplates": [
+      "int32",
+      "MovieSceneEvaluationTemplate"
+   ],
+   "TrackTimer": [
+      "Actor",
+      "TimerHandle"
+   ],
+   "TrackToBufferIndex": [
+      "int32",
+      "int32"
+   ],
+   "TrackedEvents": [
+      "FString",
+      "TrackedCategory"
+   ],
+   "TrackedUnlocks": [
+      "FName",
+      "TrackedUnlockViewModel"
+   ],
+   "Tracks": [
+      "MovieSceneTrackIdentifier",
+      "MovieSceneEvaluationTrack"
+   ],
+   "TranslationNameToIndexMap": [
+      "FName",
+      "GameplayCueTranslatorNodeIndex"
+   ],
+   "TransmogCatalogIds": [
+      "ELoadoutItemSlotType",
+      "DataTableRowHandle"
+   ],
+   "TransmogTypeNames": [
+      "EItemGroupType",
+      "FText"
+   ],
+   "UIWeaponDataModelMap": [
+      "EWeaponType",
+      "UIWeaponDataModel"
+   ],
+   "UnfilteredMontageAnimNotifies": [
+      "FName",
+      "AnimNotifyArray"
+   ],
+   "UnlockConditions": [
+      "Class",
+      "UnlockCondition"
+   ],
+   "UserParameterRedirects": [
+      "NiagaraVariable",
+      "NiagaraVariable"
+   ],
+   "UserSetTransforms": [
+      "EArchonWidgetTransformOverride",
+      "WidgetTransform"
+   ],
+   "VFX": [
+      "FName",
+      "element_emitter_struct"
+   ],
+   "VFX By Tag": [
+      "GameplayTag",
+      "vfx_states"
+   ],
+   "VFX By Tag_DebugOnly": [
+      "GameplayTag",
+      "vfx_states"
+   ],
+   "VFXOnCloseToProc": [
+      "EArchonElementType",
+      "ParticleSystem"
+   ],
+   "Values": [
+      "FString",
+      "bool"
+   ],
+   "VectorParameterValues": [
+      "FName",
+      "LinearColor"
+   ],
+   "Waist_79_F824712C4542B89F6B29668D27654734": [
+      "ECharacterBodyType",
+      "float"
+   ],
+   "WeaponAnimBPs": [
+      "EWeaponRole",
+      "Class"
+   ],
+   "WeaponCategoryIndexMap": [
+      "EWeaponType",
+      "int32"
+   ],
+   "WeaponItemTypeNames": [
+      "EWeaponPartType",
+      "ItemDisplayInfo"
+   ],
+   "WeaponMeshMapping": [
+      "EWeaponRole",
+      "SkeletalMeshComponent"
+   ],
+   "WeaponOverrideMaterialsMapping": [
+      "EWeaponRole",
+      "WeaponOverrideMaterialData"
+   ],
+   "WeaponPowerBuffNodes": [
+      "EWeaponType",
+      "PlayerJourneyNodePowerBonusArrayStruct"
+   ],
+   "WeaponSlayerLevelInfos": [
+      "EWeaponType",
+      "WeaponSlayerLevelInfo"
+   ],
+   "WeaponSpecificTuning": [
+      "EWeaponType",
+      "legendary_weapon_part_tuning"
+   ],
+   "WeaponSubMeshes": [
+      "EWeaponRole",
+      "SkeletalMesh"
+   ],
+   "WeaponSubmeshMap": [
+      "EWeaponRole",
+      "SkeletalMeshComponent"
+   ],
+   "WeaponTabTypes": [
+      "ELeaderboardWeaponType",
+      "Texture2D"
+   ],
+   "WeaponTypeIcons": [
+      "EWeaponType",
+      "Texture2D"
+   ],
+   "WeaponTypeViewModels": [
+      "EWeaponType",
+      "WeaponCustomizationWeaponTypeViewModel"
+   ],
+   "WeaponTypes": [
+      "EWeaponType",
+      "Texture2D"
+   ],
+   "WeaponsClassCanPrestige": [
+      "EExperienceType",
+      "PrestigeWeaponViewModel"
+   ],
+   "WebToRichTextLineBreakMapping": [
+      "FString",
+      "FString"
+   ],
+   "WebToRichTextStyleMapping": [
+      "FString",
+      "FString"
+   ],
+   "WeightMaps": [
+      "uint32",
+      "PointWeightMap"
+   ],
+   "WeightmapLayerAllocationBlend": [
+      "LandscapeLayerInfoObject",
+      "bool"
+   ],
+   "WeightmapUsageMap": [
+      "Texture2D",
+      "LandscapeWeightmapUsage"
+   ],
+   "WorldParticleSystemPools": [
+      null,
+      null
+   ],
+   "XPModifiers": [
+      "GameplayTag",
+      "float"
+   ],
+   "armour_id_per_slot_60_79A9BB3345B1F0F9345880B5528F6062": [
+      "EArmorType",
+      "FString"
+   ],
+   "hair_cutmask_map": [
+      "SkeletalMesh",
+      "Texture2D"
+   ],
+   "material_list": [
+      "landscape_decals_enum",
+      "MaterialInstance"
+   ],
+   "seasonal shiny mesh": [
+      "Class",
+      "StaticMesh"
+   ],
+   "vfx_chest_back_offset_body_type": [
+      "ECharacterBodyType",
+      "Transform"
+   ],
+   "vfx_chest_front_offset_body_type": [
+      "ECharacterBodyType",
+      "Transform"
+   ],
+   "vfx_helm_offset_body_type": [
+      "ECharacterBodyType",
+      "Transform"
+   ],
+   "vfx_l_forearm_offset_body_type": [
+      "ECharacterBodyType",
+      "Transform"
+   ],
+   "vfx_l_leg_offset_body_type": [
+      "ECharacterBodyType",
+      "Transform"
+   ],
+   "vfx_l_upperarm_offset_body_type": [
+      "ECharacterBodyType",
+      "Transform"
+   ],
+   "vfx_r_forearm_offset_body_type": [
+      "ECharacterBodyType",
+      "Transform"
+   ],
+   "vfx_r_leg_offset_body_type": [
+      "ECharacterBodyType",
+      "Transform"
+   ],
+   "vfx_r_upperarm_offset_body_type": [
+      "ECharacterBodyType",
+      "Transform"
+   ],
+   "weapon_icon_map": [
+      "EWeaponType",
+      "Texture"
+   ]
+}

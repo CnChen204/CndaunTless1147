@@ -1,0 +1,3844 @@
+{
+ "meta": {
+  "source": "IDA Pro 全量反汇编 Dauntless.asm（33,402,681 行）",
+  "asm_sha256": "F3F95FBF22709EF077A11632ED95D675B7209B7E0172D9ECB9BA7D02A1FBB66B",
+  "image_base": "0x140000000",
+  "table_base": "0x145616FA0（.rdata 里的 name → 子程序 配对表）",
+  "count": 212,
+  "sdk_matched": 210,
+  "generated": "2026-11-29 02:25:16",
+  "note": "native 入口按名间接调用（CODE XREF 多为 0），调用关系要三段式看：thunk → 真实现 → call 扫描。"
+ },
+ "entries": [
+  {
+   "name": "IsShipping",
+   "va": 5380044416,
+   "va_hex": "0x140acf680",
+   "rva": 11335296,
+   "rva_hex": "0xacf680",
+   "target": "sub_140ACF680",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 1
+    }
+   ]
+  },
+  {
+   "name": "IsVisualLoggerEnabled",
+   "va": 5404868480,
+   "va_hex": "0x14227bf80",
+   "rva": 36159360,
+   "rva_hex": "0x227bf80",
+   "target": "sub_14227BF80",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 1
+    }
+   ]
+  },
+  {
+   "name": "IsVisualLoggerPaused",
+   "va": 5404868480,
+   "va_hex": "0x14227bf80",
+   "rva": 36159360,
+   "rva_hex": "0x227bf80",
+   "target": "sub_14227BF80",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 1
+    }
+   ]
+  },
+  {
+   "name": "ActorGetDistanceToCollision",
+   "va": 5404905888,
+   "va_hex": "0x1422851a0",
+   "rva": 36196768,
+   "rva_hex": "0x22851a0",
+   "target": "sub_1422851A0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 56
+    }
+   ]
+  },
+  {
+   "name": "ActorLineTraceSingle",
+   "va": 5404906448,
+   "va_hex": "0x1422853d0",
+   "rva": 36197328,
+   "rva_hex": "0x22853d0",
+   "target": "sub_1422853D0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 193
+    }
+   ]
+  },
+  {
+   "name": "AddCellEffectToArrayBP",
+   "va": 5404907088,
+   "va_hex": "0x142285650",
+   "rva": 36197968,
+   "rva_hex": "0x2285650",
+   "target": "sub_142285650",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 56
+    }
+   ]
+  },
+  {
+   "name": "AddCellEffectsToArrayBP",
+   "va": 5404907568,
+   "va_hex": "0x142285830",
+   "rva": 36198448,
+   "rva_hex": "0x2285830",
+   "target": "sub_142285830",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 48
+    }
+   ]
+  },
+  {
+   "name": "AddCellSlotToArrayBP",
+   "va": 5404907952,
+   "va_hex": "0x1422859b0",
+   "rva": 36198832,
+   "rva_hex": "0x22859b0",
+   "target": "sub_1422859B0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 40
+    }
+   ]
+  },
+  {
+   "name": "ApplyArchonElementalDamage",
+   "va": 5404908512,
+   "va_hex": "0x142285be0",
+   "rva": 36199392,
+   "rva_hex": "0x2285be0",
+   "target": "sub_142285BE0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 112
+    }
+   ]
+  },
+  {
+   "name": "ApplyArchonElementalPointDamage",
+   "va": 5404909712,
+   "va_hex": "0x142286090",
+   "rva": 36200592,
+   "rva_hex": "0x2286090",
+   "target": "sub_142286090",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 272
+    }
+   ]
+  },
+  {
+   "name": "ApplyArchonPointDamageFromTable",
+   "va": 5404911104,
+   "va_hex": "0x142286600",
+   "rva": 36201984,
+   "rva_hex": "0x2286600",
+   "target": "sub_142286600",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 360
+    }
+   ]
+  },
+  {
+   "name": "ApplyArchonRadialDamage",
+   "va": 5404912192,
+   "va_hex": "0x142286a40",
+   "rva": 36203072,
+   "rva_hex": "0x2286a40",
+   "target": "sub_142286A40",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 162
+    }
+   ]
+  },
+  {
+   "name": "ApplyArchonRadialDamageFromTable",
+   "va": 5404913840,
+   "va_hex": "0x1422870b0",
+   "rva": 36204720,
+   "rva_hex": "0x22870b0",
+   "target": "sub_1422870B0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 226
+    }
+   ]
+  },
+  {
+   "name": "ApplyArchonRadialElementalDamage",
+   "va": 5404914992,
+   "va_hex": "0x142287530",
+   "rva": 36205872,
+   "rva_hex": "0x2287530",
+   "target": "sub_142287530",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 154
+    }
+   ]
+  },
+  {
+   "name": "ApplyArchonRadialTrueDamage",
+   "va": 5404916496,
+   "va_hex": "0x142287b10",
+   "rva": 36207376,
+   "rva_hex": "0x2287b10",
+   "target": "sub_142287B10",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 130
+    }
+   ]
+  },
+  {
+   "name": "ApplyArchonTrueDamage",
+   "va": 5404917504,
+   "va_hex": "0x142287f00",
+   "rva": 36208384,
+   "rva_hex": "0x2287f00",
+   "target": "sub_142287F00",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 80
+    }
+   ]
+  },
+  {
+   "name": "ApplyArchonTruePointDamage",
+   "va": 5404918080,
+   "va_hex": "0x142288140",
+   "rva": 36208960,
+   "rva_hex": "0x2288140",
+   "target": "sub_142288140",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 240
+    }
+   ]
+  },
+  {
+   "name": "ApplyRootMotionConstantForce",
+   "va": 5404918848,
+   "va_hex": "0x142288440",
+   "rva": 36209728,
+   "rva_hex": "0x2288440",
+   "target": "sub_142288440",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 44
+    },
+    {
+     "class": "/Script/GameplayAbilities.AbilityTask_ApplyRootMotionConstantForce",
+     "ps": 80
+    }
+   ]
+  },
+  {
+   "name": "ArchonLogBox",
+   "va": 5404919376,
+   "va_hex": "0x142288650",
+   "rva": 36210256,
+   "rva_hex": "0x2288650",
+   "target": "sub_142288650",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 80
+    }
+   ]
+  },
+  {
+   "name": "ArchonLogCircle",
+   "va": 5404919872,
+   "va_hex": "0x142288840",
+   "rva": 36210752,
+   "rva_hex": "0x2288840",
+   "target": "sub_142288840",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 72
+    }
+   ]
+  },
+  {
+   "name": "ArchonLogLine",
+   "va": 5404920512,
+   "va_hex": "0x142288ac0",
+   "rva": 36211392,
+   "rva_hex": "0x2288ac0",
+   "target": "sub_142288AC0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 80
+    }
+   ]
+  },
+  {
+   "name": "ArchonLogLocation",
+   "va": 5404921152,
+   "va_hex": "0x142288d40",
+   "rva": 36212032,
+   "rva_hex": "0x2288d40",
+   "target": "sub_142288D40",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 68
+    }
+   ]
+  },
+  {
+   "name": "ArchonLogString",
+   "va": 5404921712,
+   "va_hex": "0x142288f70",
+   "rva": 36212592,
+   "rva_hex": "0x2288f70",
+   "target": "sub_142288F70",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 25
+    }
+   ]
+  },
+  {
+   "name": "ArchonLogText",
+   "va": 5404922000,
+   "va_hex": "0x142289090",
+   "rva": 36212880,
+   "rva_hex": "0x2289090",
+   "target": "sub_142289090",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "ArchonLogTextWithVerbosity",
+   "va": 5404922352,
+   "va_hex": "0x1422891f0",
+   "rva": 36213232,
+   "rva_hex": "0x22891f0",
+   "target": "sub_1422891F0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 33
+    }
+   ]
+  },
+  {
+   "name": "AreTrialsUnlocked",
+   "va": 5404922752,
+   "va_hex": "0x142289380",
+   "rva": 36213632,
+   "rva_hex": "0x2289380",
+   "target": "sub_142289380",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "BeginDeferredActorSpawnFromClass",
+   "va": 5404922896,
+   "va_hex": "0x142289410",
+   "rva": 36213776,
+   "rva_hex": "0x2289410",
+   "target": "sub_142289410",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 88
+    },
+    {
+     "class": "/Script/Engine.GameplayStatics",
+     "ps": 88
+    }
+   ]
+  },
+  {
+   "name": "ClampControllerInput",
+   "va": 5404924336,
+   "va_hex": "0x1422899b0",
+   "rva": 36215216,
+   "rva_hex": "0x22899b0",
+   "target": "sub_1422899B0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Game/Blueprints/BP_PlayerCharacter.BP_PlayerCharacter_C",
+     "ps": 76
+    },
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 40
+    }
+   ]
+  },
+  {
+   "name": "CombineRecipes",
+   "va": 5404925424,
+   "va_hex": "0x142289df0",
+   "rva": 36216304,
+   "rva_hex": "0x2289df0",
+   "target": "sub_142289DF0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 48
+    }
+   ]
+  },
+  {
+   "name": "CompareStrings",
+   "va": 5404926944,
+   "va_hex": "0x14228a3e0",
+   "rva": 36217824,
+   "rva_hex": "0x228a3e0",
+   "target": "sub_14228A3E0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 36
+    }
+   ]
+  },
+  {
+   "name": "ComponentGetDistanceToCollision",
+   "va": 5404927312,
+   "va_hex": "0x14228a550",
+   "rva": 36218192,
+   "rva_hex": "0x228a550",
+   "target": "sub_14228A550",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 44
+    }
+   ]
+  },
+  {
+   "name": "ConvertCollisionChannelToObjectType",
+   "va": 5404927776,
+   "va_hex": "0x14228a720",
+   "rva": 36218656,
+   "rva_hex": "0x228a720",
+   "target": "sub_14228A720",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 2
+    }
+   ]
+  },
+  {
+   "name": "ConvertCollisionChannelToTraceType",
+   "va": 5404927904,
+   "va_hex": "0x14228a7a0",
+   "rva": 36218784,
+   "rva_hex": "0x228a7a0",
+   "target": "sub_14228A7A0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 2
+    }
+   ]
+  },
+  {
+   "name": "ConvertLocalToUTCTime",
+   "va": 5404928032,
+   "va_hex": "0x14228a820",
+   "rva": 36218912,
+   "rva_hex": "0x228a820",
+   "target": "sub_14228A820",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "ConvertObjectTypeToCollisionChannel",
+   "va": 5404928192,
+   "va_hex": "0x14228a8c0",
+   "rva": 36219072,
+   "rva_hex": "0x228a8c0",
+   "target": "sub_14228A8C0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 2
+    }
+   ]
+  },
+  {
+   "name": "ConvertTraceTypeToCollisionChannel",
+   "va": 5404928320,
+   "va_hex": "0x14228a940",
+   "rva": 36219200,
+   "rva_hex": "0x228a940",
+   "target": "sub_14228A940",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 2
+    }
+   ]
+  },
+  {
+   "name": "ConvertUTCToLocalTime",
+   "va": 5404928448,
+   "va_hex": "0x14228a9c0",
+   "rva": 36219328,
+   "rva_hex": "0x228a9c0",
+   "target": "sub_14228A9C0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "CreateActorPool",
+   "va": 5404928608,
+   "va_hex": "0x14228aa60",
+   "rva": 36219488,
+   "rva_hex": "0x228aa60",
+   "target": "sub_14228AA60",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "CurrentGameModeHasTag",
+   "va": 5404929392,
+   "va_hex": "0x14228ad70",
+   "rva": 36220272,
+   "rva_hex": "0x228ad70",
+   "target": "sub_14228AD70",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 17
+    }
+   ]
+  },
+  {
+   "name": "CurrentGameModeHasTags",
+   "va": 5404929600,
+   "va_hex": "0x14228ae40",
+   "rva": 36220480,
+   "rva_hex": "0x228ae40",
+   "target": "sub_14228AE40",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 41
+    }
+   ]
+  },
+  {
+   "name": "DebugTryHitSelf",
+   "va": 5404929856,
+   "va_hex": "0x14228af40",
+   "rva": 36220736,
+   "rva_hex": "0x228af40",
+   "target": "sub_14228AF40",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "DoesPlayerHaveAttribute",
+   "va": 5404931216,
+   "va_hex": "0x14228b490",
+   "rva": 36222096,
+   "rva_hex": "0x228b490",
+   "target": "sub_14228B490",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 25
+    }
+   ]
+  },
+  {
+   "name": "ElementMatches",
+   "va": 5404931520,
+   "va_hex": "0x14228b5c0",
+   "rva": 36222400,
+   "rva_hex": "0x228b5c0",
+   "target": "sub_14228B5C0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 4
+    }
+   ]
+  },
+  {
+   "name": "EvaluateProgressionUnlockCriteria",
+   "va": 5404932016,
+   "va_hex": "0x14228b7b0",
+   "rva": 36222896,
+   "rva_hex": "0x228b7b0",
+   "target": "sub_14228B7B0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 137
+    }
+   ]
+  },
+  {
+   "name": "ExecuteCommand",
+   "va": 5404932400,
+   "va_hex": "0x14228b930",
+   "rva": 36223280,
+   "rva_hex": "0x228b930",
+   "target": "sub_14228B930",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 49
+    },
+    {
+     "class": "/Script/Archon.ChatClient",
+     "ps": 41
+    }
+   ]
+  },
+  {
+   "name": "ExtractRootMotionFromMontage",
+   "va": 5404932832,
+   "va_hex": "0x14228bae0",
+   "rva": 36223712,
+   "rva_hex": "0x228bae0",
+   "target": "sub_14228BAE0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 64
+    }
+   ]
+  },
+  {
+   "name": "FilterComponents",
+   "va": 5404933168,
+   "va_hex": "0x14228bc30",
+   "rva": 36224048,
+   "rva_hex": "0x228bc30",
+   "target": "sub_14228BC30",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Game/_shared/blueprints/aoe_base_bp.aoe_base_bp_C",
+     "ps": 104
+    },
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 88
+    }
+   ]
+  },
+  {
+   "name": "FilterComponentsByCone_Native",
+   "va": 5404934000,
+   "va_hex": "0x14228bf70",
+   "rva": 36224880,
+   "rva_hex": "0x228bf70",
+   "target": "sub_14228BF70",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonAoe",
+     "ps": 64
+    },
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 72
+    }
+   ]
+  },
+  {
+   "name": "FilterComponentsByWedgeCheck_Native",
+   "va": 5404934560,
+   "va_hex": "0x14228c1a0",
+   "rva": 36225440,
+   "rva_hex": "0x228c1a0",
+   "target": "sub_14228C1A0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonAoe",
+     "ps": 72
+    },
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 80
+    }
+   ]
+  },
+  {
+   "name": "FindDistanceToNavMeshWall",
+   "va": 5404949840,
+   "va_hex": "0x14228fd50",
+   "rva": 36240720,
+   "rva_hex": "0x228fd50",
+   "target": "sub_14228FD50",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 52
+    }
+   ]
+  },
+  {
+   "name": "FindKeybindingByName",
+   "va": 5404950416,
+   "va_hex": "0x14228ff90",
+   "rva": 36241296,
+   "rva_hex": "0x228ff90",
+   "target": "sub_14228FF90",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 41
+    }
+   ]
+  },
+  {
+   "name": "FindMontageWithMatchingRootMotion",
+   "va": 5404950768,
+   "va_hex": "0x1422900f0",
+   "rva": 36241648,
+   "rva_hex": "0x22900f0",
+   "target": "sub_1422900F0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 40
+    }
+   ]
+  },
+  {
+   "name": "FinishSpawningActor",
+   "va": 5404951024,
+   "va_hex": "0x1422901f0",
+   "rva": 36241904,
+   "rva_hex": "0x22901f0",
+   "target": "sub_1422901F0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 72
+    },
+    {
+     "class": "/Script/Engine.GameplayStatics",
+     "ps": 72
+    },
+    {
+     "class": "/Script/GameplayAbilities.AbilityTask_SpawnActor",
+     "ps": 56
+    },
+    {
+     "class": "/Script/GameplayAbilities.AbilityTask_VisualizeTargeting",
+     "ps": 16
+    },
+    {
+     "class": "/Script/GameplayAbilities.AbilityTask_WaitTargetData",
+     "ps": 16
+    },
+    {
+     "class": "/Script/GameplayTasks.GameplayTask_SpawnActor",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetActorFeetLocation",
+   "va": 5404951568,
+   "va_hex": "0x142290410",
+   "rva": 36242448,
+   "rva_hex": "0x2290410",
+   "target": "sub_142290410",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 20
+    }
+   ]
+  },
+  {
+   "name": "GetAdjacentBones",
+   "va": 5404951856,
+   "va_hex": "0x142290530",
+   "rva": 36242736,
+   "rva_hex": "0x2290530",
+   "target": "sub_142290530",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "GetAllPermanentCellEffects",
+   "va": 5404952144,
+   "va_hex": "0x142290650",
+   "rva": 36243024,
+   "rva_hex": "0x2290650",
+   "target": "sub_142290650",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 1376
+    },
+    {
+     "class": "/Script/Archon.ArchonInventoryItem_CellContainer",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetAllowedRegions",
+   "va": 5404952752,
+   "va_hex": "0x1422908b0",
+   "rva": 36243632,
+   "rva_hex": "0x22908b0",
+   "target": "sub_1422908B0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetAnimSequenceNotifies",
+   "va": 5404952944,
+   "va_hex": "0x142290970",
+   "rva": 36243824,
+   "rva_hex": "0x2290970",
+   "target": "sub_142290970",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetNotifies",
+   "va": 5404952944,
+   "va_hex": "0x142290970",
+   "rva": 36243824,
+   "rva_hex": "0x2290970",
+   "target": "sub_142290970",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetApproximateRotatedTranslationFromMon",
+   "va": 5404953200,
+   "va_hex": "0x142290a70",
+   "rva": 36244080,
+   "rva_hex": "0x2290a70",
+   "target": "sub_142290A70",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": []
+  },
+  {
+   "name": "GetArchonCatalog",
+   "va": 5404953824,
+   "va_hex": "0x142290ce0",
+   "rva": 36244704,
+   "rva_hex": "0x2290ce0",
+   "target": "sub_142290CE0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetArchonContextMenuManager",
+   "va": 5404953968,
+   "va_hex": "0x142290d70",
+   "rva": 36244848,
+   "rva_hex": "0x2290d70",
+   "target": "sub_142290D70",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameInstance",
+     "ps": 8
+    },
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetArchonEditorUserSettings",
+   "va": 5404954112,
+   "va_hex": "0x142290e00",
+   "rva": 36244992,
+   "rva_hex": "0x2290e00",
+   "target": "sub_142290E00",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetArchonGameState",
+   "va": 5404954256,
+   "va_hex": "0x142290e90",
+   "rva": 36245136,
+   "rva_hex": "0x2290e90",
+   "target": "sub_142290E90",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetArchonGameUserSettings",
+   "va": 5404954400,
+   "va_hex": "0x142290f20",
+   "rva": 36245280,
+   "rva_hex": "0x2290f20",
+   "target": "sub_142290F20",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 8
+    }
+   ]
+  },
+  {
+   "name": "GetArchonGlobalTuning",
+   "va": 5404954448,
+   "va_hex": "0x142290f50",
+   "rva": 36245328,
+   "rva_hex": "0x2290f50",
+   "target": "sub_142290F50",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameInstance",
+     "ps": 8
+    },
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetArchonGlobalUI",
+   "va": 5404954592,
+   "va_hex": "0x142290fe0",
+   "rva": 36245472,
+   "rva_hex": "0x2290fe0",
+   "target": "sub_142290FE0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameInstance",
+     "ps": 8
+    },
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetArchonLocalPlayer",
+   "va": 5404954736,
+   "va_hex": "0x142291070",
+   "rva": 36245616,
+   "rva_hex": "0x2291070",
+   "target": "sub_142291070",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetArchonLocalPlayerController",
+   "va": 5404954880,
+   "va_hex": "0x142291100",
+   "rva": 36245760,
+   "rva_hex": "0x2291100",
+   "target": "sub_142291100",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetArchonOnlineSessionClient",
+   "va": 5404955024,
+   "va_hex": "0x142291190",
+   "rva": 36245904,
+   "rva_hex": "0x2291190",
+   "target": "sub_142291190",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetArchonSocialManager",
+   "va": 5404955168,
+   "va_hex": "0x142291220",
+   "rva": 36246048,
+   "rva_hex": "0x2291220",
+   "target": "sub_142291220",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameInstance",
+     "ps": 8
+    },
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetArmorResistanceAtLevel",
+   "va": 5404955312,
+   "va_hex": "0x1422912b0",
+   "rva": 36246192,
+   "rva_hex": "0x22912b0",
+   "target": "sub_1422912B0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 156
+    }
+   ]
+  },
+  {
+   "name": "GetArmourResistance",
+   "va": 5404955760,
+   "va_hex": "0x142291470",
+   "rva": 36246640,
+   "rva_hex": "0x2291470",
+   "target": "sub_142291470",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 20
+    }
+   ]
+  },
+  {
+   "name": "GetBinaryChangelist",
+   "va": 5404956000,
+   "va_hex": "0x142291560",
+   "rva": 36246880,
+   "rva_hex": "0x2291560",
+   "target": "sub_142291560",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 4
+    }
+   ]
+  },
+  {
+   "name": "GetChangelist",
+   "va": 5404956000,
+   "va_hex": "0x142291560",
+   "rva": 36246880,
+   "rva_hex": "0x2291560",
+   "target": "sub_142291560",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 4
+    }
+   ]
+  },
+  {
+   "name": "GetContentChangelist",
+   "va": 5404956000,
+   "va_hex": "0x142291560",
+   "rva": 36246880,
+   "rva_hex": "0x2291560",
+   "target": "sub_142291560",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 4
+    }
+   ]
+  },
+  {
+   "name": "GetBoneTransform",
+   "va": 5404956048,
+   "va_hex": "0x142291590",
+   "rva": 36246928,
+   "rva_hex": "0x2291590",
+   "target": "sub_142291590",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 80
+    },
+    {
+     "class": "/Script/ControlRig.ControlRigComponent",
+     "ps": 64
+    }
+   ]
+  },
+  {
+   "name": "GetCatalogArmourResistance",
+   "va": 5404956688,
+   "va_hex": "0x142291810",
+   "rva": 36247568,
+   "rva_hex": "0x2291810",
+   "target": "sub_142291810",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "GetCatalogWeaponPower",
+   "va": 5404956992,
+   "va_hex": "0x142291940",
+   "rva": 36247872,
+   "rva_hex": "0x2291940",
+   "target": "sub_142291940",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "GetCellSlotsForCellContainerData",
+   "va": 5404957296,
+   "va_hex": "0x142291a70",
+   "rva": 36248176,
+   "rva_hex": "0x2291a70",
+   "target": "sub_142291A70",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 1368
+    }
+   ]
+  },
+  {
+   "name": "GetChatClient",
+   "va": 5404957824,
+   "va_hex": "0x142291c80",
+   "rva": 36248704,
+   "rva_hex": "0x2291c80",
+   "target": "sub_142291C80",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    },
+    {
+     "class": "/Script/Archon.ArchonLocalPlayer",
+     "ps": 8
+    }
+   ]
+  },
+  {
+   "name": "GetChildBones",
+   "va": 5404957968,
+   "va_hex": "0x142291d10",
+   "rva": 36248848,
+   "rva_hex": "0x2291d10",
+   "target": "sub_142291D10",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "GetChildBonesByIndex",
+   "va": 5404958240,
+   "va_hex": "0x142291e20",
+   "rva": 36249120,
+   "rva_hex": "0x2291e20",
+   "target": "sub_142291E20",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "GetClassFromStringClassReference",
+   "va": 5404958512,
+   "va_hex": "0x142291f30",
+   "rva": 36249392,
+   "rva_hex": "0x2291f30",
+   "target": "sub_142291F30",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "GetCombinedRecipe",
+   "va": 5404959008,
+   "va_hex": "0x142292120",
+   "rva": 36249888,
+   "rva_hex": "0x2292120",
+   "target": "sub_142292120",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 64
+    }
+   ]
+  },
+  {
+   "name": "GetComponentImplementingInterface",
+   "va": 5404959456,
+   "va_hex": "0x1422922e0",
+   "rva": 36250336,
+   "rva_hex": "0x22922e0",
+   "target": "sub_1422922E0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Game/_shared/blueprints/archon_function_library.archon_function_library_C",
+     "ps": 57
+    },
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 25
+    }
+   ]
+  },
+  {
+   "name": "GetContentDate",
+   "va": 5404959824,
+   "va_hex": "0x142292450",
+   "rva": 36250704,
+   "rva_hex": "0x2292450",
+   "target": "sub_142292450",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetCurrentGameModeType",
+   "va": 5404959952,
+   "va_hex": "0x1422924d0",
+   "rva": 36250832,
+   "rva_hex": "0x22924d0",
+   "target": "sub_1422924D0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "GetCurrentHuntPassSeasonTrackId",
+   "va": 5404960096,
+   "va_hex": "0x142292560",
+   "rva": 36250976,
+   "rva_hex": "0x2292560",
+   "target": "sub_142292560",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameInstance",
+     "ps": 24
+    },
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetCurrentIslandGameModeType",
+   "va": 5404960304,
+   "va_hex": "0x142292630",
+   "rva": 36251184,
+   "rva_hex": "0x2292630",
+   "target": "sub_142292630",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "GetCurrentTrialType",
+   "va": 5404960448,
+   "va_hex": "0x1422926c0",
+   "rva": 36251328,
+   "rva_hex": "0x22926c0",
+   "target": "sub_1422926C0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 10
+    }
+   ]
+  },
+  {
+   "name": "GetCurveTimeAtValue",
+   "va": 5404960672,
+   "va_hex": "0x1422927a0",
+   "rva": 36251552,
+   "rva_hex": "0x22927a0",
+   "target": "sub_1422927A0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetCurveValueAtTime",
+   "va": 5404960944,
+   "va_hex": "0x1422928b0",
+   "rva": 36251824,
+   "rva_hex": "0x22928b0",
+   "target": "sub_1422928B0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetDataTableRowFromName_Generic",
+   "va": 5404961216,
+   "va_hex": "0x1422929c0",
+   "rva": 36252096,
+   "rva_hex": "0x22929c0",
+   "target": "sub_1422929C0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 33
+    }
+   ]
+  },
+  {
+   "name": "GetDataTableRowNamesForStruct",
+   "va": 5404961952,
+   "va_hex": "0x142292ca0",
+   "rva": 36252832,
+   "rva_hex": "0x2292ca0",
+   "target": "sub_142292CA0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetDisplayName",
+   "va": 5404962400,
+   "va_hex": "0x142292e60",
+   "rva": 36253280,
+   "rva_hex": "0x2292e60",
+   "target": "sub_142292E60",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 48
+    },
+    {
+     "class": "/Script/Archon.ArchonSocialInteractionHandle",
+     "ps": 24
+    },
+    {
+     "class": "/Script/Archon.ArchonSocialUser",
+     "ps": 16
+    },
+    {
+     "class": "/Script/Archon.CraftingItemWidget",
+     "ps": 24
+    },
+    {
+     "class": "/Script/Archon.EquipmentCatalogItem",
+     "ps": 24
+    },
+    {
+     "class": "/Script/Archon.EquipmentItemViewModel",
+     "ps": 24
+    },
+    {
+     "class": "/Script/Archon.LanternCraftingListRowViewModel",
+     "ps": 24
+    },
+    {
+     "class": "/Script/Archon.LanternCraftingListRowWidget",
+     "ps": 24
+    },
+    {
+     "class": "/Script/Archon.PlayerRoleCraftingListRowViewModel",
+     "ps": 24
+    },
+    {
+     "class": "/Script/Archon.PlayerRoleCraftingListRowWidget",
+     "ps": 24
+    },
+    {
+     "class": "/Script/Archon.WeaponCraftingListRowViewModel",
+     "ps": 24
+    },
+    {
+     "class": "/Script/Archon.WeaponCraftingListRowWidget",
+     "ps": 24
+    },
+    {
+     "class": "/Script/Archon.WeaponPartCraftingListRowViewModel",
+     "ps": 24
+    },
+    {
+     "class": "/Script/Archon.WeaponPartCraftingListRowWidget",
+     "ps": 24
+    },
+    {
+     "class": "/Script/Archon.WeaponTrackerComponent",
+     "ps": 32
+    },
+    {
+     "class": "/Script/Engine.KismetSystemLibrary",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetElementalResist",
+   "va": 5404962704,
+   "va_hex": "0x142292f90",
+   "rva": 36253584,
+   "rva_hex": "0x2292f90",
+   "target": "sub_142292F90",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetEquippedArrivalAnimSequence",
+   "va": 5404962912,
+   "va_hex": "0x142293060",
+   "rva": 36253792,
+   "rva_hex": "0x2293060",
+   "target": "sub_142293060",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 49
+    }
+   ]
+  },
+  {
+   "name": "GetFriendsClient",
+   "va": 5404963168,
+   "va_hex": "0x142293160",
+   "rva": 36254048,
+   "rva_hex": "0x2293160",
+   "target": "sub_142293160",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    },
+    {
+     "class": "/Script/Archon.ArchonLocalPlayer",
+     "ps": 8
+    }
+   ]
+  },
+  {
+   "name": "GetGameMode",
+   "va": 5404963312,
+   "va_hex": "0x1422931f0",
+   "rva": 36254192,
+   "rva_hex": "0x22931f0",
+   "target": "sub_1422931F0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    },
+    {
+     "class": "/Script/Engine.GameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetGameTimeInSeconds",
+   "va": 5404963520,
+   "va_hex": "0x1422932c0",
+   "rva": 36254400,
+   "rva_hex": "0x22932c0",
+   "target": "sub_1422932C0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 12
+    },
+    {
+     "class": "/Script/Engine.KismetSystemLibrary",
+     "ps": 12
+    }
+   ]
+  },
+  {
+   "name": "GetHuntRewards",
+   "va": 5404963664,
+   "va_hex": "0x142293350",
+   "rva": 36254544,
+   "rva_hex": "0x2293350",
+   "target": "sub_142293350",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Game/Blueprints/BPGM_ArchonIslandArena.BPGM_ArchonIslandArena_C",
+     "ps": 268
+    },
+    {
+     "class": "/Game/Blueprints/BPGM_Archon_Prototype.BPGM_Archon_Prototype_C",
+     "ps": 4097
+    },
+    {
+     "class": "/Game/Blueprints/GameMode/BPGM_ArchonEscalation.BPGM_ArchonEscalation_C",
+     "ps": 396
+    },
+    {
+     "class": "/Game/Blueprints/GameMode/BPGM_ArchonGauntlet.BPGM_ArchonGauntlet_C",
+     "ps": 72
+    },
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 94
+    }
+   ]
+  },
+  {
+   "name": "GetHunts",
+   "va": 5404965104,
+   "va_hex": "0x1422938f0",
+   "rva": 36255984,
+   "rva_hex": "0x22938f0",
+   "target": "sub_1422938F0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetLevelSequenceActorAnimations",
+   "va": 5404965280,
+   "va_hex": "0x1422939a0",
+   "rva": 36256160,
+   "rva_hex": "0x22939a0",
+   "target": "sub_1422939A0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "GetLevelSequenceActorsOfClass",
+   "va": 5404965552,
+   "va_hex": "0x142293ab0",
+   "rva": 36256432,
+   "rva_hex": "0x2293ab0",
+   "target": "sub_142293AB0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 40
+    }
+   ]
+  },
+  {
+   "name": "GetLocalArchonCharacter",
+   "va": 5404965872,
+   "va_hex": "0x142293bf0",
+   "rva": 36256752,
+   "rva_hex": "0x2293bf0",
+   "target": "sub_142293BF0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetLocalPlayerGauntletLevel",
+   "va": 5404966016,
+   "va_hex": "0x142293c80",
+   "rva": 36256896,
+   "rva_hex": "0x2293c80",
+   "target": "sub_142293C80",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 12
+    }
+   ]
+  },
+  {
+   "name": "GetLocalPlayerHuntId",
+   "va": 5404966160,
+   "va_hex": "0x142293d10",
+   "rva": 36257040,
+   "rva_hex": "0x2293d10",
+   "target": "sub_142293D10",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetLoggingStats",
+   "va": 5404966304,
+   "va_hex": "0x142293da0",
+   "rva": 36257184,
+   "rva_hex": "0x2293da0",
+   "target": "sub_142293DA0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetMontagesForObject",
+   "va": 5404966432,
+   "va_hex": "0x142293e20",
+   "rva": 36257312,
+   "rva_hex": "0x2293e20",
+   "target": "sub_142293E20",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetMultiplierByType",
+   "va": 5404966656,
+   "va_hex": "0x142293f00",
+   "rva": 36257536,
+   "rva_hex": "0x2293f00",
+   "target": "sub_142293F00",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 120
+    }
+   ]
+  },
+  {
+   "name": "GetNetIdFromPlayerName",
+   "va": 5404967024,
+   "va_hex": "0x142294070",
+   "rva": 36257904,
+   "rva_hex": "0x2294070",
+   "target": "sub_142294070",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 64
+    }
+   ]
+  },
+  {
+   "name": "GetNetIdFromPlayerState",
+   "va": 5404967344,
+   "va_hex": "0x1422941b0",
+   "rva": 36258224,
+   "rva_hex": "0x22941b0",
+   "target": "sub_1422941B0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 56
+    }
+   ]
+  },
+  {
+   "name": "GetNotifyAtTime",
+   "va": 5404967632,
+   "va_hex": "0x1422942d0",
+   "rva": 36258512,
+   "rva_hex": "0x22942d0",
+   "target": "sub_1422942D0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 209
+    }
+   ]
+  },
+  {
+   "name": "GetNotifyEndTime",
+   "va": 5404968112,
+   "va_hex": "0x1422944b0",
+   "rva": 36258992,
+   "rva_hex": "0x22944b0",
+   "target": "sub_1422944B0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 188
+    }
+   ]
+  },
+  {
+   "name": "GetNotifyStartAndEnd",
+   "va": 5404968416,
+   "va_hex": "0x1422945e0",
+   "rva": 36259296,
+   "rva_hex": "0x22945e0",
+   "target": "sub_1422945E0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetNotifyStartTime",
+   "va": 5404968768,
+   "va_hex": "0x142294740",
+   "rva": 36259648,
+   "rva_hex": "0x2294740",
+   "target": "sub_142294740",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 188
+    }
+   ]
+  },
+  {
+   "name": "GetNumHttpRequestsCounter",
+   "va": 5404969072,
+   "va_hex": "0x142294870",
+   "rva": 36259952,
+   "rva_hex": "0x2294870",
+   "target": "sub_142294870",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 8
+    }
+   ]
+  },
+  {
+   "name": "GetObjectFullPath",
+   "va": 5404969296,
+   "va_hex": "0x142294950",
+   "rva": 36260176,
+   "rva_hex": "0x2294950",
+   "target": "sub_142294950",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetOnlineSessionId",
+   "va": 5404969504,
+   "va_hex": "0x142294a20",
+   "rva": 36260384,
+   "rva_hex": "0x2294a20",
+   "target": "sub_142294A20",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetOpposingElementType",
+   "va": 5404969712,
+   "va_hex": "0x142294af0",
+   "rva": 36260592,
+   "rva_hex": "0x2294af0",
+   "target": "sub_142294AF0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 2
+    }
+   ]
+  },
+  {
+   "name": "GetOuter",
+   "va": 5404969840,
+   "va_hex": "0x142294b70",
+   "rva": 36260720,
+   "rva_hex": "0x2294b70",
+   "target": "sub_142294B70",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "GetPartyFinder",
+   "va": 5404969984,
+   "va_hex": "0x142294c00",
+   "rva": 36260864,
+   "rva_hex": "0x2294c00",
+   "target": "sub_142294C00",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    },
+    {
+     "class": "/Script/Archon.ArchonLocalPlayer",
+     "ps": 8
+    }
+   ]
+  },
+  {
+   "name": "GetPathCostForActor",
+   "va": 5404970128,
+   "va_hex": "0x142294c90",
+   "rva": 36261008,
+   "rva_hex": "0x2294c90",
+   "target": "sub_142294C90",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 49
+    }
+   ]
+  },
+  {
+   "name": "GetPlayerFromCharacterId",
+   "va": 5404970624,
+   "va_hex": "0x142294e80",
+   "rva": 36261504,
+   "rva_hex": "0x2294e80",
+   "target": "sub_142294E80",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "GetPlayerStartForPlayer",
+   "va": 5404970848,
+   "va_hex": "0x142294f60",
+   "rva": 36261728,
+   "rva_hex": "0x2294f60",
+   "target": "sub_142294F60",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetPlayerStateFromNetId",
+   "va": 5404971056,
+   "va_hex": "0x142295030",
+   "rva": 36261936,
+   "rva_hex": "0x2295030",
+   "target": "sub_142295030",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 56
+    }
+   ]
+  },
+  {
+   "name": "GetPlayerStateFromPlayerName",
+   "va": 5404971376,
+   "va_hex": "0x142295170",
+   "rva": 36262256,
+   "rva_hex": "0x2295170",
+   "target": "sub_142295170",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "GetPlayerStatesAndCharacters",
+   "va": 5404971600,
+   "va_hex": "0x142295250",
+   "rva": 36262480,
+   "rva_hex": "0x2295250",
+   "target": "sub_142295250",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 48
+    }
+   ]
+  },
+  {
+   "name": "GetPostResistDamageByType",
+   "va": 5404972000,
+   "va_hex": "0x1422953e0",
+   "rva": 36262880,
+   "rva_hex": "0x22953e0",
+   "target": "sub_1422953E0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 120
+    }
+   ]
+  },
+  {
+   "name": "GetPreMitigationDamageByType",
+   "va": 5404972368,
+   "va_hex": "0x142295550",
+   "rva": 36263248,
+   "rva_hex": "0x2295550",
+   "target": "sub_142295550",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 120
+    }
+   ]
+  },
+  {
+   "name": "GetPredictedCharacterHorizontalMovement",
+   "va": 5404972736,
+   "va_hex": "0x1422956c0",
+   "rva": 36263616,
+   "rva_hex": "0x22956c0",
+   "target": "sub_1422956C0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetPrimaryElementalTypeFromTagContainer",
+   "va": 5404973008,
+   "va_hex": "0x1422957d0",
+   "rva": 36263888,
+   "rva_hex": "0x22957d0",
+   "target": "sub_1422957D0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 33
+    }
+   ]
+  },
+  {
+   "name": "GetPrimaryElementalTypeFromTags",
+   "va": 5404973200,
+   "va_hex": "0x142295890",
+   "rva": 36264080,
+   "rva_hex": "0x2295890",
+   "target": "sub_142295890",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "GetPrimaryPhysicalTypeFromTagContainer",
+   "va": 5404973344,
+   "va_hex": "0x142295920",
+   "rva": 36264224,
+   "rva_hex": "0x2295920",
+   "target": "sub_142295920",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 33
+    }
+   ]
+  },
+  {
+   "name": "GetPrimaryPhysicalTypeFromTags",
+   "va": 5404973536,
+   "va_hex": "0x1422959e0",
+   "rva": 36264416,
+   "rva_hex": "0x22959e0",
+   "target": "sub_1422959E0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "GetPrimitiveOverlappingComponents_Nativ",
+   "va": 5404973680,
+   "va_hex": "0x142295a70",
+   "rva": 36264560,
+   "rva_hex": "0x2295a70",
+   "target": "sub_142295A70",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": []
+  },
+  {
+   "name": "GetRefPoseBoneTransform",
+   "va": 5404975024,
+   "va_hex": "0x142295fb0",
+   "rva": 36265904,
+   "rva_hex": "0x2295fb0",
+   "target": "sub_142295FB0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 64
+    }
+   ]
+  },
+  {
+   "name": "GetResistanceDeltaByType",
+   "va": 5404975280,
+   "va_hex": "0x1422960b0",
+   "rva": 36266160,
+   "rva_hex": "0x22960b0",
+   "target": "sub_1422960B0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 120
+    }
+   ]
+  },
+  {
+   "name": "GetSavedBoneTransform",
+   "va": 5404975648,
+   "va_hex": "0x142296220",
+   "rva": 36266528,
+   "rva_hex": "0x2296220",
+   "target": "sub_142296220",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 96
+    }
+   ]
+  },
+  {
+   "name": "GetSocketLocation_WeaponSeparation",
+   "va": 5404976528,
+   "va_hex": "0x142296590",
+   "rva": 36267408,
+   "rva_hex": "0x2296590",
+   "target": "sub_142296590",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 28
+    }
+   ]
+  },
+  {
+   "name": "GetSocketRotation_WeaponSeparation",
+   "va": 5404976752,
+   "va_hex": "0x142296670",
+   "rva": 36267632,
+   "rva_hex": "0x2296670",
+   "target": "sub_142296670",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 28
+    }
+   ]
+  },
+  {
+   "name": "GetSocketTransform_WeaponSeparation",
+   "va": 5404976976,
+   "va_hex": "0x142296750",
+   "rva": 36267856,
+   "rva_hex": "0x2296750",
+   "target": "sub_142296750",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 80
+    }
+   ]
+  },
+  {
+   "name": "GetStreamingLevels",
+   "va": 5404977312,
+   "va_hex": "0x1422968a0",
+   "rva": 36268192,
+   "rva_hex": "0x22968a0",
+   "target": "sub_1422968A0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetStructFullPropertyName",
+   "va": 5404977600,
+   "va_hex": "0x1422969c0",
+   "rva": 36268480,
+   "rva_hex": "0x22969c0",
+   "target": "sub_1422969C0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "GetStructPropertyNames",
+   "va": 5404977888,
+   "va_hex": "0x142296ae0",
+   "rva": 36268768,
+   "rva_hex": "0x2296ae0",
+   "target": "sub_142296AE0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 24
+    }
+   ]
+  },
+  {
+   "name": "GetTagForElement",
+   "va": 5404978096,
+   "va_hex": "0x142296bb0",
+   "rva": 36268976,
+   "rva_hex": "0x2296bb0",
+   "target": "sub_142296BB0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 12
+    }
+   ]
+  },
+  {
+   "name": "GetTagForPhysicalType",
+   "va": 5404978240,
+   "va_hex": "0x142296c40",
+   "rva": 36269120,
+   "rva_hex": "0x2296c40",
+   "target": "sub_142296C40",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 12
+    }
+   ]
+  },
+  {
+   "name": "GetTimeRemainingForEndOfTrialDecision",
+   "va": 5404978384,
+   "va_hex": "0x142296cd0",
+   "rva": 36269264,
+   "rva_hex": "0x2296cd0",
+   "target": "sub_142296CD0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 12
+    }
+   ]
+  },
+  {
+   "name": "GetTotalWeaponPower",
+   "va": 5404978528,
+   "va_hex": "0x142296d60",
+   "rva": 36269408,
+   "rva_hex": "0x2296d60",
+   "target": "sub_142296D60",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 20
+    },
+    {
+     "class": "/Script/Archon.PlayerLoadoutViewModel",
+     "ps": 4
+    }
+   ]
+  },
+  {
+   "name": "GetValueOfSignificance",
+   "va": 5404978736,
+   "va_hex": "0x142296e30",
+   "rva": 36269616,
+   "rva_hex": "0x2296e30",
+   "target": "sub_142296E30",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 5
+    }
+   ]
+  },
+  {
+   "name": "GetVisualLoggerScrubTime",
+   "va": 5404978944,
+   "va_hex": "0x142296f00",
+   "rva": 36269824,
+   "rva_hex": "0x2296f00",
+   "target": "sub_142296F00",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 4
+    }
+   ]
+  },
+  {
+   "name": "GetWeaponPowerAtLevel",
+   "va": 5404978992,
+   "va_hex": "0x142296f30",
+   "rva": 36269872,
+   "rva_hex": "0x2296f30",
+   "target": "sub_142296F30",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 468
+    }
+   ]
+  },
+  {
+   "name": "GetWorldDeltaSeconds",
+   "va": 5404979456,
+   "va_hex": "0x142297100",
+   "rva": 36270336,
+   "rva_hex": "0x2297100",
+   "target": "sub_142297100",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 12
+    },
+    {
+     "class": "/Script/Engine.GameplayStatics",
+     "ps": 12
+    }
+   ]
+  },
+  {
+   "name": "GetWorldLocationFromComponent",
+   "va": 5404979600,
+   "va_hex": "0x142297190",
+   "rva": 36270480,
+   "rva_hex": "0x2297190",
+   "target": "sub_142297190",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 168
+    }
+   ]
+  },
+  {
+   "name": "IsCombatEnabled",
+   "va": 5404979952,
+   "va_hex": "0x1422972f0",
+   "rva": 36270832,
+   "rva_hex": "0x22972f0",
+   "target": "sub_1422972F0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "IsFollowedPlayerInReplay",
+   "va": 5404980240,
+   "va_hex": "0x142297410",
+   "rva": 36271120,
+   "rva_hex": "0x2297410",
+   "target": "sub_142297410",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "IsGamepadKey",
+   "va": 5404980384,
+   "va_hex": "0x1422974a0",
+   "rva": 36271264,
+   "rva_hex": "0x22974a0",
+   "target": "sub_1422974A0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 25
+    }
+   ]
+  },
+  {
+   "name": "IsInCity",
+   "va": 5404980592,
+   "va_hex": "0x142297570",
+   "rva": 36271472,
+   "rva_hex": "0x2297570",
+   "target": "sub_142297570",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Game/Blueprints/BP_PlayerCharacter.BP_PlayerCharacter_C",
+     "ps": 2
+    },
+    {
+     "class": "/Game/Blueprints/Interface/player_interface.player_interface_C",
+     "ps": 1
+    },
+    {
+     "class": "/Game/UI/3d_InterfaceAssets/paperdoll_bp.paperdoll_bp_C",
+     "ps": 2
+    },
+    {
+     "class": "/Game/UI/3d_InterfaceAssets/paperdoll_render_bp.paperdoll_render_bp_C",
+     "ps": 2
+    },
+    {
+     "class": "/Game/_shared/blueprints/footsteps_event_bpn.footsteps_event_bpn_C",
+     "ps": 1
+    },
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "IsInEditor",
+   "va": 5404980736,
+   "va_hex": "0x142297600",
+   "rva": 36271616,
+   "rva_hex": "0x2297600",
+   "target": "sub_142297600",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "IsInIsland",
+   "va": 5404980880,
+   "va_hex": "0x142297690",
+   "rva": 36271760,
+   "rva_hex": "0x2297690",
+   "target": "sub_142297690",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "IsInIslandGameModeType",
+   "va": 5404981024,
+   "va_hex": "0x142297720",
+   "rva": 36271904,
+   "rva_hex": "0x2297720",
+   "target": "sub_142297720",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 10
+    }
+   ]
+  },
+  {
+   "name": "IsInLobby",
+   "va": 5404981248,
+   "va_hex": "0x142297800",
+   "rva": 36272128,
+   "rva_hex": "0x2297800",
+   "target": "sub_142297800",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Game/Blueprints/BP_PlayerCharacter.BP_PlayerCharacter_C",
+     "ps": 2
+    },
+    {
+     "class": "/Game/Blueprints/Interface/player_interface.player_interface_C",
+     "ps": 1
+    },
+    {
+     "class": "/Game/UI/3d_InterfaceAssets/paperdoll_bp.paperdoll_bp_C",
+     "ps": 2
+    },
+    {
+     "class": "/Game/UI/3d_InterfaceAssets/paperdoll_render_bp.paperdoll_render_bp_C",
+     "ps": 2
+    },
+    {
+     "class": "/Game/_shared/blueprints/footsteps_event_bpn.footsteps_event_bpn_C",
+     "ps": 1
+    },
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "IsInReplay",
+   "va": 5404981392,
+   "va_hex": "0x142297890",
+   "rva": 36272272,
+   "rva_hex": "0x2297890",
+   "target": "sub_142297890",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "IsInTrainingGround",
+   "va": 5404981536,
+   "va_hex": "0x142297920",
+   "rva": 36272416,
+   "rva_hex": "0x2297920",
+   "target": "sub_142297920",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "IsLocalCharacter",
+   "va": 5404981680,
+   "va_hex": "0x1422979b0",
+   "rva": 36272560,
+   "rva_hex": "0x22979b0",
+   "target": "sub_1422979B0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "IsLocalPlayerCharacterId",
+   "va": 5404981824,
+   "va_hex": "0x142297a40",
+   "rva": 36272704,
+   "rva_hex": "0x2297a40",
+   "target": "sub_142297A40",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 25
+    }
+   ]
+  },
+  {
+   "name": "IsLocalPlayerUniqueId",
+   "va": 5404982048,
+   "va_hex": "0x142297b20",
+   "rva": 36272928,
+   "rva_hex": "0x2297b20",
+   "target": "sub_142297B20",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 57
+    }
+   ]
+  },
+  {
+   "name": "IsPlayInEditor",
+   "va": 5404982576,
+   "va_hex": "0x142297d30",
+   "rva": 36273456,
+   "rva_hex": "0x2297d30",
+   "target": "sub_142297D30",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "IsValidCast",
+   "va": 5404984160,
+   "va_hex": "0x142298360",
+   "rva": 36275040,
+   "rva_hex": "0x2298360",
+   "target": "sub_142298360",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 50
+    }
+   ]
+  },
+  {
+   "name": "IsValidNetId",
+   "va": 5404984544,
+   "va_hex": "0x1422984e0",
+   "rva": 36275424,
+   "rva_hex": "0x22984e0",
+   "target": "sub_1422984E0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 41
+    }
+   ]
+  },
+  {
+   "name": "IsViewingPaperDoll",
+   "va": 5404984784,
+   "va_hex": "0x1422985d0",
+   "rva": 36275664,
+   "rva_hex": "0x22985d0",
+   "target": "sub_1422985D0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 9
+    }
+   ]
+  },
+  {
+   "name": "IsWeaponDamage",
+   "va": 5404984928,
+   "va_hex": "0x142298660",
+   "rva": 36275808,
+   "rva_hex": "0x2298660",
+   "target": "sub_142298660",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 33
+    }
+   ]
+  },
+  {
+   "name": "MakeOutgoingGameplayEffectSpecForActor",
+   "va": 5404990128,
+   "va_hex": "0x142299ab0",
+   "rva": 36281008,
+   "rva_hex": "0x2299ab0",
+   "target": "sub_142299AB0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 48
+    }
+   ]
+  },
+  {
+   "name": "MitigateAndScaleDamage",
+   "va": 5404990608,
+   "va_hex": "0x142299c90",
+   "rva": 36281488,
+   "rva_hex": "0x2299c90",
+   "target": "sub_142299C90",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 136
+    }
+   ]
+  },
+  {
+   "name": "Not_IsValidCast",
+   "va": 5404991904,
+   "va_hex": "0x14229a1a0",
+   "rva": 36282784,
+   "rva_hex": "0x229a1a0",
+   "target": "sub_14229A1A0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 49
+    }
+   ]
+  },
+  {
+   "name": "PassesQuestRequirements",
+   "va": 5404992768,
+   "va_hex": "0x14229a500",
+   "rva": 36283648,
+   "rva_hex": "0x229a500",
+   "target": "sub_14229A500",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 26
+    }
+   ]
+  },
+  {
+   "name": "PathHitsNavMesh",
+   "va": 5404993072,
+   "va_hex": "0x14229a630",
+   "rva": 36283952,
+   "rva_hex": "0x229a630",
+   "target": "sub_14229A630",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 125
+    }
+   ]
+  },
+  {
+   "name": "ProjectPointToNavigationForActor",
+   "va": 5404994688,
+   "va_hex": "0x14229ac80",
+   "rva": 36285568,
+   "rva_hex": "0x229ac80",
+   "target": "sub_14229AC80",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 60
+    }
+   ]
+  },
+  {
+   "name": "RegexSearch",
+   "va": 5404996064,
+   "va_hex": "0x14229b1e0",
+   "rva": 36286944,
+   "rva_hex": "0x229b1e0",
+   "target": "sub_14229B1E0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 48
+    }
+   ]
+  },
+  {
+   "name": "RemoveRootMotionSourceByID",
+   "va": 5404996656,
+   "va_hex": "0x14229b430",
+   "rva": 36287536,
+   "rva_hex": "0x229b430",
+   "target": "sub_14229B430",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 12
+    }
+   ]
+  },
+  {
+   "name": "ReplaceLevelSequenceAnim",
+   "va": 5404996848,
+   "va_hex": "0x14229b4f0",
+   "rva": 36287728,
+   "rva_hex": "0x229b4f0",
+   "target": "sub_14229B4F0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "ReplaceSequenceActor",
+   "va": 5404997184,
+   "va_hex": "0x14229b640",
+   "rva": 36288064,
+   "rva_hex": "0x229b640",
+   "target": "sub_14229B640",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "ResetDynamics",
+   "va": 5404997520,
+   "va_hex": "0x14229b790",
+   "rva": 36288400,
+   "rva_hex": "0x229b790",
+   "target": "sub_14229B790",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 8
+    },
+    {
+     "class": "/Script/Engine.AnimInstance",
+     "ps": 1
+    }
+   ]
+  },
+  {
+   "name": "ResetNumHttpRequestsCounter",
+   "va": 5404997648,
+   "va_hex": "0x14229b810",
+   "rva": 36288528,
+   "rva_hex": "0x229b810",
+   "target": "sub_14229B810",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 0
+    }
+   ]
+  },
+  {
+   "name": "ResetSequenceActors",
+   "va": 5404997680,
+   "va_hex": "0x14229b830",
+   "rva": 36288560,
+   "rva_hex": "0x229b830",
+   "target": "sub_14229B830",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 8
+    }
+   ]
+  },
+  {
+   "name": "SGreaterThan",
+   "va": 5404997808,
+   "va_hex": "0x14229b8b0",
+   "rva": 36288688,
+   "rva_hex": "0x229b8b0",
+   "target": "sub_14229B8B0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 33
+    }
+   ]
+  },
+  {
+   "name": "SLessThan",
+   "va": 5404998176,
+   "va_hex": "0x14229ba20",
+   "rva": 36289056,
+   "rva_hex": "0x229ba20",
+   "target": "sub_14229BA20",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 33
+    }
+   ]
+  },
+  {
+   "name": "SerializeStructForDataTable",
+   "va": 5404998544,
+   "va_hex": "0x14229bb90",
+   "rva": 36289424,
+   "rva_hex": "0x229bb90",
+   "target": "sub_14229BB90",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "SetBoneTranslationRetargetingMode",
+   "va": 5404998992,
+   "va_hex": "0x14229bd50",
+   "rva": 36289872,
+   "rva_hex": "0x229bd50",
+   "target": "sub_14229BD50",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 14
+    }
+   ]
+  },
+  {
+   "name": "SetLevelSequenceAnimTrackActive",
+   "va": 5405000224,
+   "va_hex": "0x14229c220",
+   "rva": 36291104,
+   "rva_hex": "0x229c220",
+   "target": "sub_14229C220",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 25
+    }
+   ]
+  },
+  {
+   "name": "SetMultiplierByType",
+   "va": 5405000560,
+   "va_hex": "0x14229c370",
+   "rva": 36291440,
+   "rva_hex": "0x229c370",
+   "target": "sub_14229C370",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 232
+    }
+   ]
+  },
+  {
+   "name": "SetPostResistDamageByType",
+   "va": 5405000976,
+   "va_hex": "0x14229c510",
+   "rva": 36291856,
+   "rva_hex": "0x229c510",
+   "target": "sub_14229C510",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 232
+    }
+   ]
+  },
+  {
+   "name": "SetPreMitigationDamageByType",
+   "va": 5405001392,
+   "va_hex": "0x14229c6b0",
+   "rva": 36292272,
+   "rva_hex": "0x229c6b0",
+   "target": "sub_14229C6B0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 232
+    }
+   ]
+  },
+  {
+   "name": "SetResistanceDeltaByType",
+   "va": 5405001808,
+   "va_hex": "0x14229c850",
+   "rva": 36292688,
+   "rva_hex": "0x229c850",
+   "target": "sub_14229C850",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 232
+    }
+   ]
+  },
+  {
+   "name": "SetScalarParameterOnMaterials",
+   "va": 5405002224,
+   "va_hex": "0x14229c9f0",
+   "rva": 36293104,
+   "rva_hex": "0x229c9f0",
+   "target": "sub_14229C9F0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 28
+    }
+   ]
+  },
+  {
+   "name": "SetShapeComponentAreaClass",
+   "va": 5405002672,
+   "va_hex": "0x14229cbb0",
+   "rva": 36293552,
+   "rva_hex": "0x229cbb0",
+   "target": "sub_14229CBB0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  },
+  {
+   "name": "SetTextureParameterValueOnMaterials",
+   "va": 5405002864,
+   "va_hex": "0x14229cc70",
+   "rva": 36293744,
+   "rva_hex": "0x229cc70",
+   "target": "sub_14229CC70",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 32
+    }
+   ]
+  },
+  {
+   "name": "SetVectorParameterOnMaterials",
+   "va": 5405003168,
+   "va_hex": "0x14229cda0",
+   "rva": 36294048,
+   "rva_hex": "0x229cda0",
+   "target": "sub_14229CDA0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 40
+    }
+   ]
+  },
+  {
+   "name": "SortComponentsByDistance",
+   "va": 5405003504,
+   "va_hex": "0x14229cef0",
+   "rva": 36294384,
+   "rva_hex": "0x229cef0",
+   "target": "sub_14229CEF0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 48
+    }
+   ]
+  },
+  {
+   "name": "SortComponentsByForwardAngle",
+   "va": 5405003856,
+   "va_hex": "0x14229d050",
+   "rva": 36294736,
+   "rva_hex": "0x229d050",
+   "target": "sub_14229D050",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 40
+    }
+   ]
+  },
+  {
+   "name": "SortPlayersByHealth",
+   "va": 5405004192,
+   "va_hex": "0x14229d1a0",
+   "rva": 36295072,
+   "rva_hex": "0x229d1a0",
+   "target": "sub_14229D1A0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 40
+    }
+   ]
+  },
+  {
+   "name": "SpawnActorFromClassWrapper",
+   "va": 5405004544,
+   "va_hex": "0x14229d300",
+   "rva": 36295424,
+   "rva_hex": "0x229d300",
+   "target": "sub_14229D300",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 96
+    }
+   ]
+  },
+  {
+   "name": "SpawnEmitterAttached_WeaponSeparation",
+   "va": 5405005104,
+   "va_hex": "0x14229d530",
+   "rva": 36295984,
+   "rva_hex": "0x229d530",
+   "target": "sub_14229D530",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 72
+    }
+   ]
+  },
+  {
+   "name": "TickFilterHelper",
+   "va": 5405006704,
+   "va_hex": "0x14229db70",
+   "rva": 36297584,
+   "rva_hex": "0x229db70",
+   "target": "sub_14229DB70",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 11
+    }
+   ]
+  },
+  {
+   "name": "ToSoftObjectReference",
+   "va": 5405006960,
+   "va_hex": "0x14229dc70",
+   "rva": 36297840,
+   "rva_hex": "0x229dc70",
+   "target": "sub_14229DC70",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 56
+    }
+   ]
+  },
+  {
+   "name": "ToString",
+   "va": 5405007168,
+   "va_hex": "0x14229dd40",
+   "rva": 36298048,
+   "rva_hex": "0x229dd40",
+   "target": "sub_14229DD40",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 40
+    },
+    {
+     "class": "/Script/Archon.UtilityMethods",
+     "ps": 56
+    }
+   ]
+  },
+  {
+   "name": "TryExecuteCommand",
+   "va": 5405007952,
+   "va_hex": "0x14229e050",
+   "rva": 36298832,
+   "rva_hex": "0x229e050",
+   "target": "sub_14229E050",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 33
+    },
+    {
+     "class": "/Script/Archon.ChatClient",
+     "ps": 25
+    }
+   ]
+  },
+  {
+   "name": "UnpackRankedCellEffectsBP",
+   "va": 5405008288,
+   "va_hex": "0x14229e1a0",
+   "rva": 36299168,
+   "rva_hex": "0x229e1a0",
+   "target": "sub_14229E1A0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 40
+    }
+   ]
+  },
+  {
+   "name": "UpdateComponentLocationFromWorld",
+   "va": 5405008592,
+   "va_hex": "0x14229e2d0",
+   "rva": 36299472,
+   "rva_hex": "0x229e2d0",
+   "target": "sub_14229E2D0",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 312
+    }
+   ]
+  },
+  {
+   "name": "UseHolidayBuildNewGameFlow",
+   "va": 5405008976,
+   "va_hex": "0x14229e450",
+   "rva": 36299856,
+   "rva_hex": "0x229e450",
+   "target": "sub_14229E450",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 1
+    }
+   ]
+  },
+  {
+   "name": "WeaponSeparationBoneNameFixup",
+   "va": 5405009024,
+   "va_hex": "0x14229e480",
+   "rva": 36299904,
+   "rva_hex": "0x229e480",
+   "target": "sub_14229E480",
+   "is_proc_start": true,
+   "code_xrefs": 0,
+   "data_xrefs": 1,
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 16
+    }
+   ]
+  }
+ ]
+}

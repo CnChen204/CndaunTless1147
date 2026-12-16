@@ -1,0 +1,43 @@
+{
+  "dump_classes": 6094,
+  "json": {
+    "filled": 2501,
+    "skip_have_pf": 47642,
+    "skip_not_in_dump": 215,
+    "skip_fl_zero": 1460,
+    "skip_unknown_bit": 4
+  },
+  "hpp": {
+    "files_hit": 321,
+    "lines_patched": 2496,
+    "lines_skipped": 0,
+    "misses": [
+      {
+        "cls": "11A_storymission01_gather_dropoff_bp_C",
+        "prop": "UberGraphFrame",
+        "off": 808
+      },
+      {
+        "cls": "11A_storymission01_gather_dropoff_bp_C",
+        "prop": "Play_env_lp_device_cauldron",
+        "off": 816
+      },
+      {
+        "cls": "11A_storymission01_gather_dropoff_bp_C",
+        "prop": "PointLight2",
+        "off": 824
+      },
+      {
+        "cls": "11A_storymission01_gather_dropoff_bp_C",
+        "prop": "cauldron_brew_00_bp",
+        "off": 832
+      },
+      {
+        "cls": "11A_storymission01_gather_dropoff_bp_C",
+        "prop": "OnDroppedOff",
+        "off": 840
+      }
+    ]
+  },
+  "applied": true
+}

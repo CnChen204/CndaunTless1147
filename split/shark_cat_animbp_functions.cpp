@@ -1,0 +1,34 @@
+// Dauntless 1.14.7 — package shark_cat_animbp 的函数调用层（P0 补充，见 gen_wrappers_p0.py）
+#include "CndaunTlessSDK1147_runtime.hpp"
+#include "shark_cat_animbp_functions.hpp"
+
+namespace CndaunTless {
+namespace Call {
+
+void Call_shark_cat_animbp_C_AnimGraph(void* self, FPoseLink& AnimGraph) {
+    Params::shark_cat_animbp_C_AnimGraph p{};
+    p.AnimGraph = AnimGraph;
+    if (!Runtime::Exec(self, "shark_cat_animbp_C", "AnimGraph", &p, (unsigned)sizeof(p))) return;
+    AnimGraph = p.AnimGraph;
+}
+
+void Call_shark_cat_animbp_C_BlueprintUpdateAnimation(void* self, float DeltaTimeX) {
+    Params::shark_cat_animbp_C_BlueprintUpdateAnimation p{};
+    p.DeltaTimeX = DeltaTimeX;
+    if (!Runtime::Exec(self, "shark_cat_animbp_C", "BlueprintUpdateAnimation", &p, (unsigned)sizeof(p))) return;
+}
+
+void Call_shark_cat_animbp_C_ConvertDirectionToPolarCoordinates(void* self, float Direction) {
+    Params::shark_cat_animbp_C_ConvertDirectionToPolarCoordinates p{};
+    p.Direction = Direction;
+    if (!Runtime::Exec(self, "shark_cat_animbp_C", "ConvertDirectionToPolarCoordinates", &p, (unsigned)sizeof(p))) return;
+}
+
+void Call_shark_cat_animbp_C_ExecuteUbergraph_shark_cat_animbp(void* self, int32 EntryPoint) {
+    Params::shark_cat_animbp_C_ExecuteUbergraph_shark_cat_animbp p{};
+    p.EntryPoint = EntryPoint;
+    if (!Runtime::Exec(self, "shark_cat_animbp_C", "ExecuteUbergraph_shark_cat_animbp", &p, (unsigned)sizeof(p))) return;
+}
+
+} // namespace Call
+} // namespace CndaunTless

@@ -1,0 +1,19 @@
+// Dauntless 1.14.7 — package lamp_wall_00_bp 的函数调用层（P0 补充，见 gen_wrappers_p0.py）
+#include "CndaunTlessSDK1147_runtime.hpp"
+#include "lamp_wall_00_bp_functions.hpp"
+
+namespace CndaunTless {
+namespace Call {
+
+void Call_lamp_wall_00_bp_C_ExecuteUbergraph_lamp_wall_00_bp(void* self, int32 EntryPoint) {
+    Params::lamp_wall_00_bp_C_ExecuteUbergraph_lamp_wall_00_bp p{};
+    p.EntryPoint = EntryPoint;
+    if (!Runtime::Exec(self, "lamp_wall_00_bp_C", "ExecuteUbergraph_lamp_wall_00_bp", &p, (unsigned)sizeof(p))) return;
+}
+
+void Call_lamp_wall_00_bp_C_startflicker(void* self) {
+    Runtime::Exec(self, "lamp_wall_00_bp_C", "startflicker", nullptr, 0);
+}
+
+} // namespace Call
+} // namespace CndaunTless

@@ -1,0 +1,15 @@
+// Dauntless 1.14.7 — package host_alpha_minion_bomber_bp 的函数调用层（P0 补充，见 gen_wrappers_p0.py）
+#include "CndaunTlessSDK1147_runtime.hpp"
+#include "host_alpha_minion_bomber_bp_functions.hpp"
+
+namespace CndaunTless {
+namespace Call {
+
+void Call_host_alpha_minion_bomber_bp_C_ExecuteUbergraph_host_alpha_minion_bomber_bp(void* self, int32 EntryPoint) {
+    Params::host_alpha_minion_bomber_bp_C_ExecuteUbergraph_host_alpha_minion_bomber_bp p{};
+    p.EntryPoint = EntryPoint;
+    if (!Runtime::Exec(self, "host_alpha_minion_bomber_bp_C", "ExecuteUbergraph_host_alpha_minion_bomber_bp", &p, (unsigned)sizeof(p))) return;
+}
+
+} // namespace Call
+} // namespace CndaunTless

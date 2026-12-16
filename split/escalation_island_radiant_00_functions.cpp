@@ -1,0 +1,23 @@
+// Dauntless 1.14.7 — package escalation_island_radiant_00 的函数调用层（P0 补充，见 gen_wrappers_p0.py）
+#include "CndaunTlessSDK1147_runtime.hpp"
+#include "escalation_island_radiant_00_functions.hpp"
+
+namespace CndaunTless {
+namespace Call {
+
+void Call_escalation_island_radiant_00_C_ExecuteUbergraph_escalation_island_radiant_00(void* self, int32 EntryPoint) {
+    Params::escalation_island_radiant_00_C_ExecuteUbergraph_escalation_island_radiant_00 p{};
+    p.EntryPoint = EntryPoint;
+    if (!Runtime::Exec(self, "escalation_island_radiant_00_C", "ExecuteUbergraph_escalation_island_radiant_00", &p, (unsigned)sizeof(p))) return;
+}
+
+void Call_escalation_island_radiant_00_C_mutemusic(void* self) {
+    Runtime::Exec(self, "escalation_island_radiant_00_C", "mutemusic", nullptr, 0);
+}
+
+void Call_escalation_island_radiant_00_C_unmute_music(void* self) {
+    Runtime::Exec(self, "escalation_island_radiant_00_C", "unmute music", nullptr, 0);
+}
+
+} // namespace Call
+} // namespace CndaunTless

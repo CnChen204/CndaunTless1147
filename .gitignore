@@ -1,0 +1,6 @@
+﻿# stale backup snapshots, not part of the SDK deliverable
+_archive/
+split.p0bak/
+split.p0bbak/
+__pycache__/
+*.pyc

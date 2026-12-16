@@ -1,0 +1,12 @@
+{
+  "scan": 27845,
+  "generated": 17219,
+  "skip_have": 8446,
+  "skip_nojson": 10,
+  "skip_noparm": 2167,
+  "skip_badtype": 0,
+  "skip_nomember": 2,
+  "skip_rettype": 1,
+  "new_cpp": 1335,
+  "packages_touched": 1622
+}
