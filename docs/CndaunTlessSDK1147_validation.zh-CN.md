@@ -33,7 +33,7 @@
 | 属性类型未知（`uint8_t` 占位） | 6 | 只有运行时 dump、且三源都没有类型的类 |
 | hpp vs 运行时 属性偏移不一致的类 | 0 | 应为 0；非 0 说明同一类有两个版本资产 |
 | 结构体 hpp vs jmap 偏移不一致 | 0 | 应为 0 |
-| 结构体 hpp vs jmap 大小不一致 | 1 | 应为 0 |
+| 结构体 hpp vs jmap 大小不一致 | 1 | 统计规则把 `RootMotionSource` 的 hpp 非对齐 `152` 与 jmap 对齐 `160` 对比；hpp 对齐后 `sz` 为 `160`，非真实布局冲突（见静态数据缺口审计） |
 | 枚举有真实成员名（hpp） | 1,681 | jmap 的 `NewEnumeratorN` 是占位 |
 | 枚举仅 jmap 占位名 | 0 | 这些枚举 hpp 里没有 |
 
@@ -52,6 +52,21 @@
 - 类大小以 hpp 的对齐后 Size 为准；运行时 dump 的大小是「最后一个属性末地址」，正好等于 hpp 的 unaligned 值（可交叉验证）。
 - 函数 ParmsSize 以运行时为准：hpp 签名只算形参，**不含蓝图局部变量**（`AoeLocation` hpp=48、运行时=176，按 48 分配栈缓冲会溢出）。
 - 枚举成员名优先取 hpp（真实名字），值取 jmap；两者数量不一致时保留 hpp 名字与顺序值。
+
+## 静态数据缺口审计（2026-12-17）
+
+对当前生成数据与生成器源做只读审计；**未做运行时验证**。未改动任何生成产物（`json/`、`split/`、`include/`），也未执行定向重生成：完整生成链路（`gen_repo3.py`）需要的运行时反射 dump 目录不在磁盘上，且这些缺口都无法在不丢失仅运行时类、或不改变生成器命名语义的前提下靠现有链路重跑关闭。
+
+| 缺口 | 审计结果 | 分类 |
+|---|---|---|
+| `pkg_index` 11,046 / 11,049 | 11,045 个唯一类标识符；4 组短名碰撞（见下）把 8 个类压成 4 个 key；多出的 1 个 key `3rdparty_chroma_bpc_C` 来自 `split/3rdparty_chroma_bpc_functions.hpp` 中 P0b 注释命名不一致（类标识符应为 `_3rdparty_chroma_bpc_C`）。只读复跑现有 `gen_pkg_index.py` 逻辑得到相同的 11,046 key / 11,044 边。 | 非源缺失；需生成器标识符消歧——待裁定 |
+| `oop.hpp` 11,045 / 11,049 | 11,045 个 struct 等于 11,045 个唯一标识符；同样的 4 组碰撞每对少 1 个 struct。类都有 `sz` 与父类；非源缺失。 | 同上：待裁定 |
+| 属性类型 `unknown` 6 | 4 个仅运行时类的 6 条属性：5 条在任何源中都没有类型（`gnasher_death_cinematic_trigger_bp_C.MoviePlayer@0x240`、`base_input_dodge_buff_C.UberGraphFrame@0x6E8`、`shrikeweapons_flat_partbreak_on_nexthit_C.{UberGraphFrame@0x670, GE Spec@0x678, WarmedUpEffect@0x680}`）；`eb_q_projectile_raw_bp_C.UberGraphFrame@0x6B0` 在 `xunlianchang.jmap` 中有 `FPointerToUberGraphFrame`，但该 jmap 未反映到当前产物，且完整重生成被缺失的运行时 dump 阻塞。 | 5 条无源可补；1 条有源但受阻 |
+| 结构体属性 `ts` 15,571 | 所有结构体属性的 `ts` 均为 `None`；`merge_structs` 未输出 `ts`（规则未实现）。类型来源可由合并输入推导：hpp 9,569 条、jmap 6,002 条。 | 非源缺失；规则与完整重跑待补 |
+| `AoeLocation` 48 vs 176 | `AoeLocation` 是 `ih_special_default_aoe_handler_buff_C` 的函数而非结构体：hpp `ps=48`（4 个形参），jmap/运行时 `ps=176`（15 项，含 11 个局部变量）；SDK 存 `ps=176`、15 个参数，按设计取运行时值。 | 非冲突；已按运行时值处理 |
+| 结构体大小冲突 1 | `/Script/Engine.RootMotionSource`：hpp `sz=160 unal=152`，jmap `sz=160`；统计规则拿 hpp 非对齐 152 对比 jmap 对齐 160；对齐后大小一致，字段偏移冲突 0。 | 统计规则假象；非数据冲突 |
+
+碰撞对（两个类共用一个标识符）：`QuickItem_Flare_hp14a_00_C`、`QuickItem_Flare_hp14b_00_C`（`Abilities/flares` 与 `QuickItems/flares`）、`lamp_hanging_01_bp_C`、`lamp_post_00_bp_C`（`architecture/lamp` 与 `architecture/props`）。
 
 ## 编译自检
 

@@ -54,8 +54,8 @@
 | `include/modules/` | 2,629,474 | 按模块的结构体定义：110 模块 / 3,768 结构体 |
 | `include/CndaunTlessSDK1147_enums.hpp` | 366,657 | 全部枚举（1,715 个全部带成员） |
 | `split/` | 74,445,903 | 拆分导出：6,494 个 `<pkg>_classes.hpp`（11,045 类，完整布局）+ 6,494 个 `<pkg>_parameters.hpp`（27,845 个参数结构体）+ 6,494 个 `<pkg>_functions.hpp`（kPs/kExec 标记）+ 2,915 个 `<pkg>_functions.cpp`（29,098 个类型安全 wrapper）+ 110 个模块结构体头 + 3 个聚合头 |
-| `docs/CndaunTlessSDK1147_validation.md` | 4,474 | 三源核对报告 + native 交叉验证 |
-| `docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md` | 13,318 | 覆盖链与数据边界（简体中文） |
+| `docs/CndaunTlessSDK1147_validation.md` | 7,556 | 三源核对报告 + native 交叉验证 |
+| `docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md` | 13,848 | 覆盖链与数据边界（简体中文） |
 | `docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md` | 15,809 | 无效修改排查索引（简体中文） |
 | `docs/CndaunTlessSDK1147_tmap_overrides_fmodel.json` | 44,704 | FModel TMap 类型覆盖（469 个属性名，从 jmap MapProperty 汇总） |
 | `docs/CndaunTlessSDK1147_tmap_overrides_uassetapi.json` | 37,236 | UAssetAPI TMap 覆盖（同数据，格式为 `[Key, Value]` 数组） |
@@ -155,7 +155,7 @@ python3 tools/verify_manifest.py
 
 | 范围 | 证据 / 检查 | 状态 |
 |---|---|---|
-| 类/结构体/枚举数量、属性偏移、ParmsSize | `docs/CndaunTlessSDK1147_validation.md` 三源交叉校验：11,049 类 / 3,768 结构体 / 1,715 枚举；属性偏移冲突 0；结构体大小冲突 1 条已记录 | 已交叉校验 |
+| 类/结构体/枚举数量、属性偏移、ParmsSize | `docs/CndaunTlessSDK1147_validation.md` 三源交叉校验：11,049 类 / 3,768 结构体 / 1,715 枚举；属性偏移冲突 0；结构体大小统计 1 条为 `RootMotionSource` 的 hpp 非对齐 152 vs jmap 对齐 160（对齐后一致，非布局冲突） | 已交叉校验 |
 | 头文件与 Call 层 | 22,626 个翻译单元经 MSVC `/Zs` 语法检查（0 错误）；27,845 个参数结构体全部有 `static_assert(sizeof == ParmsSize)` 和对应 `kPs_*`；29,098 个 wrapper | 仅静态检查；没有任何 wrapper 做过运行时调用验证 |
 | CDO 默认值 | 9,407 / 11,049 类（85.1%）来自 jmap `Default__*`；缺失的 1,642 类在采集进程里从未实例化 | 已知限制——依赖默认值前先查 `cdo.json` |
 | native 表 / 扩展表 | 212 条 IDA native（212 条匹配到类/ParmsSize）；13,414 条扩展（12,288 条独立 `native`、1,123 条 `shared_va` 非独立、3 条 `none`）；13,370 条 IDA 验证（完整函数名 + VA）、41 条 exact、3 条 name_only | 仅静态 / IDA 交叉校验；没有 native 运行时调用矩阵 |
@@ -166,8 +166,8 @@ python3 tools/verify_manifest.py
 
 - **覆盖率（本轮打包实测，别拿类数量反推）**：38,659 函数里 27,845 有参数结构体（72.0%），10,814 没有。缺的分两类：`ps=0` 的（本身没参数可摆）和 jmap `fl` 全空、形参与蓝图局部变量无法区分（硬生成会把局部变量当形参，调用即崩）。wrapper 总数 29,098（24,854 带参数，4,244 无参数）。
 - **CDO 覆盖 9,407 / 11,049（85.1%）**：只有 jmap 里有 `Default__*` 的类才有工厂默认值，其余 1,642 类缺失（进程里从未实例化）。改数值前先确认类在 `cdo.json` 里。
-- **`pkg_index` 11,046 / 11,049**：3 个类在 split 里没有 `struct` 定义（`sz` 缺失或无名），`Exec` 对查不到的类回退 `FindFirstOf`。
-- **`oop.hpp` 11,045 / 11,049**：4 个类没有 `sz`/父类，只出现在扁平区。
+- **`pkg_index` 11,046 / 11,049**：4 组短名碰撞（8 类 → 4 个 key：`QuickItem_Flare_hp14a_00_C`、`QuickItem_Flare_hp14b_00_C`、`lamp_hanging_01_bp_C`、`lamp_post_00_bp_C`）每对共用一个标识符，此外还存在 1 个 P0b 旧注释 key `3rdparty_chroma_bpc_C` 与 `_3rdparty_chroma_bpc_C` 并存。没有缺失类源；修复需要生成器做标识符消歧（待裁定）。`Exec` 查不到时回退 `FindFirstOf`。
+- **`oop.hpp` 11,045 / 11,049**：11,045 个 struct 等于 11,045 个唯一标识符；同样 4 组碰撞每对少 1 个 struct。所有类都有 `sz` 与父类；非源缺失（见 `docs/CndaunTlessSDK1147_validation.md` 静态数据缺口审计）。
 - **768 个 `kExec_` 地址不是独立入口**：10,869 条 `(native)` 里 314 组（768 条）共用同一地址（共享 thunk / dump 残留），已标 `(native, shared_va)`；按这种地址直接 call 会静默落到同一个函数上。
 - **native 扩展表 13,414 条**：13,370 条有 IDA 完整函数名 + VA 证据（原始 native 表 212 条 + 新增 13,158 条）；41 条仍为 `exact`，仅有反射 `na` / split `kExec` 交叉；3 条 `name_only` 无可用地址。IDA 证据只确认函数名与地址，不确认 UClass 归属或运行时行为，不是运行时调用矩阵；标 `shared_va` 的 1,123 条不可当独立入口。
 - **属性注解 96.8%（50,143 / 51,822）**：1,679 个类属性没有 UPROPERTY 注解（dump `fl == 0`，属性本身无标记，补也没得补）；结构体属性另计。

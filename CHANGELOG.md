@@ -2,6 +2,16 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## Static data gap audit (2026-12-17)
+
+Read-only audit of 5 known static gaps against the generator sources; no generated C++ headers, `split/`, `include/`, or JSON changed, and targeted regeneration executed: 0 items. Full `gen_repo3.py` regeneration is blocked because the runtime reflection dump directory it walks is absent on disk.
+
+- `pkg_index` 11,046 / 11,049 and `oop.hpp` 11,045 / 11,049 are not source gaps: 4 short-name collisions (8 classes → 4 keys) plus one legacy P0b comment key `3rdparty_chroma_bpc_C` explain the difference; fixing needs generator identifier disambiguation (pending decision)
+- Property type `unknown` 6: 5 have no type in any source (no source to fill); `eb_q_projectile_raw_bp_C.UberGraphFrame@0x6B0` has `FPointerToUberGraphFrame` in `xunlianchang.jmap`, but regeneration is blocked by the missing runtime dump. Retained as is
+- Struct property `ts` 15,571: all `None`; type source is derivable (hpp 9,569 / jmap 6,002) but `merge_structs` does not emit `ts`; retained pending a rule + full rerun
+- `AoeLocation` 48 vs 176: it is a function `ParmsSize` (hpp 48 with 4 params / jmap+runtime 176 with 15 entries; SDK stores 176), not a struct conflict; the 1 flagged struct-size row is `RootMotionSource` hpp unaligned 152 vs jmap aligned 160 (aligned sizes both 160, offsets agree)
+- Details added to `docs/CndaunTlessSDK1147_validation.md` / `.zh-CN.md` (`Static data gap audit`), and `coverage_chain` / README boundary notes corrected; static audit only, no runtime verification
+
 ## Native data sync (2026-12-17)
 
 `_native.json` / `_native.md` and `_native_ext.json` / `_native_ext.md` were regenerated from the existing IDA products; no C++ headers, `split/`, `include/`, or the main reflection JSON changed:

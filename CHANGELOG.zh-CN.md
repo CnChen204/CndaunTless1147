@@ -2,6 +2,16 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## 静态数据缺口审计（2026-12-17）
+
+对 5 项已知静态缺口与生成器源做只读审计；未改动任何生成 C++ 头文件、`split/`、`include/` 或 JSON，定向重生成执行项数：0。`gen_repo3.py` 完整重生成受阻，因为它遍历的运行时反射 dump 目录不在磁盘上。
+
+- `pkg_index` 11,046 / 11,049 与 `oop.hpp` 11,045 / 11,049 不是源缺失：4 组短名碰撞（8 类 → 4 个 key）加 1 个 P0b 旧注释 key `3rdparty_chroma_bpc_C` 解释了差值；修复需要生成器做标识符消歧（待裁定）
+- 属性类型 `unknown` 6：5 条在任何源中都没有类型（无源可补）；`eb_q_projectile_raw_bp_C.UberGraphFrame@0x6B0` 在 `xunlianchang.jmap` 中有 `FPointerToUberGraphFrame`，但重生成被缺失的运行时 dump 阻塞。原样保留
+- 结构体属性 `ts` 15,571：全部为 `None`；类型来源可由合并输入推导（hpp 9,569 / jmap 6,002），但 `merge_structs` 未输出 `ts`；待补规则并完整重跑
+- `AoeLocation` 48 vs 176：它是函数 `ParmsSize`（hpp 48 / jmap+运行时 176 共 15 项；SDK 存 176），不是结构体冲突；结构体大小统计的 1 条是 `RootMotionSource` 的 hpp 非对齐 152 vs jmap 对齐 160（对齐后均为 160，偏移一致）
+- 详情已写入 `docs/CndaunTlessSDK1147_validation.md` / `.zh-CN.md`（静态数据缺口审计），并修正 `coverage_chain` / README 边界说明；仅静态审计，未做运行时验证
+
 ## Native 数据同步（2026-12-17）
 
 用现有 IDA 产物重生成 `_native.json` / `_native.md` 与 `_native_ext.json` / `_native_ext.md`；未改动 C++ 头文件、`split/`、`include/` 或主反射 JSON：

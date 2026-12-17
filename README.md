@@ -54,9 +54,9 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 | `include/modules/` | 2,629,474 | Per-module struct definitions: 110 modules / 3,768 structs |
 | `include/CndaunTlessSDK1147_enums.hpp` | 366,657 | All enums (all 1,715 with members) |
 | `split/` | 74,445,903 | Split exports: 6,494 `<pkg>_classes.hpp` (11,045 classes, full layout) + 6,494 `<pkg>_parameters.hpp` (27,845 parameter structs) + 6,494 `<pkg>_functions.hpp` (kPs/kExec markers) + 2,915 `<pkg>_functions.cpp` (29,098 type-safe wrappers) + 110 module struct headers + 3 aggregate headers |
-| `docs/CndaunTlessSDK1147_validation.md` | 4,474 | Three-source cross-check report + native cross-validation |
-| `docs/CndaunTlessSDK1147_coverage_chain.md` | 14,239 | Coverage chain and data boundaries (English) |
-| `docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md` | 13,318 | Coverage chain and data boundaries (简体中文) |
+| `docs/CndaunTlessSDK1147_validation.md` | 7,556 | Three-source cross-check report + native cross-validation |
+| `docs/CndaunTlessSDK1147_coverage_chain.md` | 14,812 | Coverage chain and data boundaries (English) |
+| `docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md` | 13,848 | Coverage chain and data boundaries (简体中文) |
 | `docs/CndaunTlessSDK1147_no_effect_troubleshooting.md` | 17,321 | No-effect troubleshooting index (English) |
 | `docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md` | 15,809 | No-effect troubleshooting index (简体中文) |
 | `docs/CndaunTlessSDK1147_tmap_overrides_fmodel.json` | 44,704 | FModel TMap type overrides (469 property names, from jmap MapProperty) |
@@ -157,7 +157,7 @@ The 13,370 `confidence = verified` entries have IDA full-function-name + VA evid
 
 | Area | Evidence / check | Status |
 |---|---|---|
-| Class/struct/enum counts, property offsets & ParmsSize | Three-source cross-check in `docs/CndaunTlessSDK1147_validation.md`: 11,049 classes / 3,768 structs / 1,715 enums; property offset conflicts 0; 1 struct-size conflict recorded | Cross-checked |
+| Class/struct/enum counts, property offsets & ParmsSize | Three-source cross-check in `docs/CndaunTlessSDK1147_validation.md`: 11,049 classes / 3,768 structs / 1,715 enums; property offset conflicts 0; 1 struct-size stat row flagged (`RootMotionSource` hpp unaligned 152 vs jmap aligned 160; aligned sizes match, not a layout conflict) | Cross-checked |
 | Headers and Call layer | 22,626 translation units syntax-checked with MSVC `/Zs` (0 errors); all 27,845 parameter structs have `static_assert(sizeof == ParmsSize)` and a matching `kPs_*`; 29,098 wrappers | Static check only; no wrapper has been runtime call-tested |
 | CDO defaults | 9,407 / 11,049 classes (85.1%) from jmap `Default__*`; the missing 1,642 classes were never instantiated in the captured process | Known limitation — check `cdo.json` before relying on a default |
 | Native table / extension | 212 IDA-derived entries (212 matched to class/ParmsSize); 13,414 extension entries (12,288 standalone `native`, 1,123 `shared_va` not standalone, 3 `none`); 13,370 IDA-verified (full name + VA), 41 exact, 3 name_only | Static / IDA cross-check only; no native runtime call matrix |
@@ -168,8 +168,8 @@ The 13,370 `confidence = verified` entries have IDA full-function-name + VA evid
 
 - **Coverage (measured on this build; do not infer from class counts)**: 27,845 of 38,659 functions (72.0%) have parameter structs; 10,814 do not. The missing ones split into `ps=0` functions (no parameters to place) and jmap `fl` being entirely empty, where formal parameters cannot be distinguished from blueprint locals (generating them anyway would pass locals as parameters and crash on call). Wrapper total: 29,098 (24,854 with parameters, 4,244 no-argument).
 - **CDO coverage 9,407 / 11,049 (85.1%)**: only classes with a jmap `Default__*` have factory defaults; the remaining 1,642 classes are missing (never instantiated in the game process). Check that a class exists in `cdo.json` before changing numbers.
-- **`pkg_index` 11,046 / 11,049**: 3 classes have no `struct` definition in split (`sz` missing or unnamed); `Exec` falls back to `FindFirstOf` when the lookup fails.
-- **`oop.hpp` 11,045 / 11,049**: 4 classes lack `sz` or a parent and only appear in the flat area.
+- **`pkg_index` 11,046 / 11,049**: 4 short-name collisions (8 classes → 4 keys: `QuickItem_Flare_hp14a_00_C`, `QuickItem_Flare_hp14b_00_C`, `lamp_hanging_01_bp_C`, `lamp_post_00_bp_C`) share one identifier per pair, and one legacy P0b comment key `3rdparty_chroma_bpc_C` exists alongside `_3rdparty_chroma_bpc_C`. No class source is missing; fixing this needs generator identifier disambiguation (pending decision). `Exec` falls back to `FindFirstOf` when lookup fails.
+- **`oop.hpp` 11,045 / 11,049**: 11,045 structs = 11,045 unique identifiers; the same 4 collisions omit one struct per pair. All classes have `sz` and a parent; not a source gap (see `docs/CndaunTlessSDK1147_validation.md` static gap audit).
 - **768 `kExec_` addresses are not standalone entries**: of the 10,869 `(native)` entries, 314 groups (768 entries) share the same address (shared thunk / dump residue) and are marked `(native, shared_va)`; calling such an address silently lands on the same function.
 - **native extension table, 13,414 entries**: 13,370 have IDA full-function-name + VA evidence (212 from the original native table, 13,158 added); 41 remain `exact` with only reflection `na` / split `kExec` cross-check; 3 are `name_only` with no usable address. IDA evidence confirms name and address only, not UClass ownership or runtime behavior; it is not a runtime call matrix. The 1,123 entries marked `shared_va` are not standalone entries.
 - **Property annotations 96.8% (50,143 / 51,822)**: 1,679 class properties have no UPROPERTY annotation (dump `fl == 0`, the property itself has no flags, nothing to add); struct properties are counted separately.
