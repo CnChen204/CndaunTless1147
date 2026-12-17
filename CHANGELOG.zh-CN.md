@@ -11,6 +11,7 @@
 - 编译自检数量更新为 22,626 个翻译单元（116 个 `include/` + 22,510 个 `split/`），与当前文件结构一致
 - README 新增「验证状态」表，区分静态/IDA 校验与运行时验证（wrapper/native 均未做运行时验证），并注明 CDO 覆盖率限制（9,407 / 11,049）
 - 新增仓库根目录 `MANIFEST.txt`：为其余每个跟踪文件列出字节数与 SHA-256
+- 新增覆盖链与无效修改排查双语文档（`docs/CndaunTlessSDK1147_coverage_chain*.md`、`docs/CndaunTlessSDK1147_no_effect_troubleshooting*.md`）；README 增加索引、固定版本指纹校验入口与轻量检索路径；新增只读 `tools/verify_manifest.py` 校验 `MANIFEST.txt` 的字节数与 SHA-256；未改动任何生成的 C++/JSON 产物
 
 ## 1.14.7-r20261129
 

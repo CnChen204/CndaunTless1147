@@ -11,6 +11,13 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 | Runtime reflection dump | Property offsets/sizes, ParmsSize, classes actually loaded | Engine ground truth |
 | IDA disassembly (native table) | native entry VAs, offsets invisible elsewhere, call relations | Only source that shows which offset a native reads |
 
+## Documentation index
+
+- [Coverage chain and data boundaries](docs/CndaunTlessSDK1147_coverage_chain.md) — static layer map, evidence levels, measured numbers, and boundaries.
+- [No-effect troubleshooting index](docs/CndaunTlessSDK1147_no_effect_troubleshooting.md) — symptom-based static checks and runtime-verification boundaries.
+- [Fixed version and integrity check](#fixed-version-and-integrity-check)
+- [Quick lookup path](#quick-lookup-path)
+
 ## Statistics
 
 | Item | Value |
@@ -48,6 +55,10 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 | `include/CndaunTlessSDK1147_enums.hpp` | 366,657 | All enums (all 1,715 with members) |
 | `split/` | 74,445,903 | Split exports: 6,494 `<pkg>_classes.hpp` (11,045 classes, full layout) + 6,494 `<pkg>_parameters.hpp` (27,845 parameter structs) + 6,494 `<pkg>_functions.hpp` (kPs/kExec markers) + 2,915 `<pkg>_functions.cpp` (29,098 type-safe wrappers) + 110 module struct headers + 3 aggregate headers |
 | `docs/CndaunTlessSDK1147_validation.md` | 4,077 | Three-source cross-check report + native cross-validation |
+| `docs/CndaunTlessSDK1147_coverage_chain.md` | 14,153 | Coverage chain and data boundaries (English) |
+| `docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md` | 13,254 | Coverage chain and data boundaries (简体中文) |
+| `docs/CndaunTlessSDK1147_no_effect_troubleshooting.md` | 17,309 | No-effect troubleshooting index (English) |
+| `docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md` | 15,803 | No-effect troubleshooting index (简体中文) |
 | `docs/CndaunTlessSDK1147_tmap_overrides_fmodel.json` | 44,704 | FModel TMap type overrides (469 property names, from jmap MapProperty) |
 | `docs/CndaunTlessSDK1147_tmap_overrides_uassetapi.json` | 37,236 | UAssetAPI TMap overrides (same data as `[Key, Value]` arrays) |
 | `docs/CndaunTlessSDK1147_tmap_overrides_notes.md` | 5,026 | TMap statistics + 11 duplicate-name conflicts (9 left empty) |
@@ -59,7 +70,29 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 | `docs/CndaunTlessSDK1147_pkg_index.json` | 1,461,879 | Class name -> package path (11,046 classes / 11,044 inheritance edges); needed by `Runtime::Exec` |
 | `json/CndaunTlessSDK1147_native_ext.json` | 5,716,546 | native extension table: 13,414 known natives (`entry_kind` splits standalone entries from shared VAs) |
 | `docs/CndaunTlessSDK1147_native_ext.md` | 1,705,825 | native extension notes and grouped details |
-| `MANIFEST.txt` | 2,852,135 | Bytes + SHA-256 for every other tracked file (integrity check) |
+| `MANIFEST.txt` | 2,852,762 | Bytes + SHA-256 for every other tracked file (integrity check) |
+
+## Fixed version and integrity check
+
+The fixed snapshot is **`1.14.7-r20261129`** in [`VERSION`](VERSION) (`Dauntless 1.14.7`, `rel-1.14.7-e3ba1016`, engine `4.26.2-647472+++dauntless+rel-1.14.7`). Do not mix data from another game version or build. [`MANIFEST.txt`](MANIFEST.txt) records the byte size and SHA-256 of every other tracked file; run from the repository root:
+
+```bash
+python3 tools/verify_manifest.py
+```
+
+The command is read-only and prints `checked`, `ok`, `fail`, and any failing path; a missing or changed file exits non-zero. See [Coverage chain and data boundaries](docs/CndaunTlessSDK1147_coverage_chain.md) for evidence levels and boundaries.
+
+## Quick lookup path
+
+This is an entry-point index over existing data, not inferred gameplay semantics or a hotspot list:
+
+1. Start from the target in `json/CndaunTlessSDK1147.json` (`classes` / `structs` / `enums`); inspect class `pp` (offset, size, type, `ts`) and `fn` (`ps`, `p`).
+2. For layout details open `split/<Package>_classes.hpp` or `include/...`; cross-check the curated `docs/CndaunTlessSDK1147_offsets.md` and conflicts in `docs/CndaunTlessSDK1147_validation.md`.
+3. To call a function, check its parameter struct in `split/<Package>_parameters.hpp`, `kPs_*` / `kExec_*` in `_functions.hpp`, and the wrapper in `_functions.cpp` / `_functions.hpp`; see "Using the Call layer" below. A missing wrapper/struct is a coverage boundary, not proof of absence.
+4. For native entries inspect `json/CndaunTlessSDK1147_native.json` and `json/CndaunTlessSDK1147_native_ext.json` (`entry_kind`, `confidence`); never call `(vm)` or `shared_va` directly (see the table above).
+5. Defaults: `json/CndaunTlessSDK1147_cdo.json` (9,407 / 11,049 classes; factory defaults only; the 1,642 absent classes were never instantiated in the captured processes).
+6. Blueprint body text: `docs/CndaunTlessSDK1147_bytecode.md` / `json/CndaunTlessSDK1147_bytecode.json` (token-level only, not CFG/pseudocode).
+7. If a change has no effect, follow [No-effect troubleshooting index](docs/CndaunTlessSDK1147_no_effect_troubleshooting.md); external feedback such as `Table.Values` remains pending verification until reproduced in-game.
 
 ## How to use
 

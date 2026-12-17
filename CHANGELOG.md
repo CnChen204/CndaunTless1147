@@ -11,6 +11,7 @@ No generated C++ or data artifacts changed; documentation was reconciled with th
 - Compile self-check counts updated to 22,626 translation units (116 `include/` + 22,510 `split/`), matching the current file layout
 - README adds a **Verification status** table separating static/IDA checks from runtime verification (none for wrappers/natives), and states the CDO coverage limitation (9,407 / 11,049)
 - Repository-root `MANIFEST.txt` added: bytes + SHA-256 for every other tracked file
+- Added bilingual coverage-chain and no-effect troubleshooting guides (`docs/CndaunTlessSDK1147_coverage_chain*.md`, `docs/CndaunTlessSDK1147_no_effect_troubleshooting*.md`); README indexes them, documents the fixed-version fingerprint check, and adds a lightweight lookup path; added read-only `tools/verify_manifest.py` for `MANIFEST.txt` size/SHA-256 checks; no generated C++/JSON artifacts changed
 
 ## 1.14.7-r20261129
 
