@@ -1,0 +1,50 @@
+# Changelog
+
+[English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
+
+## 1.14.7-r20261129
+
+### 修复（相对 1.14.7-r20261127）
+- 所有表统一到「按玩家完整保存」那次反射 dump（上一版混用了多次场景采集，类数量/偏移在各表之间不一致）
+- 补 UPROPERTY 注解：65,621 个属性带真实 jmap 标记集（`NoDestructor`/`NativeAccessSpecifierPublic`/…），同字节多 bool 按 `byte_mask` 拆成 `uint8_t bX : 1` 加空位匿名位域，`sizeof` 精确、能做真实类型检查
+- 补已知 native/扩展表（`_native_ext.json`/`.md`）：13,414 条，`entry_kind` 区分 `native`（独立入口，12,288）/ `shared_va`（1,123，同 VA 被多个函数共用，不是独立入口）与 `none`（3）；与 `_native.json` 一起构成完整 native 地址面
+- 修 `kExec_` 标记：地址是共享 thunk 的函数不再标 `(native)`，四态为 `(native)`/`(native, shared_va)`/`(vm)`/`(native, no rva)`；直接 call 非独立地址会静默失败，调用走 Call 层
+- 补容器元素类型：`GetCPPType`（定长数组）+ `ExtendedTextType`（Set/Map/TArray 元素类型）补齐 hpp/jmap 缺的类型，裸 `void*` 容器 0 条、未类型化字段 0 条
+- CDO：9,407 / 11,049 类有工厂默认值在 `cdo.json`（上一版数字来自单场景 dump，写的是 6,966 / 9,800）
+
+### Call 层
+- `include/CndaunTlessSDK1147_runtime.hpp`：`Runtime::SetExecutor` / `Runtime::Exec` 宿主接口（不依赖 UE4SS）
+- `split/*_functions.cpp` / `*_functions.hpp`：7,635 个类型安全 wrapper（`namespace Call`），参数逐个赋值、引用参数调用后拷回、返回值直接返回；参数结构体 `pack(1)` + `static_assert(sizeof == ParmsSize)`
+- `ps=0` 函数（15,440）有栈缓冲下限 `kPs_*`，不再有标成 `(vm)`/`(native, no rva)` 却看起来能调用的 `kExec_`（见缺口表）
+
+### 结构体 / 布局
+- `include/modules/`：110 模块头 / 3,768 结构体
+- `CndaunTlessSDK1147_oop.hpp`：真实继承版（8,433 派生 + 20 无父扁平），基类指针赋值可用
+- 类大小增量注释补到每个类末尾
+- 未知类型统一成 `uint8_t Name[size]`（同名同类型指针用 elaborated declaration，不遮蔽）
+
+### Native / 字节码
+- `_native.json` / `_native.md`：212 条 native，210 条匹配到类/ParmsSize，IDA 反汇编验证
+- `_bytecode.json` / `_bytecode.md`：14,772 个函数 / 3,918,166 B 蓝图字节码，常用类逐 token 反汇编（28 类 / 477 个导出）
+- `_tmap_overrides_*.json`：FModel/UAssetAPI 的 TMap 类型覆盖（524 个 MapProperty / 469 个属性名，11 组同名冲突）
+- `_usmap`：FModel 二进制映射
+
+### 数据
+- 38,659 函数、27,845 个参数结构体（覆盖率 72.0%）、7,635 个 wrapper
+- 51,822 个类属性（36,481 hpp / 13,119 jmap / 2,216 runtime / 6 未知）
+- 65,621 个带注解属性（类 50,143 + 结构体 15,478）；67,393 个属性总数（类 51,822 + 结构体 15,571）
+- 1,715 枚举、3,768 结构体、11,049 类（6,354 个 `*_C`）
+- 修已知缺口统计：无 wrapper 的 4,442 条（口径经全量 `fl` 空函数复核，上一版 4,378 条没算 split 的三遍检查）
+
+### 仓库
+- `tools/` 随包：`gen_wrappers_p0.py` / `gen_noargs_p0b.py` / `gen_annot_p0.py` / `gen_pkg_index.py`，全部支持 `SDK_DIR` 环境变量与 `--sdk` 参数，不再含机器路径
+- `VERSION` / `CHANGELOG.md` / `LICENSE.md`
+- README 增加「Call 层怎么用」「重建步骤」；RELEASE 所有数字改为打包时实测
+- `MANIFEST.txt` 全量 SHA256，可直接校验完整性
+
+### 上一版（1.14.7-r20261127）
+- 首次公开打包；`(native)`/`(vm)` 标记与数字对不上、README 含机器路径、无重建说明（本版已修）
+
+## 历史审计记录（第二轮，2026-11-28）
+
+当时实测（以当前 README「已知缺口」为准，下列数字已过时）：有参数结构体 26,089 / 35,658（73.2%）、CDO 6,966 / 9,800（71.1%）、`pkg_index` 9,797 / 9,800、`oop.hpp` 9,773 / 9,800、`split` 内 768 条 `kExec_` 地址是共享的（已标 `(native, shared_va)`）、native 扩展表 13,414 条（其中 1,123 条共享 VA 不可当独立入口）、有结构体无 wrapper 4,442 条、24,808 个 wrapper 只通过编译验证（无运行时调用验证）。

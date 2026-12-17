@@ -1,7 +1,7 @@
 # Combat Text / UMG TextBlock 调用关系（IDA 实证）
 
-数据来源：`D:\ida_db\Dauntless.i64`（无 PDB、仅 RTTI），脚本
-`tools/ida-batch/examples/xref_combattext.py`，原始输出 `D:\ida_db\xref_combattext.txt`。
+数据来源：IDA 数据库 `Dauntless.i64`（无 PDB、仅 RTTI），脚本
+`tools/ida-batch/examples/xref_combattext.py`，原始输出 `xref_combattext.txt`。
 镜像基址 `0x140000000`。生成日期 2026-12-06。本文件为手工维护，不随 `gen_repo3.py` 重建。
 
 ## 1. 一张表看完

@@ -1,24 +1,24 @@
 # 用 IDA 给 SDK 补数据（ida-batch）
 
-本目录是一套「无 PDB 也能跑」的批量脚本，用来从 `D:\ida_db\Dauntless.i64` 里导出
+本目录是一套「无 PDB 也能跑」的批量脚本，用来从 IDA 数据库 `Dauntless.i64` 里导出
 调用关系、地址表、字符串池，并把这些结果并回 SDK 的 `docs/`。
 
 ## 运行方式
 
 ```bat
-D:\IDA94\idat.exe -A -S"D:\ida_db\core_probe.py" D:\ida_db\Dauntless.i64
+idat.exe -A -S"core_probe.py" Dauntless.i64
 ```
 
 要点：
 
 - `-A` 无人值守，处理完自动退出；退出码 0 且日志为空属正常。
-- `-S` 后面跟脚本绝对路径，脚本末尾必须 `ida_pro.qexit(0)`，否则 IDA 会停在交互界面。
+- `-S` 后面跟脚本路径（脚本放当前目录，或写完整路径），脚本末尾必须 `ida_pro.qexit(0)`，否则 IDA 会停在交互界面。
 - 运行前确认没有别的 IDA 进程占用 `.i64`（同一个库不能被两个实例同时打开）。
 - 首次打开 1.6 GB 的库大约 3–5 分钟；之后增量脚本更快。
 
 ## 脚本约定
 
-- 输出一律写到 `D:\ida_db\<名字>.txt`，一行一条，UTF-8。
+- 输出一律写到当前目录的 `<名字>.txt`，一行一条，UTF-8。
 - 打印地址时用 `0x%016X`（镜像基址 `0x140000000`），与 SDK 的 `kExec_*` 对齐。
 - 只做只读遍历（`idautils.XrefsTo/XrefsFrom/FuncItems`），不改名、不打补丁。
 

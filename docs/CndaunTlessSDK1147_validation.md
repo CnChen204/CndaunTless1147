@@ -1,74 +1,75 @@
-# 三源交叉校验报告
+# Three-source cross-check report
 
-同一份 1.14.7 数据用三种独立方法取到，互相校验。这是本仓库相对外部 SDK 的核心差异：
-外部 Dumper-7 SDK 只有一个来源、且版本是 1.4.4；我们是**同版本三源 + 冲突可见**。
+[English](CndaunTlessSDK1147_validation.md) | [简体中文](CndaunTlessSDK1147_validation.zh-CN.md)
 
-## 覆盖率
+The same 1.14.7 data was obtained with three independent methods and cross-checked against each other. Every conflict is listed instead of being hidden.
 
-| 项 | 数值 |
+## Coverage
+
+| Item | Value |
 |---|---|
-| 类（源 A hpp） | 8001 |
-| 类（源 B jmap） | 10451 |
-| 类（源 C 运行时） | 10983 |
-| 类（并集） | 11049 |
-| 三源同时覆盖的类 | 7885 |
-| 仅 hpp | 51 |
-| 仅 jmap | 17 |
-| 仅运行时 | 487 |
-| 结构体（hpp） | 3735 |
-| 结构体（jmap） | 3756 |
-| 结构体（并集） | 3768 |
-| 枚举（hpp） | 1683 |
-| 枚举（jmap） | 1714 |
-| 枚举（并集） | 1715 |
+| Classes (source A, hpp) | 8,001 |
+| Classes (source B, jmap) | 10,451 |
+| Classes (source C, runtime) | 10,983 |
+| Classes (union) | 11,049 |
+| Classes covered by all three sources | 7,885 |
+| hpp only | 51 |
+| jmap only | 17 |
+| runtime only | 487 |
+| Structs (hpp) | 3,735 |
+| Structs (jmap) | 3,756 |
+| Structs (union) | 3,768 |
+| Enums (hpp) | 1,683 |
+| Enums (jmap) | 1,714 |
+| Enums (union) | 1,715 |
 
-## 一致性
+## Consistency
 
-| 项 | 数值 | 说明 |
+| Item | Value | Note |
 |---|---|---|
-| 属性类型取自 hpp | 36481 | 最全，含真实枚举名 |
-| 属性类型取自 jmap | 13119 | hpp 没有该类时 |
-| 属性类型未知（uint8_t 占位） | 6 | 只有运行时 dump 的类 |
-| hpp vs 运行时 属性偏移不一致的类 | 0 | 应为 0；非 0 说明同一类有两个版本资产 |
-| 结构体 hpp vs jmap 偏移不一致 | 0 | 应为 0 |
-| 结构体 hpp vs jmap 大小不一致 | 1 | 应为 0 |
-| 枚举有真实成员名（hpp） | 1681 | jmap 的 NewEnumeratorN 是占位 |
-| 枚举仅 jmap 占位名 | 0 | 这些枚举 hpp 里没有 |
+| Property type from hpp | 36,481 | most complete, includes real enum names |
+| Property type from jmap | 13,119 | when hpp lacks the class |
+| Property type from runtime | 2,216 | classes that only the runtime dump knows |
+| Property type unknown (`uint8_t` placeholder) | 6 | only-runtime classes with no type in any source |
+| Classes whose property offsets disagree between hpp and runtime | 0 | must be 0; non-zero means two asset versions of the same class |
+| Struct offsets disagree between hpp and jmap | 0 | must be 0 |
+| Struct size disagrees between hpp and jmap | 1 | must be 0 |
+| Enums with real member names (hpp) | 1,681 | jmap's `NewEnumeratorN` is a placeholder |
+| Enums with only jmap placeholder names | 0 | those enums are not in hpp |
 
-## 布局自检
+## Layout self-check
 
-| 项 | 类 | 结构体 | 说明 |
+| Item | Classes | Structs | Note |
 |---|---|---|---|
-| 真重叠（起点落在前一属性内，位域 bool 除外） | 0 | 0 | 应为 0 |
-| 属性越界（末地址 > 大小） | 0 | 0 | 应为 0 |
-| 无大小 | 1 | 0 | 只有运行时 dump 的类 |
+| Real overlap (start inside the previous property, bitfield bools excluded) | 0 | 0 | must be 0 |
+| Property out of bounds (last address > size) | 0 | 0 | must be 0 |
+| No size | 1 | 0 | only-runtime classes |
 
-## 结论
+## Conclusion
 
-- 类总数 **11049**，结构体 **3768**，枚举 **1715**。
-- 属性类型有明确来源的（hpp/jmap）占比见上表 `t_from_*`；剩余 `t_unknown` 是只有运行时 dump 的类（jmap 与 hpp 都没加载到）。
-- 类大小以 hpp 的对齐后 Size 为准；运行时 dump 的大小是「最后一个属性末地址」，正好等于 hpp 的 unaligned 值（可交叉验证）。
-- 函数 ParmsSize 以运行时为准：hpp 签名只算形参，**不含蓝图局部变量**（`AoeLocation` hpp=48、运行时=176，按 48 分配栈缓冲会溢出）。
-- 枚举成员名优先取 hpp（真实名字），值取 jmap；两者数量不一致时保留 hpp 名字与顺序值。
+- Class total **11,049**, structs **3,768**, enums **1,715**.
+- Shares of properties with a clear type source (hpp/jmap) are in the `t_from_*` rows above; the remaining `t_unknown` are classes that only the runtime dump knows (neither jmap nor hpp loaded them).
+- Class size takes hpp's aligned Size; the runtime dump size is "last property end address", which equals hpp's unaligned value (cross-validated).
+- Function ParmsSize takes the runtime value: hpp signatures count only formal parameters, **not blueprint locals** (`AoeLocation` hpp = 48, runtime = 176; allocating a 48-byte stack buffer overflows).
+- Enum member names come from hpp (real names); values come from jmap. When the two disagree in count, hpp names and order are kept.
 
-## 编译自检
+## Compile self-check
 
-全部 17,793 个编译单元用 MSVC 14.44.35207 做过纯语法检查（`/nologo /Zs /std:c++20 /EHsc /utf-8`），**0 error**：
+All 17,793 translation units were syntax-checked with MSVC 14.44.35207 (`/nologo /Zs /std:c++20 /EHsc /utf-8`), **0 errors**:
 
-| 范围 | 结果 |
+| Scope | Result |
 |---|---|
-| `include/` 116 个聚合头（enums / structs / 聚合 hpp） | 0 error |
-| `split/` 17,564 个单元（5,245 classes + 5,245 parameters + 5,245 functions.hpp + 1,829 functions.cpp） | 0 error |
+| `include/` 116 aggregate headers (enums / structs / aggregate hpp) | 0 errors |
+| `split/` 17,564 units (5,245 classes + 5,245 parameters + 5,245 functions.hpp + 1,829 functions.cpp) | 0 errors |
 
-为了让「只有前置声明」的陌生类型也能编译：
+So that unknown types with only a forward declaration still compile:
 
-- 按值使用的未知类型 → 输出成 `uint8_t Name[大小]`，注释保留原类型名（大小来自偏移表，布局仍然正确）。
-- 指针指向的未知类型 → 输出成 `struct X* p;`（elaborated 声明，避免成员名与类型名同名时被成员遮蔽）。
+- Unknown type used by value → emitted as `uint8_t Name[size]`, with the original type name in a comment (size from the offset table, layout still correct).
+- Pointer to an unknown type → emitted as `struct X* p;` (elaborated declaration, so a member name equal to the type name does not shadow it).
 
-## native 层交叉验证
+## Native cross-validation
 
-- 覆盖率：native 表 **212 条**，其中 **210 条**能按函数名挂到仓库里的类与 ParmsSize。
-- `ArchonAmmoComponent.MaxAmmoCount` hpp 偏移 `0xB0` ↔ 反汇编 `mov eax,[rbx+0B0h]`（`sub_14220CB00`）**一致**；且该偏移在 native 侧无写入点 → 上限来自数据配置。
-- `GetItemId` 反汇编读 `+0x240/+0x248`，与仓库 `ArchonInventoryItem_Weapon.ItemId@0x70`（hpp 侧 FName）不是同一字段，注意区分。
-- `ApplyArchonPointDamageFromTable` ps=360 与运行时 dump、jmap 三源一致。
-
+- Coverage: **212** native entries, **210** of which can be attached to a class and ParmsSize in the repository by function name.
+- `ArchonAmmoComponent.MaxAmmoCount` hpp offset `0xB0` ↔ disassembly `mov eax,[rbx+0B0h]` (`sub_14220CB00`): **consistent**; and that offset has no write point on the native side → the cap comes from data configuration.
+- `GetItemId` disassembly reads `+0x240/+0x248`, which is **not** the same field as the repository's `ArchonInventoryItem_Weapon.ItemId@0x70` (FName on the hpp side) — distinguish them.
+- `ApplyArchonPointDamageFromTable` ps=360 is consistent across the runtime dump, jmap and hpp.

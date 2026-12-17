@@ -1,0 +1,193 @@
+# Dauntless 1.14.7 SDK
+
+[English](README.md) | [简体中文](README.zh-CN.md)
+
+同一版本三源合并的 Dauntless 1.14.7（`rel-1.14.7-e3ba1016`）SDK。每个字段都记录来源：
+
+| 来源 | 提供 | 为什么需要 |
+|---|---|---|
+| UE4SS_SDK hpp（13,423 文件） | C++ 类型、真实枚举名、对齐 Size、函数签名 | 真实类型最全 |
+| jmap（1.14.7） | 类/结构体/枚举骨架、属性类型、ParmsSize、native 地址 | 机器可读、离线可用 |
+| 运行时反射 dump | 属性偏移/大小、ParmsSize、实际加载的类 | 引擎实测 |
+| IDA 反汇编（native 表） | native 入口 VA、偏移、调用关系 | 唯一能看到 native 读哪个偏移的来源 |
+
+## 统计
+
+| 项 | 值 |
+|---|---|
+| 版本 | Dauntless 1.14.7（`rel-1.14.7-e3ba1016`） |
+| 类总数 | **11,049** |
+| 蓝图类 `*_C` | **6,354** |
+| 结构体 | **3,768** |
+| 枚举 | **1,715**（全部带成员） |
+| 函数 | **38,659**（27,068 带类型形参） |
+| 可调用参数结构体 | **27,845**（`split/*_parameters.hpp`，`pack(1)` + `static_assert`） |
+| 类型安全调用 wrapper | **7,635** |
+| 带 UPROPERTY 注解属性 | **65,621**（类 50,143 + 结构体 15,478） |
+| bool 位域 | **7,135**（按 `byte_mask` 补 `uint8_t bX : 1`） |
+| 类增量大小注释 | **11,048**（`// size 0x6E0 (0x6E0 - 0x610), super ...`） |
+| 属性类型来源 | hpp 36,481 / jmap 13,119 / runtime 2,216 / 未知 6 |
+| 运行时 dump | 1,103,537 行（多份进程导出合并） |
+| native 条目（IDA） | **212** 条 / 212 模块（210 条匹配到类/ParmsSize） |
+| 蓝图字节码 | **14,772** 个函数 / 3,918,166 B（`json/CndaunTlessSDK1147_bytecode.json`） |
+
+## 文件说明
+
+| 文件 | 字节 | 用途 |
+|---|---|---|
+| `json/CndaunTlessSDK1147.json` | 45,578,415 | 全量机读数据（classes+structs+enums，含 source 与校验） |
+| `json/CndaunTlessSDK1147_jmap_stats.json` | 1,286 | jmap 原始统计（object/type 直方图、image_base、engine_offsets） |
+| `json/CndaunTlessSDK1147_cdo.json` | 37,002,880 | 蓝图类 CDO 默认值（来自 jmap property_values；改数值前先查这里） |
+| `docs/CndaunTlessSDK1147_offsets.md` | 270,705 | 常用类及其关联结构体偏移表 |
+| `include/CndaunTlessSDK1147_runtime.hpp` | 1,506 | Call 层宿主执行器接口（`SetExecutor` / `Exec`，不依赖 UE4SS） |
+| `include/CndaunTlessSDK1147_prelude.hpp` | 254,869 | 基础类型别名 + 容器桩 + 4,070 前向声明 |
+| `include/CndaunTlessSDK1147_oop.hpp` | 9,757,508 | 真实继承版（11,043 派生 + 2 扁平，`Oop` 命名空间） |
+| `include/CndaunTlessSDK1147.hpp` | 849,343 | 类大小常量 + 常用类/结构体布局 |
+| `include/CndaunTlessSDK1147_structs.hpp` | 5,384 | 结构体总入口（include 全部模块） |
+| `include/modules/` | 2,629,474 | 按模块的结构体定义：110 模块 / 3,768 结构体 |
+| `include/CndaunTlessSDK1147_enums.hpp` | 366,657 | 全部枚举（1,715 个全部带成员） |
+| `split/` | 14,163,444 | 拆分导出：6,494 个 `<pkg>_classes.hpp` / 11,045 类（完整布局）+ 1,557 个 `<pkg>_functions.cpp`（7,635 个类型安全 wrapper，跳过 812） |
+| `docs/CndaunTlessSDK1147_validation.md` | 3,587 | 三源核对报告 + native 交叉验证 |
+| `docs/CndaunTlessSDK1147_tmap_overrides_fmodel.json` | 44,704 | FModel TMap 类型覆盖（469 个属性名，从 jmap MapProperty 汇总） |
+| `docs/CndaunTlessSDK1147_tmap_overrides_uassetapi.json` | 37,236 | UAssetAPI TMap 覆盖（同数据，格式为 `[Key, Value]` 数组） |
+| `docs/CndaunTlessSDK1147_tmap_overrides_notes.md` | 5,026 | TMap 统计 + 11 组同名冲突（9 组留空不猜） |
+| `json/CndaunTlessSDK1147_native.json` | 78,207 | IDA native 表（212 条，210 条匹配） |
+| `docs/CndaunTlessSDK1147_native.md` | 22,864 | native 全表 + 关键偏移结论 |
+| `json/CndaunTlessSDK1147_bytecode.json` | 9,713,283 | 全部蓝图函数字节码 hex（14,772 个函数 / 3,918,166 B） |
+| `docs/CndaunTlessSDK1147_bytecode.md` | 1,044,594 | 常用类逐 token 反汇编（28 类 / 477 个导出） |
+| `docs/CndaunTlessSDK1147.usmap` | 1,880,434 | FModel 可直接读的二进制映射（11,656 类型 / 1,687 枚举 / 54,728 属性；usmap v3、未压缩） |
+| `docs/CndaunTlessSDK1147_pkg_index.json` | 1,254,657 | 类名 → 包路径（9,797 类 / 9,778 条继承边）；`Runtime::Exec` 需要它对 `local_` 参数填 `MeshComp`/`MovementComp` |
+| `json/CndaunTlessSDK1147_native_ext.json` | 5,716,546 | native 扩展表：13,414 条已知 native（`entry_kind` 区分独立入口与共享 VA） |
+| `docs/CndaunTlessSDK1147_native_ext.md` | 1,705,825 | native 扩展说明与分组明细 |
+
+## 怎么用
+
+1. **查偏移**：`docs/CndaunTlessSDK1147_offsets.md`。
+2. **查所有数据**：`json/CndaunTlessSDK1147.json` —— `classes/structs/enums[full name]`，每个字段带 `ts`（type source）。
+3. **写代码**：加 `-I include`，`#include "CndaunTlessSDK1147.hpp"`（类大小常量 + 常用类/结构体；已带 prelude/enums/structs）。单独用：`CndaunTlessSDK1147_structs.hpp`（全部结构体）、`CndaunTlessSDK1147_enums.hpp`（真实成员名）。全部符号在 `namespace CndaunTless`。
+4. **调蓝图函数**：`fn[].ps` 必须按栈缓冲大小下限使用（`AoeLocation` = 176）。
+5. **看冲突**：`docs/CndaunTlessSDK1147_validation.md` 列出三源一致性统计。
+6. **查默认值**：`json/CndaunTlessSDK1147_cdo.json` —— `{类全名: {属性: 值}}`，来自 jmap `Default__*`。改 CDO 前先查原值（冷却 / 倍率 / 阈值）。示例：`ga_special_skillshot_handler_buff_C.BaseCooldown = 15.0`、`ga_special_skillshot_projectile_C.MaxDistance = 4000.0`、`SplineVelocity = 1900.0`。
+7. **查 native 地址**：`json/CndaunTlessSDK1147_native.json`（`entries[i].va_hex`）/ `docs/CndaunTlessSDK1147_native.md`；偏移表里的 `native` 列同源。
+8. **按包浏览**：`split/<Package>_classes.hpp` —— 每包一个文件，全类 11,045 的完整布局（补 pad 到 size，可直接 `static_assert(sizeof(...))`）。`split` 是可选项：只在重建时加 `--split` 才生成。
+9. **直接调蓝图函数**：`split/<Package>_parameters.hpp` 每个 UFUNCTION 一个参数结构体（形参 + 蓝图局部变量；`#pragma pack(1)`，偏移与引擎一致，`static_assert(sizeof == ParmsSize)` 已编译验证）。`split/<Package>_functions.hpp` 给每个函数一个 `kPs_*`（栈缓冲下限）和一个 `kExec_*`（仅 native 函数；蓝图函数共用同一个 VM thunk，没有独立地址）。用法：`Params::aoe_base_bp_C_ApplyAoEDamage p{}; p.DamageShape = ...; Self->ProcessEvent(Fn, &p);`
+10. **真实继承版**：`include/CndaunTlessSDK1147_oop.hpp` —— `namespace CndaunTless::Oop`，`struct X : public Base`（8,433 派生 + 20 无父扁平）。基类先定义，自身属性偏移已扣掉基类大小。需要基类指针/继承链语义时用它（`Oop::aoe_base_bp_C*` 可赋给 `Oop::ArchonAoe*`）。扁平版仍在 `_structs.hpp` 和 `split/`，两套并存。实测大小：`aoe_base_bp_C` = 0x450、`ih_special_default_aoe_handler_buff_C` = 0x6E0、`eb_special_default_part_bpc_C` = 0x980。
+11. **只用一个引擎/游戏模块的结构体**：`include/modules/<Module>_structs.hpp`（110 模块：`Archon` / `Engine` / `Game` / ...）。每个头只 include 自己依赖的模块（循环模块已按 SCC 合并到一个文件），比 `_structs.hpp` 轻。
+12. **读蓝图函数体**：`docs/CndaunTlessSDK1147_bytecode.md` 是常用类的逐 token 反汇编（`t<index> <EX 操作符> <名字/常量/跳转>`；负值索引已经解析成类/函数/属性路径）。全量在 `json/CndaunTlessSDK1147_bytecode.json`（14,772 个函数的 Kismet hex）。单个函数：`python disasm.py <类短名> [函数]`。
+13. **看 UPROPERTY 注解**：行尾 `// 0x610(0x8)(NoDestructor, NativeAccessSpecifierPublic)` 来自 jmap CPF 标志（去掉 `CPF_` 前缀、`|` 改为逗号）。同偏移同字节的 bool 按 `byte_mask` 展开成 `uint8_t bX : 1; // 0x14C bit5 (Edit, Net)`，空洞补匿名位域 `uint8_t : 2;`，`sizeof` 与引擎相同。
+14. **split 与主头混用**：每个 `.hpp` 都带 `CNDAUNTLESS_1147_*` include guard（代替 `#pragma once`），prelude/enums/structs/modules 在 `split/` 里的副本也带；同时包含主头和 `split/<pkg>_classes.hpp` 不会重定义。
+15. **类型安全的蓝图调用（Call 层）**：`split/<pkg>_functions.cpp` + `_functions.hpp` 为可安全生成的 UFUNCTION 提供强类型 wrapper（`namespace Call`，共 7,635 个，跳过 812 个）。宿主要先注册执行器：`CndaunTless::Runtime::SetExecutor(&MyExec);`（`MyExec` 签名 `bool(void* self, const char* cls, const char* fn, void* parms, unsigned ps)`，内部 FindFunction + ProcessEvent）。然后直接调 `Call::Call_aoe_base_bp_C_ApplyAoEDamage(Self, Shape, RowName, bDivide, Location);` —— 参数逐个赋值、引用参数调用后拷回、返回值直接返回。整个 Call 层不依赖 UE4SS，任何 VM 都能用。
+16. **读 TMap 属性**：FModel 侧导入 `docs/CndaunTlessSDK1147_tmap_overrides_fmodel.json`（`{属性: {Key: 类型, Value: 类型}}`）；UAssetAPI 侧用 `docs/CndaunTlessSDK1147_tmap_overrides_uassetapi.json`（同数据，`[Key, Value]` 数组）。覆盖 jmap 全部 524 个 MapProperty / 469 个属性名，key/value 解析失败 0 条；11 组同名冲突（不同类里 Key/Value 不同）见 `docs/CndaunTlessSDK1147_tmap_overrides_notes.md`。
+17. **二进制映射（.usmap）**：`docs/CndaunTlessSDK1147.usmap` 作为 FModel mappings 直接加载（usmap v3、未压缩；11,656 类型 / 1,687 枚举 / 54,728 属性）。由同一 jmap 生成，类型名与 classes/structs/enums 一一对应，FModel 无需下载映射。
+
+## Call 层怎么用
+
+`split/<pkg>_functions.cpp` 里的 `Call_<Class>_<Function>` 是 `Runtime::Exec` 的薄封装，**不含 ProcessEvent** —— 宿主要自己提供执行器：
+
+```cpp
+#include "CndaunTlessSDK1147_runtime.hpp"
+#include "Engine_functions.hpp"
+
+// cls 是类短名；包路径见 split/<pkg>_functions.hpp 所在文件头
+// （如 "package /Script/Engine"）。用到的类自己映射；未知类返回 false（不会崩）。
+static bool MyExec(void* self, const char* cls, const char* fn, void* parms, unsigned) {
+    if (self == nullptr) return false;
+    static const std::map<std::string, std::wstring> kPkg = {
+        {"Actor", L"/Script/Engine"},
+        {"GameplayStatics", L"/Script/Engine"},
+        {"ArchonBuffableComponent", L"/Script/Archon"},
+    };
+    auto it = kPkg.find(cls);
+    if (it == kPkg.end()) return false;
+    std::wstring full = it->second + L"." + widen(cls) + L":" + widen(fn);
+    auto* f = RC::Unreal::UObjectGlobals::StaticFindObject<RC::Unreal::UFunction>(
+        nullptr, nullptr, full.c_str());
+    if (f == nullptr) return false;
+    RC::Unreal::UObject::ProcessEvent(static_cast<RC::Unreal::UObject*>(self), f, parms);
+    return true;
+}
+
+CndaunTless::Runtime::SetExecutor(&MyExec);   // 启动时调一次
+
+// 然后直接调 wrapper：
+bool has = CndaunTless::Call::Call_Actor_ActorHasTag(actor, tag);
+```
+
+`widen` / `StaticFindObject` / `ProcessEvent` 用你那份 UE4SS 头版本自己填；这里只示意调用顺序和生命周期。`Params::*` 结构体是 POD，可以栈上分配；带 `TArray`/`FString` 的出参调用后自己销毁。
+
+### `kExec_` 为什么不能直接 call
+
+| 标记 | 含义 | `kExec_` 是什么 | 能不能直接 call |
+|---|---|---|---|
+| `(native)` | 有独立 PE 入口 | 函数自身入口 VA（imagebase `0x140000000`） | 能（按 `kPs_` 摆参数块） |
+| `(native, shared_va)` | 与同包内多个函数共用地址（共享 thunk / dump 残留） | 十几个函数共用的同一个地址 | **不能** —— 会静默全落到同一个函数上 |
+| `(vm)` | 蓝图函数 | **所有蓝图函数共用的那个 VM thunk** | 不能 |
+| `(native, no rva)` | `FUNC_Native` 但地址缺失或不在 `.text` | 无 | 不能 |
+
+当前实测计数：`(native)` 10,869 条 / `(native, shared_va)` 768 条 / `(vm)` 16,205 条 / `(native, no rva)` 3 条。注意 `kExec_*` 是**参考地址，不是调用通道** —— 调用一律走上面的 `Call_*`（封装了 ProcessEvent）。
+
+### native 扩展表
+
+`json/CndaunTlessSDK1147_native_ext.json` + `docs/CndaunTlessSDK1147_native_ext.md`：13,414 条已知 native 的 VA / ParmsSize / `entry_kind`，由反射 `na` + split `kExec_` 交叉得到，并与 IDA 反汇编对过。
+
+- `entry_kind = native`：12,288 条，VA 归属唯一函数，可按签名直接 cast 调用
+- `entry_kind = shared_va`：1,123 条，同一 VA 被多个函数共用（共享 thunk / dump 残留），**不是独立入口**
+- `entry_kind = none`：3 条，有 `FUNC_Native` 但 VA 越界/缺失
+
+212 条 `confidence = verified` 是原始 IDA native 表（`docs/..._native.md`），逐条附反汇编行号可核；其余 13,199 条为 `exact`（反射与 split 地址一致），3 条 `name_only`。直接调用 native 前先看 `entry_kind` 和 `confidence`。
+
+## 已知缺口
+
+- **覆盖率（本轮打包实测，别拿类数量反推）**：38,659 函数里 27,845 有参数结构体（72.0%），10,814 没有。缺的分两类：`ps=0` 的（本身没参数可摆）和 jmap `fl` 全空、形参与蓝图局部变量无法区分（硬生成会把局部变量当形参，调用即崩）。wrapper 总数 7,635。
+- **CDO 覆盖 9,407 / 11,049（85.1%）**：只有 jmap 里有 `Default__*` 的类才有工厂默认值，其余 1,642 类缺失（进程里从未实例化）。改数值前先确认类在 `cdo.json` 里。
+- **`pkg_index` 11,046 / 11,049**：3 个类在 split 里没有 `struct` 定义（`sz` 缺失或无名），`Exec` 对查不到的类回退 `FindFirstOf`。
+- **`oop.hpp` 11,045 / 11,049**：4 个类没有 `sz`/父类，只出现在扁平区。
+- **768 个 `kExec_` 地址不是独立入口**：10,869 条 `(native)` 里 314 组（768 条）共用同一地址（共享 thunk / dump 残留），已标 `(native, shared_va)`；按这种地址直接 call 会静默落到同一个函数上。
+- **native 扩展表 13,414 条**：212 条经 IDA 反汇编三方验证（VA + 调用者 + ParmsSize），13,202 条由反射 `na` × split `kExec` 交叉推断。它不是 native 全量清单；标 `shared_va` 的 1,123 条不可当独立入口。
+- **属性注解 96.8%（50,143 / 51,822）**：1,679 个类属性没有 UPROPERTY 注解（dump `fl == 0`，属性本身无标记，补也没得补）；结构体属性另计。
+- **7,635 个 wrapper 只验证了能编译**，没有运行时调用验证。`Runtime::Exec` 是用户实现的，传错 `cls` 只会让 `StaticFindObject` 返回空，不会报错。
+- 只在运行时 dump 里出现的类，属性类型回退 `uint8_t`（hpp 和 jmap 都不认识那个 pak 类）。已用 `GetCPPType` + `ExtendedTypeText` 补齐容器元素类型，裸容器 0 条，未类型化属性 0 条。
+- 蓝图形参与局部变量按 jmap `CPF_Parm` 区分（参数结构体里注 `Parm`/`local`）；个别函数 jmap 没标，按 `local` 处理。
+- bool 位域是 C++ 位域（`uint8_t bVisible : 1`），**不能取地址**；按偏移改要 `*(uint8_t*)((char*)obj + 0x14C) |= 0x20`，掩码在属性行尾 `bitN` 注释里。
+- 蓝图字节码只做 token 级反汇编（`Exports[].ScriptBytecode`），没有还原成高级控制流（if/循环仍是 `JumpIfNot`/`PushExecutionFlow`）；`CodeOffset` 是字节偏移，要按 token 级起始偏移得另配长度表。
+
+## 重建（三步 + 索引）
+
+生成脚本都在 `tools/`。**使用方只需要第 2–5 步**（只依赖随包的 `json/` 和 `split/`）；第 1 步是维护者工具链。改了源数据或游戏更新后按顺序跑：
+
+1. `python gen_repo3.py --split` —— 三源合并，生成 `json/ include/ split/ docs/`（**维护者工具链**：生成器依赖反射 dump 与 jmap，不随包发布；发布包已含该步产物，仅数据源更新时才需要）
+2. `python tools/gen_wrappers_p0.py --apply` —— 按 jmap `CPF_Parm` 标记补 Call 层 wrapper
+3. `python tools/gen_noargs_p0b.py --apply` —— 补 `ps=0` 函数的 wrapper
+4. `python tools/gen_annot_p0.py --apply` —— 补 UPROPERTY 注解（写 `json/` 的 `pf` 与 `split/*_classes.hpp` 行尾）
+5. `python tools/gen_pkg_index.py` —— 重建 `docs/<NAME>_pkg_index.json`（类名 → 包路径）
+
+三个 `--apply` 脚本默认 dry-run（打印统计、不写盘）。路径默认取脚本所在目录的上级，可用 `SDK_DIR=<仓库根>` 或 `--sdk <仓库根>` 覆盖。
+
+**顺序**：三个补丁脚本会整文件重写 `split/*_functions.*` / `split/*_classes.hpp`，必须在 `gen_repo3.py --split` 之后跑。回滚重跑 `gen_repo3.py --split` 即可。
+
+## 编译自检
+
+全部 17,793 个翻译单元用 MSVC 14.44.35207 语法检查（`/nologo /Zs /std:c++20 /EHsc /utf-8`），**0 错误**：
+
+| 范围 | 结果 |
+|---|---|
+| `include/` 116 个聚合头（enums / structs / 聚合 hpp） | 0 错误 |
+| `split/` 17,564 个单元（5,245 类 + 5,245 参数 + 5,245 functions.hpp + 1,829 functions.cpp） | 0 错误 |
+
+为让未知类型（只有前向声明）也能编译：
+
+- 未知类型按值出现的字段 → 生成 `uint8_t Name[size]`，原类型名写在注释里（size 取偏移表，布局仍正确）
+- 未知类型指针 → 生成 `struct X* p;`（elaborated declaration，成员名与类型名同名时不遮蔽）
+
+## 用 IDA 补调用关系（可选）
+
+反射 dump 告诉你有谁和哪些字段，IDA 补谁调谁、代码在哪。
+本仓库随包带 `tools/ida-batch/` 批量脚本：
+
+```bat
+idat.exe -A -S"core_probe.py" Dauntless.i64
+```
+
+- 脚本约定和坑：`tools/ida-batch/run_ida_script.md`。
+- 抽样结论：`docs/CndaunTlessSDK1147_xref_combattext.md`（战斗文字 / UMG TextBlock 周边 11 个 native 的调用者与被调用者）。
+- 实测限制：该 IDB 无 PDB，162,919 个名字里不含 `ProcessEvent` / `GObjects` 等核心符号，类型库无 `FFrame`。所以 IDA 能补调用关系和地址，补不了类型定义。

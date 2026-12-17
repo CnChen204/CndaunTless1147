@@ -1,25 +1,27 @@
-﻿# tools/ — 随包生成脚本
+# tools/ — generation scripts shipped with the package
 
-这些脚本只读写 `<仓库根>/json` 与 `<仓库根>/split`，用来重建调用层与注解。**必须按顺序跑**，因为三个 `--apply` 脚本都是整文件重写。
+[English](README.md) | [简体中文](README.zh-CN.md)
 
-| 顺序 | 脚本 | 作用 | 默认 |
+These scripts only read and write `<repo root>/json` and `<repo root>/split`, to rebuild the call layer and annotations. **Run them in order** — the three `--apply` scripts rewrite whole files.
+
+| Order | Script | Purpose | Default |
 |---|---|---|---|
-| 1 | `gen_repo3.py --split` | 三源合并，生成 `json/ include/ split/ docs/` | 不随包发布（仓库外工具链） |
-| 2 | `gen_wrappers_p0.py` | 按 jmap `CPF_Parm` 标志补 `Call_` wrapper | 干跑，`--apply` 写盘 |
-| 3 | `gen_noargs_p0b.py` | 补 `ps=0` 无参函数 wrapper | 干跑，`--apply` 写盘 |
-| 4 | `gen_annot_p0.py` | 补 UPROPERTY 注解（写 `json` 的 `pf` 与 `split/*_classes.hpp` 行尾） | 干跑，`--apply` 写盘 |
-| 5 | `gen_pkg_index.py` | 生成 `docs/<NAME>_pkg_index.json`（类名 → 包路径 + 继承） | 直接写盘 |
+| 1 | `gen_repo3.py --split` | three-source merge, generates `json/ include/ split/ docs/` | not shipped (maintainer toolchain outside the repo) |
+| 2 | `gen_wrappers_p0.py` | add `Call_` wrappers per jmap `CPF_Parm` flags | dry-run; `--apply` writes |
+| 3 | `gen_noargs_p0b.py` | add wrappers for `ps=0` no-parameter functions | dry-run; `--apply` writes |
+| 4 | `gen_annot_p0.py` | add UPROPERTY annotations (writes `pf` in `json` and line tails in `split/*_classes.hpp`) | dry-run; `--apply` writes |
+| 5 | `gen_pkg_index.py` | generate `docs/<NAME>_pkg_index.json` (class name -> package path + inheritance) | writes directly |
 
-## 路径
+## Paths
 
-- 仓库根默认取「脚本所在目录的上一级」，可用 `SDK_DIR=<仓库根>` 环境变量或 `--sdk <仓库根>` 参数覆盖。
-- `gen_annot_p0.py` 还需要 UE4SS 反射 dump 目录（内含 `cls_*.ndjson`）：默认 `DUMP_DIR` 环境变量，否则 `<仓库根>/../sdk1147`。目录不存在时该步会跳过 dump 交叉确认，只用 jmap 的 `fl` 位，结果仍可用但注解少一部分。
+- The repo root defaults to "the directory above the script"; override with the `SDK_DIR=<repo root>` env var or the `--sdk <repo root>` argument.
+- `gen_annot_p0.py` also needs a UE4SS reflection dump directory (containing `cls_*.ndjson`): via the `DUMP_DIR` env var, otherwise `<repo root>/../sdk1147`. If that directory is missing, this step skips dump cross-confirmation and uses only jmap's `fl` bits; the result is still usable but has fewer annotations.
 
-## 回滚
+## Rollback
 
-重跑 `gen_repo3.py --split` 即可把 `split/` 恢复到重建状态；`json/CndaunTlessSDK1147.json` 的 `pf` 字段同理。
+Re-run `gen_repo3.py --split` to restore `split/` to the rebuilt state; the same applies to the `pf` field of `json/CndaunTlessSDK1147.json`.
 
-## 口径提醒
+## Notes
 
-- `kPs_` 对**蓝图函数**是「形参 + 蓝图局部变量」的整块栈大小，只能要求 `参数和 ≤ ps`，**不能等式校验**（例：`SetTextOpacity` 签名两版一致，`ps=128` 而参数和只有 24）。
-- `kExec_*` 是参考地址，不是调用通道；`(native, shared_va)` 的地址被多个函数共用，按它 call 会静默落到同一个函数。
+- `kPs_` for **blueprint functions** is the whole stack size of "formal parameters + blueprint locals"; only `sum(parameters) <= ps` can be required, **not equality** (e.g. `SetTextOpacity` has the same signature in both versions, `ps=128` while the parameter sum is only 24).
+- `kExec_*` is a reference address, not a call channel; a `(native, shared_va)` address is shared by several functions and calling it silently lands on the same function.
