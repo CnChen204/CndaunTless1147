@@ -2,6 +2,17 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## Static tooling and gap register (2026-12-18)
+
+No generated JSON, headers, `split/`, or `include/` changed; only documentation, read-only tools, and metadata were added:
+
+- Added `docs/CndaunTlessSDK1147_static_gap_register.md` / `.zh-CN.md` — persistent register of the 5 audited static gaps (6 rows) with measured values, causes, status (recorded / blocked / pending decision), and the regeneration blocker (missing runtime reflection dump; `xunlianchang.jmap` newer than last generation)
+- Added `docs/CndaunTlessSDK1147_ui_activation_investigation.md` / `.zh-CN.md` — dead-code / UI activation investigation template with evidence levels (L1–L3), class/widget/function/CDO checks, and "runtime unclosed" reporting rules
+- Added `tools/query_sdk.py` — read-only lookup by `--class`, `--field`, `--func`, `--va`, optional `--offset` / `--class` narrowing, `--exact`, `--limit`; output includes offset, size, `ps`, `entry_kind`, `confidence`; exit 0 hit / 1 no match / 2 error
+- Added `tools/export_index.py` — exports CSV and/or SQLite (`classes`, `properties`, `functions`, `natives`, `meta`) to `--out` (default `./sdk_index_out`), refusing writes inside `json/`, `split/`, `include/`, `docs/`
+- Updated README EN/ZH (index, files table, quick lookup path) and tools/README EN/ZH; regenerated `MANIFEST.txt`; `python tools/verify_manifest.py` reports `fail=0`
+- Scope limits: static lookups only, no runtime verification; no release-check shell script was added
+
 ## Static data gap audit (2026-12-17)
 
 Read-only audit of 5 known static gaps against the generator sources; no generated C++ headers, `split/`, `include/`, or JSON changed, and targeted regeneration executed: 0 items. Full `gen_repo3.py` regeneration is blocked because the runtime reflection dump directory it walks is absent on disk.

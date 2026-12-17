@@ -12,6 +12,18 @@
 | 4 | `gen_annot_p0.py` | 补 UPROPERTY 注解（写 `json` 的 `pf` 与 `split/*_classes.hpp` 行尾） | 干跑，`--apply` 写盘 |
 | 5 | `gen_pkg_index.py` | 生成 `docs/<NAME>_pkg_index.json`（类名 → 包路径 + 继承） | 直接写盘 |
 
+## 查询与导出工具（只读）
+
+这些工具只读取随包数据；`query_sdk.py` 不写盘，`export_index.py` 只写 `--out` 指定目录（默认 `./sdk_index_out`；拒绝写入仓库内 `json/`、`split/`、`include/`、`docs/`）。
+
+- `python3 tools/query_sdk.py --class <类>` —— 类摘要（父类、大小、包、CDO key 是否存在、属性、函数、native 匹配）。
+- `python3 tools/query_sdk.py --field <名>` —— 属性检索；可加 `--offset <十进制|0x十六进制>` 和/或 `--class <子串>` 缩小范围；单独 `--offset` 列出该偏移的全部属性。
+- `python3 tools/query_sdk.py --func <名>` —— 函数检索，显示 ParmsSize、参数个数、native 地址，以及命中时的 native_ext `entry_kind` / `confidence`。
+- `python3 tools/query_sdk.py --va <十进制|0x十六进制>` —— 按数值 VA 同时查 `native.json` 与 `native_ext.json`；显示 shared-VA 标记、confidence 与 `ida_evidence` 行号。
+- 通用选项：`--exact`（精确名称匹配）、`--limit N`（默认 40）、`--sdk <根目录>`（默认仓库根）。退出码 0 = 命中、1 = 无匹配、2 = 错误。
+- `python3 tools/export_index.py --out ../sdk_index_out [--format csv|sqlite|both] [--sdk <根目录>]` —— 写出 `classes.csv`、`properties.csv`、`functions.csv`、`natives.csv` 和/或 `sdk_index.sqlite`（表 `classes`、`properties`、`functions`、`natives`、`meta`，带索引）。默认格式 `both`。
+- 仅静态查询（无运行时验证）；已知缺口见 `docs/CndaunTlessSDK1147_static_gap_register.zh-CN.md`。
+
 ## 路径
 
 - 仓库根默认取「脚本所在目录的上一级」，可用 `SDK_DIR=<仓库根>` 环境变量或 `--sdk <仓库根>` 参数覆盖。

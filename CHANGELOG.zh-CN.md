@@ -2,6 +2,17 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## 静态工具与缺口登记（2026-12-18）
+
+未改动任何生成 JSON、头文件、`split/` 或 `include/`；仅新增文档、只读工具与元数据：
+
+- 新增 `docs/CndaunTlessSDK1147_static_gap_register.md` / `.zh-CN.md` —— 5 项已审计静态缺口（6 行）的持久登记表，含实测值、原因、状态（记录保留 / 受阻 / 待裁定），以及重生成阻塞条件（缺失运行时反射 dump；`xunlianchang.jmap` 晚于最后一次生成）
+- 新增 `docs/CndaunTlessSDK1147_ui_activation_investigation.md` / `.zh-CN.md` —— 死代码 / UI 激活调查模板，含证据等级（L1–L3）、类/控件/函数/CDO 检查项，以及“运行时未闭环”的报告规则
+- 新增 `tools/query_sdk.py` —— 只读检索：`--class`、`--field`、`--func`、`--va`，可选 `--offset` / `--class` 缩小范围、`--exact`、`--limit`；输出含偏移、大小、`ps`、`entry_kind`、`confidence`；退出码 0 命中 / 1 无匹配 / 2 错误
+- 新增 `tools/export_index.py` —— 将 CSV 和/或 SQLite（表 `classes`、`properties`、`functions`、`natives`、`meta`）导出到 `--out`（默认 `./sdk_index_out`），拒绝写入 `json/`、`split/`、`include/`、`docs/`
+- 更新 README 中英（文档索引、文件表、轻量检索路径）与 tools/README 中英；重新生成 `MANIFEST.txt`；`python tools/verify_manifest.py` 报告 `fail=0`
+- 范围限制：仅静态查询，无运行时验证；未新增发布校验 shell 脚本
+
 ## 静态数据缺口审计（2026-12-17）
 
 对 5 项已知静态缺口与生成器源做只读审计；未改动任何生成 C++ 头文件、`split/`、`include/` 或 JSON，定向重生成执行项数：0。`gen_repo3.py` 完整重生成受阻，因为它遍历的运行时反射 dump 目录不在磁盘上。

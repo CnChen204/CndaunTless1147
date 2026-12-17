@@ -15,6 +15,8 @@
 
 - [覆盖链与数据边界](docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md) —— 静态层级地图、证据等级、实测数字与边界。
 - [无效修改排查索引](docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md) —— 按症状组织的静态排查步骤与运行时验证边界。
+- [静态数据缺口登记表](docs/CndaunTlessSDK1147_static_gap_register.zh-CN.md) —— 已知静态数据缺口、阻塞项与原因。
+- [死代码 / UI 激活调查模板](docs/CndaunTlessSDK1147_ui_activation_investigation.zh-CN.md) —— “控件/改动没效果”排查清单与证据等级。
 - [固定版本与完整性校验](#固定版本与完整性校验)
 - [轻量检索路径](#轻量检索路径)
 
@@ -57,6 +59,10 @@
 | `docs/CndaunTlessSDK1147_validation.md` | 7,556 | 三源核对报告 + native 交叉验证 |
 | `docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md` | 13,848 | 覆盖链与数据边界（简体中文） |
 | `docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md` | 15,809 | 无效修改排查索引（简体中文） |
+| `docs/CndaunTlessSDK1147_static_gap_register.md` | 3,734 | 已知静态数据缺口与阻塞项（English） |
+| `docs/CndaunTlessSDK1147_static_gap_register.zh-CN.md` | 3,582 | 已知静态数据缺口与阻塞项（简体中文） |
+| `docs/CndaunTlessSDK1147_ui_activation_investigation.md` | 4,615 | 死代码 / UI 激活调查模板（English） |
+| `docs/CndaunTlessSDK1147_ui_activation_investigation.zh-CN.md` | 4,287 | 死代码 / UI 激活调查模板（简体中文） |
 | `docs/CndaunTlessSDK1147_tmap_overrides_fmodel.json` | 44,704 | FModel TMap 类型覆盖（469 个属性名，从 jmap MapProperty 汇总） |
 | `docs/CndaunTlessSDK1147_tmap_overrides_uassetapi.json` | 37,236 | UAssetAPI TMap 覆盖（同数据，格式为 `[Key, Value]` 数组） |
 | `docs/CndaunTlessSDK1147_tmap_overrides_notes.md` | 5,026 | TMap 统计 + 11 组同名冲突（9 组留空不猜） |
@@ -68,7 +74,7 @@
 | `docs/CndaunTlessSDK1147_pkg_index.json` | 1,461,879 | 类名 → 包路径（11,046 类 / 11,044 条继承边）；`Runtime::Exec` 需要它对 `local_` 参数填 `MeshComp`/`MovementComp` |
 | `json/CndaunTlessSDK1147_native_ext.json` | 6,887,644 | native 扩展表：13,414 条已知 native（`entry_kind` 区分独立入口与共享 VA） |
 | `docs/CndaunTlessSDK1147_native_ext.md` | 1,832,522 | native 扩展说明与分组明细 |
-| `MANIFEST.txt` | 2,852,762 | 其余每个跟踪文件的字节数 + SHA-256（完整性校验） |
+| `MANIFEST.txt` | 2,853,499 | 其余每个跟踪文件的字节数 + SHA-256（完整性校验） |
 
 ## 固定版本与完整性校验
 
@@ -93,12 +99,13 @@ python3 tools/verify_manifest.py
 只是现有数据入口的索引，不推断玩法语义、不编造热点：
 
 1. 在 `json/CndaunTlessSDK1147.json` 的 `classes` / `structs` / `enums` 中找到目标；看类的 `pp`（偏移、大小、类型、`ts`）与 `fn`（`ps`、`p`）。
-2. 查布局细节打开 `split/<Package>_classes.hpp` 或 `include/...`；结合 `docs/CndaunTlessSDK1147_offsets.md` 与 `docs/CndaunTlessSDK1147_validation.md` 的冲突记录核对。
-3. 调函数前检查 `split/<Package>_parameters.hpp` 的参数结构体、`_functions.hpp` 的 `kPs_*` / `kExec_*`，以及 `_functions.cpp` / `_functions.hpp` 的 wrapper；用法见下文「Call 层怎么用」。缺少 wrapper/结构体是覆盖率边界，不证明函数不存在。
-4. 查 native 条目用 `json/CndaunTlessSDK1147_native.json` 与 `json/CndaunTlessSDK1147_native_ext.json`（`entry_kind`、`confidence`）；绝不直接调用 `(vm)` 或 `shared_va`（见上表）。
-5. 默认值看 `json/CndaunTlessSDK1147_cdo.json`（9,407 / 11,049 类；仅工厂默认值，缺失的 1,642 类是采集进程从未实例化）。
-6. 蓝图函数体看 `docs/CndaunTlessSDK1147_bytecode.md` / `json/CndaunTlessSDK1147_bytecode.json`（仅 token 级，不是 CFG/伪代码）。
-7. 改了没效果按 [无效修改排查索引](docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md) 排查；外部反馈（如 `Table.Values`）在实机复现前一律待验证。
+2. 轻量检索工具（只读）：`python3 tools/query_sdk.py --class <类>` / `--field <名>` / `--func <名>` / `--va 0x...`（字段检索可加 `--offset` 或 `--class` 缩小范围）；`python3 tools/export_index.py --out ../sdk_index_out` 可把 CSV/SQLite 索引导出到仓库外。见 [tools/README.zh-CN.md](tools/README.zh-CN.md)。
+3. 查布局细节打开 `split/<Package>_classes.hpp` 或 `include/...`；结合 `docs/CndaunTlessSDK1147_offsets.md` 与 `docs/CndaunTlessSDK1147_validation.md` 的冲突记录核对。
+4. 调函数前检查 `split/<Package>_parameters.hpp` 的参数结构体、`_functions.hpp` 的 `kPs_*` / `kExec_*`，以及 `_functions.cpp` / `_functions.hpp` 的 wrapper；用法见下文「Call 层怎么用」。缺少 wrapper/结构体是覆盖率边界，不证明函数不存在。
+5. 查 native 条目用 `json/CndaunTlessSDK1147_native.json` 与 `json/CndaunTlessSDK1147_native_ext.json`（`entry_kind`、`confidence`）；绝不直接调用 `(vm)` 或 `shared_va`（见上表）。
+6. 默认值看 `json/CndaunTlessSDK1147_cdo.json`（9,407 / 11,049 类；仅工厂默认值，缺失的 1,642 类是采集进程从未实例化）。
+7. 蓝图函数体看 `docs/CndaunTlessSDK1147_bytecode.md` / `json/CndaunTlessSDK1147_bytecode.json`（仅 token 级，不是 CFG/伪代码）。
+8. 改了没效果按 [无效修改排查索引](docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md) 与 [死代码 / UI 激活调查模板](docs/CndaunTlessSDK1147_ui_activation_investigation.zh-CN.md) 排查；外部反馈（如 `Table.Values`）在实机复现前一律待验证。已知缺口见 [静态数据缺口登记表](docs/CndaunTlessSDK1147_static_gap_register.zh-CN.md)。
 
 ## 怎么用
 

@@ -12,6 +12,18 @@ These scripts only read and write `<repo root>/json` and `<repo root>/split`, to
 | 4 | `gen_annot_p0.py` | add UPROPERTY annotations (writes `pf` in `json` and line tails in `split/*_classes.hpp`) | dry-run; `--apply` writes |
 | 5 | `gen_pkg_index.py` | generate `docs/<NAME>_pkg_index.json` (class name -> package path + inheritance) | writes directly |
 
+## Lookup and export tools (read-only)
+
+These tools only read bundled data; `query_sdk.py` writes nothing, and `export_index.py` writes only to `--out` (default `./sdk_index_out`; writing inside the repository's `json/`, `split/`, `include/`, or `docs/` is refused).
+
+- `python3 tools/query_sdk.py --class <Class>` — class summary (super, size, package, CDO key presence, properties, functions, native matching).
+- `python3 tools/query_sdk.py --field <name>` — property search; narrow with `--offset <dec|0xhex>` and/or `--class <substring>`; `--offset` alone lists all properties at that offset.
+- `python3 tools/query_sdk.py --func <name>` — function search with ParmsSize, parameter count, native address, and native_ext `entry_kind` / `confidence` when matched.
+- `python3 tools/query_sdk.py --va <dec|0xhex>` — lookup in `native.json` and `native_ext.json` by numeric VA; shows shared-VA flag, confidence, and `ida_evidence` line.
+- Common options: `--exact` (exact name match), `--limit N` (default 40), `--sdk <root>` (default: repository root). Exit code 0 = hit, 1 = no match, 2 = error.
+- `python3 tools/export_index.py --out ../sdk_index_out [--format csv|sqlite|both] [--sdk <root>]` — writes `classes.csv`, `properties.csv`, `functions.csv`, `natives.csv` and/or `sdk_index.sqlite` (tables `classes`, `properties`, `functions`, `natives`, `meta` with indexes). Default format: `both`.
+- Static lookups only (no runtime verification); known gaps: `docs/CndaunTlessSDK1147_static_gap_register.md`.
+
 ## Paths
 
 - The repo root defaults to "the directory above the script"; override with the `SDK_DIR=<repo root>` env var or the `--sdk <repo root>` argument.
