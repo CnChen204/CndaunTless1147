@@ -13,7 +13,7 @@
 - CDO: 9,407 / 11,049 classes have factory defaults in `cdo.json` (the previous version's count came from a single-scene dump: 6,966 / 9,800)
 
 ### Call layer
-- `include/CndaunTlessSDK1147_runtime.hpp`: `Runtime::SetExecutor` / `Runtime::Exec` host interface (no UE4SS dependency)
+- `include/CndaunTlessSDK1147_runtime.hpp`: `Runtime::SetExecutor` / `Runtime::Exec` executor interface (no UE4SS dependency)
 - `split/*_functions.cpp` / `*_functions.hpp`: 7,635 type-safe wrappers (`namespace Call`); parameters assigned one by one, reference parameters copied back after the call, return values returned directly; parameter structs `pack(1)` + `static_assert(sizeof == ParmsSize)`
 - `ps=0` functions (15,440) have a stack lower bound `kPs_*`; no more `kExec_` marked `(vm)` / `(native, no rva)` that look callable (see the gaps table)
 

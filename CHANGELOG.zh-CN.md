@@ -13,7 +13,7 @@
 - CDO：9,407 / 11,049 类有工厂默认值在 `cdo.json`（上一版数字来自单场景 dump，写的是 6,966 / 9,800）
 
 ### Call 层
-- `include/CndaunTlessSDK1147_runtime.hpp`：`Runtime::SetExecutor` / `Runtime::Exec` 宿主接口（不依赖 UE4SS）
+- `include/CndaunTlessSDK1147_runtime.hpp`：`Runtime::SetExecutor` / `Runtime::Exec` 执行器接口（不依赖 UE4SS）
 - `split/*_functions.cpp` / `*_functions.hpp`：7,635 个类型安全 wrapper（`namespace Call`），参数逐个赋值、引用参数调用后拷回、返回值直接返回；参数结构体 `pack(1)` + `static_assert(sizeof == ParmsSize)`
 - `ps=0` 函数（15,440）有栈缓冲下限 `kPs_*`，不再有标成 `(vm)`/`(native, no rva)` 却看起来能调用的 `kExec_`（见缺口表）
 

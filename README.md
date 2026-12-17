@@ -6,7 +6,7 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 
 | Source | Provides | Why it matters |
 |---|---|---|
-| UE4SS_SDK hpp (13,423 files) | C++ types, real enum names, aligned Size, function signatures | Most complete real types |
+| UE4SS_SDK headers (13,423 files) | type layouts, real enum names, aligned Size, function signatures | Most complete real types |
 | jmap (1.14.7) | Class/struct/enum skeletons, property types, ParmsSize, native addresses | Machine-readable, offline |
 | Runtime reflection dump | Property offsets/sizes, ParmsSize, classes actually loaded | Engine ground truth |
 | IDA disassembly (native table) | native entry VAs, offsets invisible elsewhere, call relations | Only source that shows which offset a native reads |
@@ -39,7 +39,7 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 | `json/CndaunTlessSDK1147_jmap_stats.json` | 1,286 | Raw jmap statistics (object/type histograms, image_base, engine_offsets) |
 | `json/CndaunTlessSDK1147_cdo.json` | 37,002,880 | Blueprint class CDO defaults (jmap property_values; check here before changing numbers) |
 | `docs/CndaunTlessSDK1147_offsets.md` | 270,705 | Offsets of common classes and related structs |
-| `include/CndaunTlessSDK1147_runtime.hpp` | 1,506 | Host executor interface for the Call layer (`SetExecutor` / `Exec`, no UE4SS dependency) |
+| `include/CndaunTlessSDK1147_runtime.hpp` | 1,506 | Call-layer executor interface (`SetExecutor` / `Exec`, no UE4SS dependency) |
 | `include/CndaunTlessSDK1147_prelude.hpp` | 254,869 | Base type aliases + container stubs + 4,070 forward declarations |
 | `include/CndaunTlessSDK1147_oop.hpp` | 9,757,508 | Real-inheritance version (11,043 derived + 2 flat, `Oop` namespace) |
 | `include/CndaunTlessSDK1147.hpp` | 849,343 | Size constants + layouts of common classes/structs |
@@ -64,56 +64,31 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 
 1. **Look up offsets**: `docs/CndaunTlessSDK1147_offsets.md`.
 2. **Look up everything**: `json/CndaunTlessSDK1147.json` — `classes/structs/enums[full name]`, each field carries `ts` (type source).
-3. **Write code**: add `-I include` and `#include "CndaunTlessSDK1147.hpp"` (size constants + common classes/structs; already pulls in prelude/enums/structs). Standalone: `CndaunTlessSDK1147_structs.hpp` (all structs), `CndaunTlessSDK1147_enums.hpp` (real member names). All symbols live in `namespace CndaunTless`.
+3. **Headers and JSON**: `include/` carries the type layout as headers (size constants + classes/structs/enums; standalone variants `_structs.hpp` / `_enums.hpp`). `json/` carries the same data machine-readably. All symbols live in `namespace CndaunTless`.
 4. **Call blueprint functions**: `fn[].ps` must be treated as the lower bound of the stack buffer size (`AoeLocation` = 176).
 5. **Make conflicts visible**: `docs/CndaunTlessSDK1147_validation.md` lists three-source consistency statistics.
 6. **Look up default values**: `json/CndaunTlessSDK1147_cdo.json` — `{full class name: {property: value}}`, from jmap `Default__*`. Check the original value before changing a CDO (cooldown / multiplier / threshold). Examples: `ga_special_skillshot_handler_buff_C.BaseCooldown = 15.0`, `ga_special_skillshot_projectile_C.MaxDistance = 4000.0`, `SplineVelocity = 1900.0`.
 7. **Look up native addresses**: `json/CndaunTlessSDK1147_native.json` (`entries[i].va_hex`) / `docs/CndaunTlessSDK1147_native.md`; the `native` column in the offset table comes from the same source.
 8. **Browse per package**: `split/<Package>_classes.hpp` — one file per package, full layout of all 11,045 classes (padding from 0 to size, so `static_assert(sizeof(...))` works directly). `split` is optional: it is only generated when rebuilding with `--split`.
-9. **Call blueprint functions directly**: `split/<Package>_parameters.hpp` has one parameter struct per UFUNCTION (formal parameters + blueprint locals; `#pragma pack(1)`, offsets identical to the engine, `static_assert(sizeof == ParmsSize)` already compiles). `split/<Package>_functions.hpp` provides `kPs_*` (stack buffer lower bound) and `kExec_*` for native functions (blueprint functions share one VM thunk and get no address). Usage: `Params::aoe_base_bp_C_ApplyAoEDamage p{}; p.DamageShape = ...; Self->ProcessEvent(Fn, &p);`
+9. **Call blueprint functions directly**: `split/<Package>_parameters.hpp` has one parameter struct per UFUNCTION (formal parameters + blueprint locals; `#pragma pack(1)`, offsets identical to the engine, `static_assert(sizeof == ParmsSize)` already compiles). `split/<Package>_functions.hpp` provides `kPs_*` (stack buffer lower bound) and `kExec_*` for native functions (blueprint functions share one VM thunk and get no address).
 10. **Real-inheritance version**: `include/CndaunTlessSDK1147_oop.hpp` — `namespace CndaunTless::Oop`, `struct X : public Base` (8,433 derived + 20 parentless flat). Bases are defined first, own property offsets already subtract the base size. Use it when you need base-pointer/inheritance-chain semantics (`Oop::aoe_base_bp_C*` assigns to `Oop::ArchonAoe*`). The flat version still exists in `_structs.hpp` and `split/`; both coexist. Measured sizes: `aoe_base_bp_C` = 0x450, `ih_special_default_aoe_handler_buff_C` = 0x6E0, `eb_special_default_part_bpc_C` = 0x980.
 11. **Only one engine/game module's structs**: `include/modules/<Module>_structs.hpp` (110 modules: `Archon` / `Engine` / `Game` / ...). Each header includes only the modules it depends on (cyclic modules are merged into one file via SCC), so it is lighter than pulling `_structs.hpp`.
 12. **Read blueprint function bodies**: `docs/CndaunTlessSDK1147_bytecode.md` is the per-token disassembly of common classes (`t<index> <EX opcode> <name/constant/jump>`; negative indices already resolved to class/function/property paths). Full data in `json/CndaunTlessSDK1147_bytecode.json` (Kismet hex of 14,772 functions). For a single function: `python disasm.py <class short name> [function]`.
 13. **See UPROPERTY annotations**: the trailing `// 0x610(0x8)(NoDestructor, NativeAccessSpecifierPublic)` comes from jmap CPF flags (`CPF_` prefix stripped, `|` turned into commas). bools sharing a byte at the same offset are expanded via `byte_mask` into `uint8_t bX : 1; // 0x14C bit5 (Edit, Net)`, holes become anonymous bitfields `uint8_t : 2;`, and `sizeof` matches the engine.
 14. **Mix split and the main headers**: every `.hpp` carries a `CNDAUNTLESS_1147_*` include guard (instead of `#pragma once`); prelude/enums/structs/modules copies inside `split/` are guarded too, so including both the main header and `split/<pkg>_classes.hpp` does not redefine anything.
-15. **Type-safe blueprint calls (Call layer)**: `split/<pkg>_functions.cpp` + `_functions.hpp` provide a strongly typed wrapper per safely generatable UFUNCTION under `namespace Call` (7,635 total, 812 skipped). The host plugs in an executor first: `CndaunTless::Runtime::SetExecutor(&MyExec);` (`MyExec` signature `bool(void* self, const char* cls, const char* fn, void* parms, unsigned ps)`, internally FindFunction + ProcessEvent). Then call `Call::Call_aoe_base_bp_C_ApplyAoEDamage(Self, Shape, RowName, bDivide, Location);` — parameters are assigned one by one, reference parameters are copied back after the call, and return values are returned directly. The whole Call layer has no UE4SS dependency and works with any VM.
+15. **Type-safe blueprint calls (Call layer)**: `split/<pkg>_functions.cpp` + `_functions.hpp` provide a strongly typed wrapper per safely generatable UFUNCTION under `namespace Call` (7,635 total, 812 skipped). Each wrapper enqueues the call through `Runtime::Exec`; the executor contract is defined in `include/CndaunTlessSDK1147_runtime.hpp` (`bool(void* self, const char* cls, const char* fn, void* parms, unsigned ps)`, FindFunction + ProcessEvent). Parameters are assigned one by one, reference parameters are copied back after the call, return values are returned directly. The Call layer has no UE4SS dependency and is VM-agnostic.
 16. **Read TMap properties**: on the FModel side import `docs/CndaunTlessSDK1147_tmap_overrides_fmodel.json` (`{"property": {"Key": type, "Value": type}}`); on the UAssetAPI side use `docs/CndaunTlessSDK1147_tmap_overrides_uassetapi.json` (same data as `[Key, Value]` arrays). Covers all 524 MapProperty / 469 property names in jmap, 0 key/value parse failures; the 11 same-name conflicts (different key/value in different classes) are detailed in `docs/CndaunTlessSDK1147_tmap_overrides_notes.md`.
 17. **Binary mappings (.usmap)**: `docs/CndaunTlessSDK1147.usmap` loads directly as FModel mappings (usmap v3, uncompressed; 11,656 types / 1,687 enums / 54,728 properties). Generated from the same jmap, type names correspond one-to-one to classes/structs/enums, so FModel does not need to download mappings.
 
 ## Using the Call layer
 
-`Call_<Class>_<Function>` in `split/<pkg>_functions.cpp` are thin wrappers over `Runtime::Exec` and **contain no ProcessEvent** — the host must supply an executor:
+`Call_<Class>_<Function>` in `split/<pkg>_functions.cpp` are thin wrappers over `Runtime::Exec` and **contain no ProcessEvent** — the consumer supplies an executor:
 
-```cpp
-#include "CndaunTlessSDK1147_runtime.hpp"
-#include "Engine_functions.hpp"
-
-// cls is the short class name; the package is in the header of split/<pkg>_functions.hpp
-// (e.g. "package /Script/Engine"). Map the classes you use; unknown ones return false (no crash).
-static bool MyExec(void* self, const char* cls, const char* fn, void* parms, unsigned) {
-    if (self == nullptr) return false;
-    static const std::map<std::string, std::wstring> kPkg = {
-        {"Actor", L"/Script/Engine"},
-        {"GameplayStatics", L"/Script/Engine"},
-        {"ArchonBuffableComponent", L"/Script/Archon"},
-    };
-    auto it = kPkg.find(cls);
-    if (it == kPkg.end()) return false;
-    std::wstring full = it->second + L"." + widen(cls) + L":" + widen(fn);
-    auto* f = RC::Unreal::UObjectGlobals::StaticFindObject<RC::Unreal::UFunction>(
-        nullptr, nullptr, full.c_str());
-    if (f == nullptr) return false;
-    RC::Unreal::UObject::ProcessEvent(static_cast<RC::Unreal::UObject*>(self), f, parms);
-    return true;
-}
-
-CndaunTless::Runtime::SetExecutor(&MyExec);   // call once at startup
-
-// then call wrappers directly:
-bool has = CndaunTless::Call::Call_Actor_ActorHasTag(actor, tag);
-```
-
-Fill `widen` / `StaticFindObject` / `ProcessEvent` with your UE4SS header version; this snippet only shows the call order and lifetime. `Params::*` structs are POD and can live on the stack; for out-parameters with `TArray`/`FString`, destroy them yourself after the call.
+- Contract: `bool(void* self, const char* cls, const char* fn, void* parms, unsigned ps)`.
+- Semantics: `FindFunction(cls, fn)` then `ProcessEvent(self, fn, parms)`; returns whether the call was dispatched.
+- Registration: once at startup via `CndaunTless::Runtime::SetExecutor(...)` (signature above).
+- The executor body is up to the consumer; the contract fixes only call order and lifetime.
+- `Params::*` structs are POD and can live on the stack; for out-parameters with `TArray`/`FString`, destroy them yourself after the call.
 
 ### Why `kExec_` should not be called directly
 
@@ -124,7 +99,7 @@ Fill `widen` / `StaticFindObject` / `ProcessEvent` with your UE4SS header versio
 | `(vm)` | Blueprint function | **The same VM thunk shared by all blueprint functions** | No |
 | `(native, no rva)` | `FUNC_Native` but address missing or outside `.text` | None | No |
 
-Current counts: `(native)` 10,869 / `(native, shared_va)` 768 / `(vm)` 16,205 / `(native, no rva)` 3. Note that `kExec_*` is a **reference address, not a call channel** — always call through `Call_*` above (it wraps `ProcessEvent`).
+Current counts: `(native)` 10,869 / `(native, shared_va)` 768 / `(vm)` 16,205 / `(native, no rva)` 3. Note that `kExec_*` is a **reference address, not a call channel**; see the Call layer above.
 
 ### native extension table
 
@@ -148,7 +123,7 @@ The 212 `confidence = verified` entries are the original IDA native table (`docs
 - **7,635 wrappers are only verified to compile**; none has been runtime-verified. `Runtime::Exec` is implemented by the user, so a wrong `cls` only makes `StaticFindObject` return null instead of raising an error.
 - Classes that exist only in the runtime dump fall back to `uint8_t` property types (neither hpp nor jmap knows that pak class). Since v0.13, `GetCPPType` + `ExtendedTypeText` fill in container element types; raw containers are now 0, and untyped properties are 0.
 - Blueprint formal parameters and locals are distinguished by jmap's `CPF_Parm` flag (parameter structs annotate `Parm`/`local`); in a handful of functions jmap does not mark them and they are treated as `local`.
-- bool bitfields are C++ bitfields (`uint8_t bVisible : 1`) and **cannot be addressed**; to change one by offset use `*(uint8_t*)((char*)obj + 0x14C) |= 0x20`, with the mask in the `bitN` comment at the end of the property line.
+- bool bitfields cannot be addressed individually; to change one, write its byte with the mask given in the `bitN` comment at the end of the property line.
 - Blueprint bytecode is only token-level disassembly (`Exports[].ScriptBytecode`), not folded back into high-level control flow (if/loops are still `JumpIfNot`/`PushExecutionFlow`); `CodeOffset` is a byte offset, and a token-level start offset needs a separate length table.
 
 ## Rebuild (three steps + index)
