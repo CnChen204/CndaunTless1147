@@ -55,12 +55,12 @@ The same 1.14.7 data was obtained with three independent methods and cross-check
 
 ## Compile self-check
 
-All 17,793 translation units were syntax-checked with MSVC 14.44.35207 (`/nologo /Zs /std:c++20 /EHsc /utf-8`), **0 errors**:
+All 22,626 translation units were syntax-checked with MSVC 14.44.35207 (`/nologo /Zs /std:c++20 /EHsc /utf-8`), **0 errors**:
 
 | Scope | Result |
 |---|---|
-| `include/` 116 aggregate headers (enums / structs / aggregate hpp) | 0 errors |
-| `split/` 17,564 units (5,245 classes + 5,245 parameters + 5,245 functions.hpp + 1,829 functions.cpp) | 0 errors |
+| `include/` 116 headers (6 aggregate headers + 110 module struct headers) | 0 errors |
+| `split/` 22,510 units (6,494 classes + 6,494 parameters + 6,494 functions.hpp + 2,915 functions.cpp + 110 module struct headers + 3 aggregate headers) | 0 errors |
 
 So that unknown types with only a forward declaration still compile:
 

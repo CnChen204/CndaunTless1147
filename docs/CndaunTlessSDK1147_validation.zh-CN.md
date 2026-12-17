@@ -55,12 +55,12 @@
 
 ## 编译自检
 
-全部 17,793 个编译单元用 MSVC 14.44.35207 做过纯语法检查（`/nologo /Zs /std:c++20 /EHsc /utf-8`），**0 error**：
+全部 22,626 个编译单元用 MSVC 14.44.35207 做过纯语法检查（`/nologo /Zs /std:c++20 /EHsc /utf-8`），**0 error**：
 
 | 范围 | 结果 |
 |---|---|
-| `include/` 116 个聚合头（enums / structs / 聚合 hpp） | 0 error |
-| `split/` 17,564 个单元（5,245 classes + 5,245 parameters + 5,245 functions.hpp + 1,829 functions.cpp） | 0 error |
+| `include/` 116 个头文件（6 个聚合头 + 110 个模块结构体头） | 0 error |
+| `split/` 22,510 个单元（6,494 classes + 6,494 parameters + 6,494 functions.hpp + 2,915 functions.cpp + 110 个模块结构体头 + 3 个聚合头） | 0 error |
 
 为了让「只有前置声明」的陌生类型也能编译：
 

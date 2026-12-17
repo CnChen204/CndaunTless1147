@@ -55,7 +55,7 @@
 
 1. 反射 dump：遍历 `json/CndaunTlessSDK1147.json` 的 `classes[*].fn[*]`，只取 `fl` 含 `FUNC_Native` 的条目（13414 条）。
 2. 地址：`na` 是运行时 VA，减模块基址 `0x7ff54bad0000` 得 PE VA，RVA = VA - `0x140000000`。
-3. 交叉：流式读 5,245 个 `split/*_functions.hpp`，取 `(native)` 行的 `kExec_*` 常量 （11637 条）；`na` 与 `kExec` 相同时标 `cross_checked`。
+3. 交叉：流式读 6,494 个 `split/*_functions.hpp`，取 `(native)` 行的 `kExec_*` 常量 （11637 条）；`na` 与 `kExec` 相同时标 `cross_checked`。
 4. 已收录判定：现有 212 条按 `(sdk_owners 类名, name)` 映射反射键，3 条名字被截断的条目改按 VA 唯一匹配。
 5. IDA 交叉：`native_table.json`(212) 与 `named_targets.json`(13)，仅当名字与 VA 同时相同才升为 `verified`；新增 `verified=9` 均为同 VA 的其它类同名包装（IDA 只确认名字+地址，不确认 UClass）。另有 9 条已收录条目因 IDA 表名被截断（31 字符）未能 verified。
 

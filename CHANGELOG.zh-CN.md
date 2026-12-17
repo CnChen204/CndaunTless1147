@@ -2,6 +2,16 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## 文档同步（2026-12-17）
+
+未改动任何生成的 C++ 或数据产物；文档与随包文件对齐：
+
+- wrapper 数量修正为 **29,098**（README / CHANGELOG / validation 一致；2,915 个 `_functions.cpp`；24,854 带参数 + 4,244 无参数）；旧的 7,635 只描述 p0 之前的基线
+- `split/` 文件表更新为 22,510 个文件 / 74,445,903 B；`pkg_index` 修正为 11,046 类 / 11,044 条继承边；文件表里过期的字节数同步修正
+- 编译自检数量更新为 22,626 个翻译单元（116 个 `include/` + 22,510 个 `split/`），与当前文件结构一致
+- README 新增「验证状态」表，区分静态/IDA 校验与运行时验证（wrapper/native 均未做运行时验证），并注明 CDO 覆盖率限制（9,407 / 11,049）
+- 新增仓库根目录 `MANIFEST.txt`：为其余每个跟踪文件列出字节数与 SHA-256
+
 ## 1.14.7-r20261129
 
 ### 修复（相对 1.14.7-r20261127）
@@ -14,8 +24,8 @@
 
 ### Call 层
 - `include/CndaunTlessSDK1147_runtime.hpp`：`Runtime::SetExecutor` / `Runtime::Exec` 执行器接口（不依赖 UE4SS）
-- `split/*_functions.cpp` / `*_functions.hpp`：7,635 个类型安全 wrapper（`namespace Call`），参数逐个赋值、引用参数调用后拷回、返回值直接返回；参数结构体 `pack(1)` + `static_assert(sizeof == ParmsSize)`
-- `ps=0` 函数（15,440）有栈缓冲下限 `kPs_*`，不再有标成 `(vm)`/`(native, no rva)` 却看起来能调用的 `kExec_`（见缺口表）
+- `split/*_functions.cpp` / `*_functions.hpp`：29,098 个类型安全 wrapper（`namespace Call`：24,854 带参数 + 4,244 无参数），参数逐个赋值、引用参数调用后拷回、返回值直接返回；参数结构体 `pack(1)` + `static_assert(sizeof == ParmsSize)`
+- 新增 4,244 个函数的无参 wrapper；27,845 个参数结构体全部带 `kPs_*` 栈缓冲下限（可调用标记见缺口表）
 
 ### 结构体 / 布局
 - `include/modules/`：110 模块头 / 3,768 结构体
@@ -30,11 +40,11 @@
 - `_usmap`：FModel 二进制映射
 
 ### 数据
-- 38,659 函数、27,845 个参数结构体（覆盖率 72.0%）、7,635 个 wrapper
+- 38,659 函数、27,845 个参数结构体（覆盖率 72.0%）、29,098 个 wrapper
 - 51,822 个类属性（36,481 hpp / 13,119 jmap / 2,216 runtime / 6 未知）
 - 65,621 个带注解属性（类 50,143 + 结构体 15,478）；67,393 个属性总数（类 51,822 + 结构体 15,571）
 - 1,715 枚举、3,768 结构体、11,049 类（6,354 个 `*_C`）
-- 修已知缺口统计：无 wrapper 的 4,442 条（口径经全量 `fl` 空函数复核，上一版 4,378 条没算 split 的三遍检查）
+- 参数结构体无 wrapper：2,991 个；无任何 wrapper 的函数：9,561 个（29,098 = 7,635 基线 + p0 17,219 + p0b 4,244）
 
 ### 仓库
 - `tools/` 随包：`gen_wrappers_p0.py` / `gen_noargs_p0b.py` / `gen_annot_p0.py` / `gen_pkg_index.py`，全部支持 `SDK_DIR` 环境变量与 `--sdk` 参数，不再含机器路径

@@ -2,6 +2,16 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## Documentation sync (2026-12-17)
+
+No generated C++ or data artifacts changed; documentation was reconciled with the shipped files:
+
+- Wrapper count corrected to **29,098** across README / CHANGELOG / validation notes (2,915 `_functions.cpp`; 24,854 parameterized + 4,244 no-argument); the stale 7,635 count described only the pre-`p0` baseline
+- `split/` file table updated to 22,510 files / 74,445,903 B; `pkg_index` corrected to 11,046 classes / 11,044 edges; stale listed byte sizes updated
+- Compile self-check counts updated to 22,626 translation units (116 `include/` + 22,510 `split/`), matching the current file layout
+- README adds a **Verification status** table separating static/IDA checks from runtime verification (none for wrappers/natives), and states the CDO coverage limitation (9,407 / 11,049)
+- Repository-root `MANIFEST.txt` added: bytes + SHA-256 for every other tracked file
+
 ## 1.14.7-r20261129
 
 ### Fixes (vs 1.14.7-r20261127)
@@ -14,8 +24,8 @@
 
 ### Call layer
 - `include/CndaunTlessSDK1147_runtime.hpp`: `Runtime::SetExecutor` / `Runtime::Exec` executor interface (no UE4SS dependency)
-- `split/*_functions.cpp` / `*_functions.hpp`: 7,635 type-safe wrappers (`namespace Call`); parameters assigned one by one, reference parameters copied back after the call, return values returned directly; parameter structs `pack(1)` + `static_assert(sizeof == ParmsSize)`
-- `ps=0` functions (15,440) have a stack lower bound `kPs_*`; no more `kExec_` marked `(vm)` / `(native, no rva)` that look callable (see the gaps table)
+- `split/*_functions.cpp` / `*_functions.hpp`: 29,098 type-safe wrappers (`namespace Call`: 24,854 with parameters, 4,244 no-argument); parameters assigned one by one, reference parameters copied back after the call, return values returned directly; parameter structs `pack(1)` + `static_assert(sizeof == ParmsSize)`
+- No-argument wrappers added for 4,244 functions; every parameter struct (27,845) carries a `kPs_*` stack-buffer lower bound (callable markers are covered in the gaps table)
 
 ### Structs / layouts
 - `include/modules/`: 110 module headers / 3,768 structs
@@ -30,11 +40,11 @@
 - `_usmap`: FModel binary mappings
 
 ### Data
-- 38,659 functions, 27,845 parameter structs (72.0% coverage), 7,635 wrappers
+- 38,659 functions, 27,845 parameter structs (72.0% coverage), 29,098 wrappers
 - 51,822 class properties (36,481 from hpp / 13,119 from jmap / 2,216 from runtime / 6 unknown)
 - 65,621 annotated properties (class 50,143 + struct 15,478); 67,393 properties total (class 51,822 + struct 15,571)
 - 1,715 enums, 3,768 structs, 11,049 classes (6,354 `*_C`)
-- Known-gap count corrected: 4,442 entries have no wrapper (confirmed by re-auditing every `fl`-empty function; the previous 4,378 did not include split's three-pass check)
+- Parameter structs without a wrapper: 2,991; functions without any wrapper: 9,561 (29,098 wrappers = 7,635 baseline + 17,219 from `gen_wrappers_p0` + 4,244 from `gen_noargs_p0b`)
 
 ### Repository
 - `tools/` ships with the package: `gen_wrappers_p0.py` / `gen_noargs_p0b.py` / `gen_annot_p0.py` / `gen_pkg_index.py`; all support the `SDK_DIR` env var and `--sdk` argument, and contain no machine paths
