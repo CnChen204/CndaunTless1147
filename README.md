@@ -82,6 +82,14 @@ python3 tools/verify_manifest.py
 
 The command is read-only and prints `checked`, `ok`, `fail`, and any failing path; a missing or changed file exits non-zero. See [Coverage chain and data boundaries](docs/CndaunTlessSDK1147_coverage_chain.md) for evidence levels and boundaries.
 
+### Maintenance rules
+
+- This repository is a fixed-version static SDK; `VERSION` and `MANIFEST.txt` are the version fingerprint and prevent mixing builds.
+- After changing any documentation, script, or metadata, update the byte size and SHA-256 entries for the affected files in `MANIFEST.txt`.
+- After updating, run `python3 tools/verify_manifest.py` from the repository root and require `fail=0` (exit code 0).
+- Do not hand-edit generated artifacts under `split/`, `include/`, or `json/`; record anomalies as pending rebuild items instead.
+- `MANIFEST.txt` verification only proves files are unchanged; it does not mean runtime behavior is verified.
+
 ## Quick lookup path
 
 This is an entry-point index over existing data, not inferred gameplay semantics or a hotspot list:

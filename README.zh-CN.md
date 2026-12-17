@@ -80,6 +80,14 @@ python3 tools/verify_manifest.py
 
 命令只读，输出 `checked`、`ok`、`fail` 与失败文件路径；缺失或被修改的文件会让退出码非 0。证据等级与数据边界见 [覆盖链与数据边界](docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md)。
 
+### 维护规则
+
+- 本仓库是固定版本的静态 SDK；`VERSION` 与 `MANIFEST.txt` 用于版本指纹与防混用。
+- 修改任何文档、脚本或元数据后，必须同步更新 `MANIFEST.txt` 中受影响文件的字节数与 SHA-256。
+- 更新后在仓库根目录运行 `python3 tools/verify_manifest.py`，要求 `fail=0`（退出码 0）。
+- 禁止手改 `split/`、`include/`、`json/` 等生成产物；发现异常应记录为待重建项。
+- MANIFEST 校验只证明文件未被改动，不代表运行时行为已验证。
+
 ## 轻量检索路径
 
 只是现有数据入口的索引，不推断玩法语义、不编造热点：
