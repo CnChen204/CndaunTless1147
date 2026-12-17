@@ -5,8 +5,8 @@
   "image_base": "0x140000000",
   "table_base": "0x145616FA0（.rdata 里的 name → 子程序 配对表）",
   "count": 212,
-  "sdk_matched": 210,
-  "generated": "2026-11-29 02:25:16",
+  "sdk_matched": 212,
+  "generated": "2026-12-17 21:30:11",
   "note": "native 入口按名间接调用（CODE XREF 多为 0），调用关系要三段式看：thunk → 真实现 → call 扫描。"
  },
  "entries": [
@@ -1066,7 +1066,7 @@
    ]
   },
   {
-   "name": "GetApproximateRotatedTranslationFromMon",
+   "name": "GetApproximateRotatedTranslationFromMontage",
    "va": 5404953200,
    "va_hex": "0x142290a70",
    "rva": 36244080,
@@ -1075,7 +1075,12 @@
    "is_proc_start": true,
    "code_xrefs": 0,
    "data_xrefs": 1,
-   "sdk_owners": []
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 84
+    }
+   ]
   },
   {
    "name": "GetArchonCatalog",
@@ -2494,7 +2499,7 @@
    ]
   },
   {
-   "name": "GetPrimitiveOverlappingComponents_Nativ",
+   "name": "GetPrimitiveOverlappingComponents_Native",
    "va": 5404973680,
    "va_hex": "0x142295a70",
    "rva": 36264560,
@@ -2503,7 +2508,12 @@
    "is_proc_start": true,
    "code_xrefs": 0,
    "data_xrefs": 1,
-   "sdk_owners": []
+   "sdk_owners": [
+    {
+     "class": "/Script/Archon.ArchonGameplayStatics",
+     "ps": 124
+    }
+   ]
   },
   {
    "name": "GetRefPoseBoneTransform",

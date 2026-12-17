@@ -100,7 +100,7 @@ B 的证据等级：CDO 是否存在及其记录值来自 jmap 静态数据；1,
    - `(native, shared_va)`：多个函数共用同一地址——**不是**独立入口，直接调用会静默落到同一函数。  
    - `(vm)`：蓝图函数共用 VM thunk——**不是**独立入口；走 Call 层/执行器。  
    - `(native, no rva)`：无可用地址。  
-   native 扩展数据看 `json/CndaunTlessSDK1147_native_ext.json`：`entry_kind` = `native` 12,288 / `shared_va` 1,123 / `none` 3；`confidence` = 212 `verified` / 13,199 `exact` / 3 `name_only`。212 条 IDA 派生条目是已验证子集；210 条匹配到类/`ParmsSize`。没有 native 运行时调用矩阵。证据：IDA 静态反汇编 + 三源静态交叉；运行时未闭环。  
+   native 扩展数据看 `json/CndaunTlessSDK1147_native_ext.json`：`entry_kind` = `native` 12,288 / `shared_va` 1,123 / `none` 3；`confidence` = 13,370 `verified` / 41 `exact` / 3 `name_only`。212 条原始 IDA native 表条目全部已验证；212 条匹配到类/`ParmsSize`。没有 native 运行时调用矩阵。证据：IDA 静态反汇编 + 三源静态交叉；运行时未闭环。  
    用 `grep -R "kExec_" split --include=*_functions.hpp` 查标记行；尝试直接调用 native 前检查 `entry_kind`/`confidence`。
 
 5. **字节码不是调用机制**  

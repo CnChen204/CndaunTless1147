@@ -100,7 +100,7 @@ Follow this order. Stop when a check identifies a static boundary; anything requ
    - `(native, shared_va)`: one address shared by several functions — **not** a standalone entry; direct calls silently land on the same function.  
    - `(vm)`: blueprint function sharing the VM thunk — **not** a standalone entry; use the Call layer/executor.  
    - `(native, no rva)`: no usable address.  
-   For native extension data, check `json/CndaunTlessSDK1147_native_ext.json`: `entry_kind` = `native` 12,288 / `shared_va` 1,123 / `none` 3; `confidence` = 212 `verified` / 13,199 `exact` / 3 `name_only`. The 212 IDA-derived entries are the verified subset; 210 matched class/`ParmsSize`. There is no runtime native call matrix. Evidence: IDA static disassembly + 三源静态交叉; runtime 未闭环.  
+   For native extension data, check `json/CndaunTlessSDK1147_native_ext.json`: `entry_kind` = `native` 12,288 / `shared_va` 1,123 / `none` 3; `confidence` = 13,370 `verified` / 41 `exact` / 3 `name_only`. All 212 original native-table entries are verified; 212 matched class/`ParmsSize`. There is no runtime native call matrix. Evidence: IDA static disassembly + three-source static cross-check; runtime not closed.  
    Check marker lines with `grep -R "kExec_" split --include=*_functions.hpp`; check `entry_kind`/`confidence` before any direct native attempt.
 
 5. **Bytecode is not a call mechanism**  

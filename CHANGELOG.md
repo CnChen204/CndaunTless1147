@@ -2,6 +2,15 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## Native data sync (2026-12-17)
+
+`_native.json` / `_native.md` and `_native_ext.json` / `_native_ext.md` were regenerated from the existing IDA products; no C++ headers, `split/`, `include/`, or the main reflection JSON changed:
+
+- `native_ext` verification upgraded to **13,370** `verified` entries using full function-name + VA pairs parsed from `Dauntless.asm` string definitions; all 212 entries of the original native table are verified, and the added 13,158 verified entries carry `ida_evidence` (source + line)
+- Remaining **41** entries stay `exact` (reflection `na` only, no IDA name+VA pair: 40 have a `proc near` entry but no name→VA pair; `GetOuterObject` is named `GetOuter` in IDA) and **3** stay `name_only`
+- Two truncated IDA names completed in `_native.json` / `_native.md` (`GetApproximateRotatedTranslationFromMontage`, `GetPrimitiveOverlappingComponents_Native`); class/ParmsSize matching is now 212 / 212
+- Verification confirms function name + address only, not UClass ownership or runtime behavior; no runtime call matrix was added
+
 ## Documentation sync (2026-12-17)
 
 No generated C++ or data artifacts changed; documentation was reconciled with the shipped files:
@@ -36,7 +45,7 @@ No generated C++ or data artifacts changed; documentation was reconciled with th
 - Unknown types are uniformly `uint8_t Name[size]` (a pointer to a type with the same name uses an elaborated declaration, so no shadowing)
 
 ### Native / bytecode
-- `_native.json` / `_native.md`: 212 natives, 210 matched to class/ParmsSize, verified by IDA disassembly
+- `_native.json` / `_native.md`: 212 natives, 212 matched to class/ParmsSize, verified by IDA disassembly; `_native_ext.json` / `.md`: 13,414 entries (13,370 verified by IDA full-name + VA, 41 exact, 3 name_only)
 - `_bytecode.json` / `_bytecode.md`: 14,772 functions / 3,918,166 B of blueprint bytecode, per-token disassembly of common classes (28 classes / 477 exports)
 - `_tmap_overrides_*.json`: TMap type overrides for FModel/UAssetAPI (524 MapProperty / 469 property names, 11 same-name conflicts)
 - `_usmap`: FModel binary mappings

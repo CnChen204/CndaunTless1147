@@ -2,6 +2,15 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## Native 数据同步（2026-12-17）
+
+用现有 IDA 产物重生成 `_native.json` / `_native.md` 与 `_native_ext.json` / `_native_ext.md`；未改动 C++ 头文件、`split/`、`include/` 或主反射 JSON：
+
+- `native_ext` 验证升级到 **13,370** 条 `verified`，依据从 `Dauntless.asm` 字符串定义解析出的完整函数名 + VA 配对；原始 native 表 212 条全部 verified，新增的 13,158 条 verified 均带 `ida_evidence`（来源 + 行号）
+- 其余 **41** 条保持 `exact`（仅有反射 `na`，无 IDA 名称+VA 配对：40 条有 `proc near` 入口但无名称→VA 字符串配对，`GetOuterObject` 在 IDA 中名为 `GetOuter`），**3** 条保持 `name_only`
+- `_native.json` / `_native.md` 补全两个被截断的 IDA 名字（`GetApproximateRotatedTranslationFromMontage`、`GetPrimitiveOverlappingComponents_Native`）；类/ParmsSize 匹配现为 212 / 212
+- 验证只确认函数名与地址，不确认 UClass 归属或运行时行为；未新增运行时调用矩阵
+
 ## 文档同步（2026-12-17）
 
 未改动任何生成的 C++ 或数据产物；文档与随包文件对齐：
@@ -36,7 +45,7 @@
 - 未知类型统一成 `uint8_t Name[size]`（同名同类型指针用 elaborated declaration，不遮蔽）
 
 ### Native / 字节码
-- `_native.json` / `_native.md`：212 条 native，210 条匹配到类/ParmsSize，IDA 反汇编验证
+- `_native.json` / `_native.md`：212 条 native，212 条匹配到类/ParmsSize，IDA 反汇编验证；`_native_ext.json` / `.md`：13,414 条（13,370 条经 IDA 完整函数名 + VA 验证，41 条 exact，3 条 name_only）
 - `_bytecode.json` / `_bytecode.md`：14,772 个函数 / 3,918,166 B 蓝图字节码，常用类逐 token 反汇编（28 类 / 477 个导出）
 - `_tmap_overrides_*.json`：FModel/UAssetAPI 的 TMap 类型覆盖（524 个 MapProperty / 469 个属性名，11 组同名冲突）
 - `_usmap`：FModel 二进制映射

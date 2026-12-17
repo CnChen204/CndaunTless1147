@@ -35,7 +35,7 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 | Class incremental-size comments | **11,048** (`// size 0x6E0 (0x6E0 - 0x610), super ...`) |
 | Property type source | hpp 36,481 / jmap 13,119 / runtime 2,216 / unknown 6 |
 | Runtime dump | 1,103,537 lines, merged from many per-scene exports |
-| native entries (IDA) | **212** entries / 212 modules (210 matched to class/ParmsSize) |
+| native entries (IDA) | **212** entries / 212 modules (212 matched to class/ParmsSize) |
 | Blueprint bytecode | **14,772** functions / 3,918,166 B (`json/CndaunTlessSDK1147_bytecode.json`) |
 
 ## Files
@@ -54,22 +54,22 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 | `include/modules/` | 2,629,474 | Per-module struct definitions: 110 modules / 3,768 structs |
 | `include/CndaunTlessSDK1147_enums.hpp` | 366,657 | All enums (all 1,715 with members) |
 | `split/` | 74,445,903 | Split exports: 6,494 `<pkg>_classes.hpp` (11,045 classes, full layout) + 6,494 `<pkg>_parameters.hpp` (27,845 parameter structs) + 6,494 `<pkg>_functions.hpp` (kPs/kExec markers) + 2,915 `<pkg>_functions.cpp` (29,098 type-safe wrappers) + 110 module struct headers + 3 aggregate headers |
-| `docs/CndaunTlessSDK1147_validation.md` | 4,077 | Three-source cross-check report + native cross-validation |
-| `docs/CndaunTlessSDK1147_coverage_chain.md` | 14,153 | Coverage chain and data boundaries (English) |
-| `docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md` | 13,254 | Coverage chain and data boundaries (简体中文) |
-| `docs/CndaunTlessSDK1147_no_effect_troubleshooting.md` | 17,309 | No-effect troubleshooting index (English) |
-| `docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md` | 15,803 | No-effect troubleshooting index (简体中文) |
+| `docs/CndaunTlessSDK1147_validation.md` | 4,474 | Three-source cross-check report + native cross-validation |
+| `docs/CndaunTlessSDK1147_coverage_chain.md` | 14,239 | Coverage chain and data boundaries (English) |
+| `docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md` | 13,318 | Coverage chain and data boundaries (简体中文) |
+| `docs/CndaunTlessSDK1147_no_effect_troubleshooting.md` | 17,321 | No-effect troubleshooting index (English) |
+| `docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md` | 15,809 | No-effect troubleshooting index (简体中文) |
 | `docs/CndaunTlessSDK1147_tmap_overrides_fmodel.json` | 44,704 | FModel TMap type overrides (469 property names, from jmap MapProperty) |
 | `docs/CndaunTlessSDK1147_tmap_overrides_uassetapi.json` | 37,236 | UAssetAPI TMap overrides (same data as `[Key, Value]` arrays) |
 | `docs/CndaunTlessSDK1147_tmap_overrides_notes.md` | 5,026 | TMap statistics + 11 duplicate-name conflicts (9 left empty) |
-| `json/CndaunTlessSDK1147_native.json` | 78,195 | IDA native table (212 entries, 210 matched) |
-| `docs/CndaunTlessSDK1147_native.md` | 22,876 | Full native table + key offset conclusions |
+| `json/CndaunTlessSDK1147_native.json` | 78,369 | IDA native table (212 entries, 212 matched) |
+| `docs/CndaunTlessSDK1147_native.md` | 22,936 | Full native table + key offset conclusions |
 | `json/CndaunTlessSDK1147_bytecode.json` | 9,713,283 | Full blueprint function bytecode hex (14,772 functions / 3,918,166 B) |
 | `docs/CndaunTlessSDK1147_bytecode.md` | 1,044,594 | Per-token disassembly of common classes (28 classes / 477 exports) |
 | `docs/CndaunTlessSDK1147.usmap` | 1,880,434 | Binary mappings readable by FModel (11,656 types / 1,687 enums / 54,728 properties; usmap v3, uncompressed) |
 | `docs/CndaunTlessSDK1147_pkg_index.json` | 1,461,879 | Class name -> package path (11,046 classes / 11,044 inheritance edges); needed by `Runtime::Exec` |
-| `json/CndaunTlessSDK1147_native_ext.json` | 5,716,546 | native extension table: 13,414 known natives (`entry_kind` splits standalone entries from shared VAs) |
-| `docs/CndaunTlessSDK1147_native_ext.md` | 1,705,825 | native extension notes and grouped details |
+| `json/CndaunTlessSDK1147_native_ext.json` | 6,887,644 | native extension table: 13,414 known natives (`entry_kind` splits standalone entries from shared VAs) |
+| `docs/CndaunTlessSDK1147_native_ext.md` | 1,832,522 | native extension notes and grouped details |
 | `MANIFEST.txt` | 2,852,762 | Bytes + SHA-256 for every other tracked file (integrity check) |
 
 ## Fixed version and integrity check
@@ -151,7 +151,7 @@ Current counts: `(native)` 10,869 / `(native, shared_va)` 768 / `(vm)` 16,205 / 
 - `entry_kind = shared_va`: 1,123 entries, one VA shared by several functions (shared thunk / dump residue) — **not a standalone entry**
 - `entry_kind = none`: 3 entries with `FUNC_Native` but an out-of-range / missing VA
 
-The 212 `confidence = verified` entries are the original IDA native table (`docs/..._native.md`) with disassembly line numbers to check; the other 13,199 are `exact` (reflection and split addresses agree), and 3 are `name_only`. Check `entry_kind` and `confidence` before calling a native directly.
+The 13,370 `confidence = verified` entries have IDA full-function-name + VA evidence (`ida_evidence` gives the source and line; all 212 native-table entries are included); the other 41 are `exact` (reflection `na`, with no IDA name+VA pair), and 3 are `name_only`. IDA verification confirms name and address only — not UClass ownership, ParmsSize, or runtime behavior. Check `entry_kind` and `confidence` before calling a native directly.
 
 ## Verification status
 
@@ -160,7 +160,7 @@ The 212 `confidence = verified` entries are the original IDA native table (`docs
 | Class/struct/enum counts, property offsets & ParmsSize | Three-source cross-check in `docs/CndaunTlessSDK1147_validation.md`: 11,049 classes / 3,768 structs / 1,715 enums; property offset conflicts 0; 1 struct-size conflict recorded | Cross-checked |
 | Headers and Call layer | 22,626 translation units syntax-checked with MSVC `/Zs` (0 errors); all 27,845 parameter structs have `static_assert(sizeof == ParmsSize)` and a matching `kPs_*`; 29,098 wrappers | Static check only; no wrapper has been runtime call-tested |
 | CDO defaults | 9,407 / 11,049 classes (85.1%) from jmap `Default__*`; the missing 1,642 classes were never instantiated in the captured process | Known limitation — check `cdo.json` before relying on a default |
-| Native table / extension | 212 IDA-derived entries (210 matched to class/ParmsSize); 13,414 extension entries (12,288 standalone `native`, 1,123 `shared_va` not standalone, 3 `none`); 212 IDA-verified, 13,199 exact, 3 name_only | Static / IDA cross-check only; no native runtime call matrix |
+| Native table / extension | 212 IDA-derived entries (212 matched to class/ParmsSize); 13,414 extension entries (12,288 standalone `native`, 1,123 `shared_va` not standalone, 3 `none`); 13,370 IDA-verified (full name + VA), 41 exact, 3 name_only | Static / IDA cross-check only; no native runtime call matrix |
 | `kExec_` state markers | 10,869 `(native)` / 768 `(native, shared_va)` (314 shared groups) / 16,205 `(vm)` / 3 `(native, no rva)` | Counted from split |
 | Blueprint bytecode | 14,772 functions / 3,918,166 B; token-level disassembly only, not reconstructed to high-level control flow | Known limitation |
 
@@ -171,7 +171,7 @@ The 212 `confidence = verified` entries are the original IDA native table (`docs
 - **`pkg_index` 11,046 / 11,049**: 3 classes have no `struct` definition in split (`sz` missing or unnamed); `Exec` falls back to `FindFirstOf` when the lookup fails.
 - **`oop.hpp` 11,045 / 11,049**: 4 classes lack `sz` or a parent and only appear in the flat area.
 - **768 `kExec_` addresses are not standalone entries**: of the 10,869 `(native)` entries, 314 groups (768 entries) share the same address (shared thunk / dump residue) and are marked `(native, shared_va)`; calling such an address silently lands on the same function.
-- **native extension table, 13,414 entries**: 212 were checked three ways against IDA disassembly (VA + caller + ParmsSize); 13,202 are inferred by crossing reflection `na` with split `kExec`. It is not a complete native list; the 1,123 entries marked `shared_va` are not standalone entries.
+- **native extension table, 13,414 entries**: 13,370 have IDA full-function-name + VA evidence (212 from the original native table, 13,158 added); 41 remain `exact` with only reflection `na` / split `kExec` cross-check; 3 are `name_only` with no usable address. IDA evidence confirms name and address only, not UClass ownership or runtime behavior; it is not a runtime call matrix. The 1,123 entries marked `shared_va` are not standalone entries.
 - **Property annotations 96.8% (50,143 / 51,822)**: 1,679 class properties have no UPROPERTY annotation (dump `fl == 0`, the property itself has no flags, nothing to add); struct properties are counted separately.
 - **29,098 wrappers are only verified to compile**; none has been runtime-verified. `Runtime::Exec` is implemented by the user, so a wrong `cls` only makes `StaticFindObject` return null instead of raising an error.
 - Classes that exist only in the runtime dump fall back to `uint8_t` property types (neither hpp nor jmap knows that pak class). Since v0.13, `GetCPPType` + `ExtendedTypeText` fill in container element types; raw containers are now 0, and untyped properties are 0.

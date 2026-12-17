@@ -69,7 +69,8 @@
 
 ## native 层交叉验证
 
-- 覆盖率：native 表 **212 条**，其中 **210 条**能按函数名挂到仓库里的类与 ParmsSize。
+- 覆盖率：native 表 **212 条**，全部 **212 条**能按函数名挂到仓库里的类与 ParmsSize；两条截断的 IDA 名字已补全（`GetApproximateRotatedTranslationFromMontage`、`GetPrimitiveOverlappingComponents_Native`）。
+- 扩展表：**13,414** 条中，**13,370** 条经 IDA 完整函数名 + VA 验证（`ida_evidence`），**41** 条仍为 `exact`（仅有反射 `na`），**3** 条 `name_only`；验证只确认函数名与地址，不确认 UClass 归属或运行时行为。
 - `ArchonAmmoComponent.MaxAmmoCount` hpp 偏移 `0xB0` ↔ 反汇编 `mov eax,[rbx+0B0h]`（`sub_14220CB00`）**一致**；且该偏移在 native 侧无写入点 → 上限来自数据配置。
 - `GetItemId` 反汇编读 `+0x240/+0x248`，与仓库 `ArchonInventoryItem_Weapon.ItemId@0x70`（hpp 侧 FName）不是同一字段，注意区分。
 - `ApplyArchonPointDamageFromTable` ps=360 与运行时 dump、jmap 三源一致。

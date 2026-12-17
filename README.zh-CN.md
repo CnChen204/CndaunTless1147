@@ -35,7 +35,7 @@
 | 类增量大小注释 | **11,048**（`// size 0x6E0 (0x6E0 - 0x610), super ...`） |
 | 属性类型来源 | hpp 36,481 / jmap 13,119 / runtime 2,216 / 未知 6 |
 | 运行时 dump | 1,103,537 行（多份进程导出合并） |
-| native 条目（IDA） | **212** 条 / 212 模块（210 条匹配到类/ParmsSize） |
+| native 条目（IDA） | **212** 条 / 212 模块（212 条匹配到类/ParmsSize） |
 | 蓝图字节码 | **14,772** 个函数 / 3,918,166 B（`json/CndaunTlessSDK1147_bytecode.json`） |
 
 ## 文件说明
@@ -54,20 +54,20 @@
 | `include/modules/` | 2,629,474 | 按模块的结构体定义：110 模块 / 3,768 结构体 |
 | `include/CndaunTlessSDK1147_enums.hpp` | 366,657 | 全部枚举（1,715 个全部带成员） |
 | `split/` | 74,445,903 | 拆分导出：6,494 个 `<pkg>_classes.hpp`（11,045 类，完整布局）+ 6,494 个 `<pkg>_parameters.hpp`（27,845 个参数结构体）+ 6,494 个 `<pkg>_functions.hpp`（kPs/kExec 标记）+ 2,915 个 `<pkg>_functions.cpp`（29,098 个类型安全 wrapper）+ 110 个模块结构体头 + 3 个聚合头 |
-| `docs/CndaunTlessSDK1147_validation.md` | 4,077 | 三源核对报告 + native 交叉验证 |
-| `docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md` | 13,254 | 覆盖链与数据边界（简体中文） |
-| `docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md` | 15,803 | 无效修改排查索引（简体中文） |
+| `docs/CndaunTlessSDK1147_validation.md` | 4,474 | 三源核对报告 + native 交叉验证 |
+| `docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md` | 13,318 | 覆盖链与数据边界（简体中文） |
+| `docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md` | 15,809 | 无效修改排查索引（简体中文） |
 | `docs/CndaunTlessSDK1147_tmap_overrides_fmodel.json` | 44,704 | FModel TMap 类型覆盖（469 个属性名，从 jmap MapProperty 汇总） |
 | `docs/CndaunTlessSDK1147_tmap_overrides_uassetapi.json` | 37,236 | UAssetAPI TMap 覆盖（同数据，格式为 `[Key, Value]` 数组） |
 | `docs/CndaunTlessSDK1147_tmap_overrides_notes.md` | 5,026 | TMap 统计 + 11 组同名冲突（9 组留空不猜） |
-| `json/CndaunTlessSDK1147_native.json` | 78,195 | IDA native 表（212 条，210 条匹配） |
-| `docs/CndaunTlessSDK1147_native.md` | 22,876 | native 全表 + 关键偏移结论 |
+| `json/CndaunTlessSDK1147_native.json` | 78,369 | IDA native 表（212 条，212 条匹配） |
+| `docs/CndaunTlessSDK1147_native.md` | 22,936 | native 全表 + 关键偏移结论 |
 | `json/CndaunTlessSDK1147_bytecode.json` | 9,713,283 | 全部蓝图函数字节码 hex（14,772 个函数 / 3,918,166 B） |
 | `docs/CndaunTlessSDK1147_bytecode.md` | 1,044,594 | 常用类逐 token 反汇编（28 类 / 477 个导出） |
 | `docs/CndaunTlessSDK1147.usmap` | 1,880,434 | FModel 可直接读的二进制映射（11,656 类型 / 1,687 枚举 / 54,728 属性；usmap v3、未压缩） |
 | `docs/CndaunTlessSDK1147_pkg_index.json` | 1,461,879 | 类名 → 包路径（11,046 类 / 11,044 条继承边）；`Runtime::Exec` 需要它对 `local_` 参数填 `MeshComp`/`MovementComp` |
-| `json/CndaunTlessSDK1147_native_ext.json` | 5,716,546 | native 扩展表：13,414 条已知 native（`entry_kind` 区分独立入口与共享 VA） |
-| `docs/CndaunTlessSDK1147_native_ext.md` | 1,705,825 | native 扩展说明与分组明细 |
+| `json/CndaunTlessSDK1147_native_ext.json` | 6,887,644 | native 扩展表：13,414 条已知 native（`entry_kind` 区分独立入口与共享 VA） |
+| `docs/CndaunTlessSDK1147_native_ext.md` | 1,832,522 | native 扩展说明与分组明细 |
 | `MANIFEST.txt` | 2,852,762 | 其余每个跟踪文件的字节数 + SHA-256（完整性校验） |
 
 ## 固定版本与完整性校验
@@ -149,7 +149,7 @@ python3 tools/verify_manifest.py
 - `entry_kind = shared_va`：1,123 条，同一 VA 被多个函数共用（共享 thunk / dump 残留），**不是独立入口**
 - `entry_kind = none`：3 条，有 `FUNC_Native` 但 VA 越界/缺失
 
-212 条 `confidence = verified` 是原始 IDA native 表（`docs/..._native.md`），逐条附反汇编行号可核；其余 13,199 条为 `exact`（反射与 split 地址一致），3 条 `name_only`。直接调用 native 前先看 `entry_kind` 和 `confidence`。
+13,370 条 `confidence = verified` 带 IDA 完整函数名 + VA 证据（`ida_evidence` 给出文件与行号；原始 native 表 212 条全部包含在内）；其余 41 条为 `exact`（仅有反射 `na`，未获 IDA 名称+地址配对），3 条 `name_only`。IDA 验证只确认函数名与地址，不确认 UClass 归属、ParmsSize 或运行时行为。直接调用 native 前先看 `entry_kind` 和 `confidence`。
 
 ## 验证状态
 
@@ -158,7 +158,7 @@ python3 tools/verify_manifest.py
 | 类/结构体/枚举数量、属性偏移、ParmsSize | `docs/CndaunTlessSDK1147_validation.md` 三源交叉校验：11,049 类 / 3,768 结构体 / 1,715 枚举；属性偏移冲突 0；结构体大小冲突 1 条已记录 | 已交叉校验 |
 | 头文件与 Call 层 | 22,626 个翻译单元经 MSVC `/Zs` 语法检查（0 错误）；27,845 个参数结构体全部有 `static_assert(sizeof == ParmsSize)` 和对应 `kPs_*`；29,098 个 wrapper | 仅静态检查；没有任何 wrapper 做过运行时调用验证 |
 | CDO 默认值 | 9,407 / 11,049 类（85.1%）来自 jmap `Default__*`；缺失的 1,642 类在采集进程里从未实例化 | 已知限制——依赖默认值前先查 `cdo.json` |
-| native 表 / 扩展表 | 212 条 IDA native（210 条匹配到类/ParmsSize）；13,414 条扩展（12,288 条独立 `native`、1,123 条 `shared_va` 非独立、3 条 `none`）；212 条 IDA 验证、13,199 条 exact、3 条 name_only | 仅静态 / IDA 交叉校验；没有 native 运行时调用矩阵 |
+| native 表 / 扩展表 | 212 条 IDA native（212 条匹配到类/ParmsSize）；13,414 条扩展（12,288 条独立 `native`、1,123 条 `shared_va` 非独立、3 条 `none`）；13,370 条 IDA 验证（完整函数名 + VA）、41 条 exact、3 条 name_only | 仅静态 / IDA 交叉校验；没有 native 运行时调用矩阵 |
 | `kExec_` 状态标记 | 10,869 `(native)` / 768 `(native, shared_va)`（314 个共享组）/ 16,205 `(vm)` / 3 `(native, no rva)` | 从 split 统计得出 |
 | 蓝图字节码 | 14,772 个函数 / 3,918,166 B；仅 token 级反汇编，未还原高级控制流 | 已知限制 |
 
@@ -169,7 +169,7 @@ python3 tools/verify_manifest.py
 - **`pkg_index` 11,046 / 11,049**：3 个类在 split 里没有 `struct` 定义（`sz` 缺失或无名），`Exec` 对查不到的类回退 `FindFirstOf`。
 - **`oop.hpp` 11,045 / 11,049**：4 个类没有 `sz`/父类，只出现在扁平区。
 - **768 个 `kExec_` 地址不是独立入口**：10,869 条 `(native)` 里 314 组（768 条）共用同一地址（共享 thunk / dump 残留），已标 `(native, shared_va)`；按这种地址直接 call 会静默落到同一个函数上。
-- **native 扩展表 13,414 条**：212 条经 IDA 反汇编三方验证（VA + 调用者 + ParmsSize），13,202 条由反射 `na` × split `kExec` 交叉推断。它不是 native 全量清单；标 `shared_va` 的 1,123 条不可当独立入口。
+- **native 扩展表 13,414 条**：13,370 条有 IDA 完整函数名 + VA 证据（原始 native 表 212 条 + 新增 13,158 条）；41 条仍为 `exact`，仅有反射 `na` / split `kExec` 交叉；3 条 `name_only` 无可用地址。IDA 证据只确认函数名与地址，不确认 UClass 归属或运行时行为，不是运行时调用矩阵；标 `shared_va` 的 1,123 条不可当独立入口。
 - **属性注解 96.8%（50,143 / 51,822）**：1,679 个类属性没有 UPROPERTY 注解（dump `fl == 0`，属性本身无标记，补也没得补）；结构体属性另计。
 - **29,098 个 wrapper 只验证了能编译**，没有运行时调用验证。`Runtime::Exec` 是用户实现的，传错 `cls` 只会让 `StaticFindObject` 返回空，不会报错。
 - 只在运行时 dump 里出现的类，属性类型回退 `uint8_t`（hpp 和 jmap 都不认识那个 pak 类）。已用 `GetCPPType` + `ExtendedTypeText` 补齐容器元素类型，裸容器 0 条，未类型化属性 0 条。

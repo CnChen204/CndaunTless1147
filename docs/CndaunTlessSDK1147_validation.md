@@ -69,7 +69,8 @@ So that unknown types with only a forward declaration still compile:
 
 ## Native cross-validation
 
-- Coverage: **212** native entries, **210** of which can be attached to a class and ParmsSize in the repository by function name.
+- Coverage: **212** native entries, all **212** of which can be attached to a class and ParmsSize in the repository by function name; two truncated IDA names were completed (`GetApproximateRotatedTranslationFromMontage`, `GetPrimitiveOverlappingComponents_Native`).
+- Extension table: **13,414** entries, **13,370** `verified` by IDA full function name + VA (`ida_evidence`), **41** still `exact` (reflection `na` only), **3** `name_only`; verification confirms name and address only, not UClass ownership or runtime behavior.
 - `ArchonAmmoComponent.MaxAmmoCount` hpp offset `0xB0` ↔ disassembly `mov eax,[rbx+0B0h]` (`sub_14220CB00`): **consistent**; and that offset has no write point on the native side → the cap comes from data configuration.
 - `GetItemId` disassembly reads `+0x240/+0x248`, which is **not** the same field as the repository's `ArchonInventoryItem_Weapon.ItemId@0x70` (FName on the hpp side) — distinguish them.
 - `ApplyArchonPointDamageFromTable` ps=360 is consistent across the runtime dump, jmap and hpp.

@@ -88,9 +88,9 @@
 
 ### 6. Native 表与蓝图字节码
 
-- **有什么**：`json/CndaunTlessSDK1147_native.json` / `docs/CndaunTlessSDK1147_native.md`：**212 条 IDA native 条目**（212 个模块，210 条匹配到类/`ParmsSize`）。`json/CndaunTlessSDK1147_native_ext.json` / `docs/..._native_ext.md`：**13,414 条扩展条目**（`entry_kind`：12,288 `native`、1,123 `shared_va`、3 `none`；`confidence`：212 `verified`、13,199 `exact`、3 `name_only`）。`split/*_functions.hpp` 的 `kExec_` 有四态：`(native)` 10,869 / `(native, shared_va)` 768（314 个共享组）/ `(vm)` 16,205 / `(native, no rva)` 3。`json/..._bytecode.json` 与 `docs/..._bytecode.md` 含 14,772 个函数 / 3,918,166 B 的 token 级字节码。
+- **有什么**：`json/CndaunTlessSDK1147_native.json` / `docs/CndaunTlessSDK1147_native.md`：**212 条 IDA native 条目**（212 个模块，212 条匹配到类/`ParmsSize`）。`json/CndaunTlessSDK1147_native_ext.json` / `docs/..._native_ext.md`：**13,414 条扩展条目**（`entry_kind`：12,288 `native`、1,123 `shared_va`、3 `none`；`confidence`：13,370 `verified`、41 `exact`、3 `name_only`）。`split/*_functions.hpp` 的 `kExec_` 有四态：`(native)` 10,869 / `(native, shared_va)` 768（314 个共享组）/ `(vm)` 16,205 / `(native, no rva)` 3。`json/..._bytecode.json` 与 `docs/..._bytecode.md` 含 14,772 个函数 / 3,918,166 B 的 token 级字节码。
 - **缺什么 / 边界**：`kExec_*` 是参考地址，不是调用通道。`(vm)` 共用蓝图 VM thunk，`(native, shared_va)` 指向共享地址；直接调用会静默落到同一个函数。请走 Call 层/执行器。字节码只有 token 级反汇编，没有还原高级 CFG/伪代码。IDA 只提供地址/调用关系：该 IDB 无 PDB，162,919 个名字不含 `ProcessEvent`/`GObjects` 等核心符号，类型库没有 `FFrame`。没有 native 运行时调用矩阵。
-- **证据等级**：IDA 静态反汇编（212 条 native 及 verified 子集）；`exact` 地址来自三源静态交叉；运行时未闭环。
+- **证据等级**：IDA 静态反汇编（13,370 条经完整函数名 + VA 验证；212 条原始 native 表条目全部闭合）；其余 41 条 `exact` 地址来自三源静态交叉；运行时未闭环。
 - **可执行检查**：
   ```python
   python3 -c "import json; n=json.load(open('json/CndaunTlessSDK1147_native_ext.json', encoding='utf-8')); print(n.get('counts') if isinstance(n, dict) else len(n))"

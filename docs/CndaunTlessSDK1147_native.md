@@ -2,8 +2,8 @@
 
 - 来源：`Dauntless.asm`（IDA 全量反汇编，33,402,681 行，Input SHA256 `F3F95FBF22709EF077A11632ED95D675B7209B7E0172D9ECB9BA7D02A1FBB66B`）
 - ImageBase `0x140000000`；表基址 `0x145616FA0（.rdata 里的 name → 子程序 配对表）`
-- 条目 **212** 条，其中 210 条能在三源仓库里按函数名匹配到所属类/ParmsSize
-- 生成时间 2026-11-29 02:25:16（由仓库重建流程自动生成）
+- 条目 **212** 条，其中 212 条能在三源仓库里按函数名匹配到所属类/ParmsSize
+- 生成时间 2026-12-17 21:30:11（由仓库重建流程自动生成）
 
 > 为什么需要这一层：hpp 给类型、jmap 给骨架、运行时 dump 给引擎真值，但**只有反汇编能给「这个 native 到底读了哪个偏移」**。
 
@@ -70,7 +70,7 @@
 | 57 | `GetAllowedRegions` | `0x1422908b0` | 0 | 1 | ArchonGameplayStatics(ps=16) |
 | 58 | `GetAnimSequenceNotifies` | `0x142290970` | 0 | 1 | ArchonGameplayStatics(ps=24) |
 | 59 | `GetNotifies` | `0x142290970` | 0 | 1 | ArchonGameplayStatics(ps=24) |
-| 60 | `GetApproximateRotatedTranslationFromMon` | `0x142290a70` | 0 | 1 | - |
+| 60 | `GetApproximateRotatedTranslationFromMontage` | `0x142290a70` | 0 | 1 | ArchonGameplayStatics(ps=84) |
 | 61 | `GetArchonCatalog` | `0x142290ce0` | 0 | 1 | ArchonGameplayStatics(ps=16) |
 | 62 | `GetArchonContextMenuManager` | `0x142290d70` | 0 | 1 | ArchonGameInstance(ps=8), ArchonGameplayStatics(ps=16) |
 | 63 | `GetArchonEditorUserSettings` | `0x142290e00` | 0 | 1 | ArchonGameplayStatics(ps=16) |
@@ -147,7 +147,7 @@
 | 134 | `GetPrimaryElementalTypeFromTags` | `0x142295890` | 0 | 1 | ArchonGameplayStatics(ps=9) |
 | 135 | `GetPrimaryPhysicalTypeFromTagContainer` | `0x142295920` | 0 | 1 | ArchonGameplayStatics(ps=33) |
 | 136 | `GetPrimaryPhysicalTypeFromTags` | `0x1422959e0` | 0 | 1 | ArchonGameplayStatics(ps=9) |
-| 137 | `GetPrimitiveOverlappingComponents_Nativ` | `0x142295a70` | 0 | 1 | - |
+| 137 | `GetPrimitiveOverlappingComponents_Native` | `0x142295a70` | 0 | 1 | ArchonGameplayStatics(ps=124) |
 | 138 | `GetRefPoseBoneTransform` | `0x142295fb0` | 0 | 1 | ArchonGameplayStatics(ps=64) |
 | 139 | `GetResistanceDeltaByType` | `0x1422960b0` | 0 | 1 | ArchonGameplayStatics(ps=120) |
 | 140 | `GetSavedBoneTransform` | `0x142296220` | 0 | 1 | ArchonGameplayStatics(ps=96) |
