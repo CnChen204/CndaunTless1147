@@ -2,6 +2,15 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## External UE4SS runtime environment reference (2026-12-18)
+
+No generated JSON, headers, `split/`, or `include/` changed; only documentation and `MANIFEST.txt`:
+
+- Added `docs/CndaunTlessSDK1147_runtime_env_external.md` / `.zh-CN.md` — external reference for the UE4SS 1.14.7 runtime environment package (measured file sizes, source archive differences: 18 changed files including 13 `4_26_VTableOffsets_*` files; the note's claim of 697 vtable-offset entries is package-stated and was not verified line by line), explicitly marked not reproduced in this repository, no runtime verification, and not verified static SDK data
+- Documents the possible relation to static gaps: runtime dumps from a local in-game run could potentially unblock `pkg_index` / `oop` disambiguation, `unknown` types, and struct `ts`; requires the user to run locally and regenerate through the existing generators (no hand-editing of generated artifacts)
+- Records that the 1.6.2 item-ID list `无畏162版本全物品ID_优化.txt` (7,102 entries) was checked, is version-mismatched, and is not merged; vtable offsets are not added to SDK generated data
+- README EN/ZH indexes the external reference under "External reference (not verified)"; synchronized `MANIFEST.txt`; `python tools/verify_manifest.py` reports `fail=0`
+
 ## Static tooling and gap register (2026-12-18)
 
 No generated JSON, headers, `split/`, or `include/` changed; only documentation, read-only tools, and metadata were added:

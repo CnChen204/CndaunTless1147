@@ -2,6 +2,15 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## 外部 UE4SS 运行环境参考（2026-12-18）
+
+未改动任何生成 JSON、头文件、`split/` 或 `include/`；仅新增文档与同步 `MANIFEST.txt`：
+
+- 新增 `docs/CndaunTlessSDK1147_runtime_env_external.md` / `.zh-CN.md` —— UE4SS 1.14.7 运行环境包的外部参考（实测文件大小、源码包差异：18 个文件含 13 个 `4_26_VTableOffsets_*`；说明称 697 条虚表偏移，属包声明、本次未逐条核验），明确标注未在本仓库复测、未做运行时验证、不属于已验证静态 SDK 数据
+- 记录与静态缺口的关系：本地实机运行生成的运行时 dump **潜在**可解阻 `pkg_index` / `oop` 消歧、`unknown` 类型与结构体 `ts`；需用户本地实机执行并走现有生成器重生成（禁止手改生成产物）
+- 记录 1.6.2 物品 ID 表 `无畏162版本全物品ID_优化.txt`（7,102 条）已核查、版本不匹配、不混入；虚表偏移不写入 SDK 生成数据
+- README 中英在“外部参考（未验证）”下索引该文档；同步 `MANIFEST.txt`；`python tools/verify_manifest.py` 报告 `fail=0`
+
 ## 静态工具与缺口登记（2026-12-18）
 
 未改动任何生成 JSON、头文件、`split/` 或 `include/`；仅新增文档、只读工具与元数据：

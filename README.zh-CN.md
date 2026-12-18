@@ -20,6 +20,10 @@
 - [固定版本与完整性校验](#固定版本与完整性校验)
 - [轻量检索路径](#轻量检索路径)
 
+## 外部参考（未验证）
+
+- [UE4SS 1.14.7 运行环境参考（外部）](docs/CndaunTlessSDK1147_runtime_env_external.zh-CN.md) —— 环境包内容、UE4SS / UE 4.26.2 适配层摘要，以及已排除的 1.6.2 物品 ID 表。未在本仓库复测、未做运行时验证、不属于已验证静态 SDK 数据。
+
 ## 统计
 
 | 项 | 值 |
@@ -74,7 +78,9 @@
 | `docs/CndaunTlessSDK1147_pkg_index.json` | 1,461,879 | 类名 → 包路径（11,046 类 / 11,044 条继承边）；`Runtime::Exec` 需要它对 `local_` 参数填 `MeshComp`/`MovementComp` |
 | `json/CndaunTlessSDK1147_native_ext.json` | 6,887,644 | native 扩展表：13,414 条已知 native（`entry_kind` 区分独立入口与共享 VA） |
 | `docs/CndaunTlessSDK1147_native_ext.md` | 1,832,522 | native 扩展说明与分组明细 |
-| `MANIFEST.txt` | 2,853,499 | 其余每个跟踪文件的字节数 + SHA-256（完整性校验） |
+| `docs/CndaunTlessSDK1147_runtime_env_external.md` | 5,712 | 外部 UE4SS 1.14.7 运行环境参考（English；非已验证 SDK 数据） |
+| `docs/CndaunTlessSDK1147_runtime_env_external.zh-CN.md` | 5,268 | 外部 UE4SS 1.14.7 运行环境参考（简体中文；非已验证 SDK 数据） |
+| `MANIFEST.txt` | 2,853,761 | 其余每个跟踪文件的字节数 + SHA-256（完整性校验） |
 
 ## 固定版本与完整性校验
 

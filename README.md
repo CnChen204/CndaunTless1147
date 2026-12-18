@@ -20,6 +20,10 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 - [Fixed version and integrity check](#fixed-version-and-integrity-check)
 - [Quick lookup path](#quick-lookup-path)
 
+## External reference (not verified)
+
+- [UE4SS 1.14.7 runtime environment reference (external)](docs/CndaunTlessSDK1147_runtime_env_external.md) — package contents, UE4SS / UE 4.26.2 adaptation-layer summary, and the excluded 1.6.2 item-ID list. Not reproduced in this repository; no runtime verification; not verified static SDK data.
+
 ## Statistics
 
 | Item | Value |
@@ -76,7 +80,9 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 | `docs/CndaunTlessSDK1147_pkg_index.json` | 1,461,879 | Class name -> package path (11,046 classes / 11,044 inheritance edges); needed by `Runtime::Exec` |
 | `json/CndaunTlessSDK1147_native_ext.json` | 6,887,644 | native extension table: 13,414 known natives (`entry_kind` splits standalone entries from shared VAs) |
 | `docs/CndaunTlessSDK1147_native_ext.md` | 1,832,522 | native extension notes and grouped details |
-| `MANIFEST.txt` | 2,853,499 | Bytes + SHA-256 for every other tracked file (integrity check) |
+| `docs/CndaunTlessSDK1147_runtime_env_external.md` | 5,712 | External UE4SS 1.14.7 runtime environment reference (English; not verified SDK data) |
+| `docs/CndaunTlessSDK1147_runtime_env_external.zh-CN.md` | 5,268 | External UE4SS 1.14.7 runtime environment reference (简体中文; not verified SDK data) |
+| `MANIFEST.txt` | 2,853,761 | Bytes + SHA-256 for every other tracked file (integrity check) |
 
 ## Fixed version and integrity check
 
