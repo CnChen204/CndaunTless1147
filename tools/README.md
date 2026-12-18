@@ -14,15 +14,24 @@ These scripts only read and write `<repo root>/json` and `<repo root>/split`, to
 
 ## Lookup and export tools (read-only)
 
-These tools only read bundled data; `query_sdk.py` writes nothing, and `export_index.py` writes only to `--out` (default `./sdk_index_out`; writing inside the repository's `json/`, `split/`, `include/`, or `docs/` is refused).
+These tools only read bundled data; `query_sdk.py` writes nothing, and `export_index.py` writes only to `--out` (default `./sdk_index_out`; writing inside the repository's `json/`, `split/`, `include/`, `docs/`, `tools/`, or `.git/` is refused).
 
-- `python3 tools/query_sdk.py --class <Class>` — class summary (super, size, package, CDO key presence, properties, functions, native matching).
-- `python3 tools/query_sdk.py --field <name>` — property search; narrow with `--offset <dec|0xhex>` and/or `--class <substring>`; `--offset` alone lists all properties at that offset.
+- `python3 tools/query_sdk.py --class <Class>` — class summary (super, size, package, CDO key presence, properties, functions, native matching). Each function is followed by its `Call_` prototype from the package `_functions.hpp` (when present) and `Params::` / `kPs` / `kExec` / state markers from the same file.
+- `python3 tools/query_sdk.py --field <name>` — property search; narrow with `--offset <dec|0xhex>` and/or `--class <substring>`; `--offset` alone lists every property covering that offset, with owner, field, type, and `[offset, offset+size)` range. Multiple offset candidates are all listed and marked `ambiguous=yes`.
 - `python3 tools/query_sdk.py --func <name>` — function search with ParmsSize, parameter count, native address, and native_ext `entry_kind` / `confidence` when matched.
-- `python3 tools/query_sdk.py --va <dec|0xhex>` — lookup in `native.json` and `native_ext.json` by numeric VA; shows shared-VA flag, confidence, and `ida_evidence` line.
-- Common options: `--exact` (exact name match), `--limit N` (default 40), `--sdk <root>` (default: repository root). Exit code 0 = hit, 1 = no match, 2 = error.
-- `python3 tools/export_index.py --out ../sdk_index_out [--format csv|sqlite|both] [--sdk <root>]` — writes `classes.csv`, `properties.csv`, `functions.csv`, `natives.csv` and/or `sdk_index.sqlite` (tables `classes`, `properties`, `functions`, `natives`, `meta` with indexes). Default format: `both`.
+- `python3 tools/query_sdk.py --va <dec|0xhex>` — lookup in `native.json` and `native_ext.json` by numeric VA; lists every match and marks `ambiguous=yes` when several match; shows shared-VA flag, confidence, `ida_evidence` line, and the matching `Call_` wrapper prototype and definition file when available.
+- Common options: `--exact` (exact name match), `--limit N` (default 40 for class/field/func; offset and VA lookups list all matches unless `--limit` is given), `--json` (machine-readable output), `--sdk <root>` (default: repository root). Exit code 0 = hit, 1 = no match, 2 = error.
+- `python3 tools/export_index.py --out ../sdk_index_out [--format csv|sqlite|both] [--sdk <root>]` — writes `classes.csv`, `properties.csv`, `functions.csv`, `natives.csv` and/or `sdk_index.sqlite` (tables `classes`, `properties`, `functions`, `natives`, `meta` with indexes). Every row/table carries `sdk_version` and `manifest_sha256`; the SQLite `meta` table also has `manifest_entries`. Default format: `both`. Exported files are generated output and are not committed.
 - Static lookups only (no runtime verification); known gaps: `docs/CndaunTlessSDK1147_static_gap_register.md`.
+
+## Static checks (read-only)
+
+All four scripts use only the Python standard library, write nothing except the smoke test's temporary export directory (removed afterwards), and exit non-zero on failure:
+
+- `python3 tools/verify_manifest.py` — checks `MANIFEST.txt` sizes and SHA-256 for every tracked file and the declared entry count.
+- `python3 tools/check_consistency.py` — checks `Call_*` wrappers against `Params::` structs (names, parameter assignments, `Runtime::Exec` shape), `kPs_*` / `static_assert` sizes, `kExec_*` declarations, the four `_functions.hpp` markers, and `native_ext.json` counts. Expected: 27,845 parameter structs, 29,098 wrappers (24,854 with parameters + 4,244 no-argument), 11,637 `kExec_*`, 13,414 native_ext entries (verified 13,370 / exact 41 / name_only 3); a changed artifact is reported as a failure, never rewritten.
+- `python3 tools/check_docs.py` — checks README EN/ZH Files-table byte sizes against actual files, local Markdown links in shipped docs, and EN/ZH documentation-index symmetry.
+- `python3 tools/smoke_test_tools.py` — runs the success path of the above checks, query lookups (class, class prototype, field, offset reverse lookup, VA reverse lookup) and export with fingerprint columns.
 
 ## Paths
 

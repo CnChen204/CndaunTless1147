@@ -14,15 +14,24 @@
 
 ## 查询与导出工具（只读）
 
-这些工具只读取随包数据；`query_sdk.py` 不写盘，`export_index.py` 只写 `--out` 指定目录（默认 `./sdk_index_out`；拒绝写入仓库内 `json/`、`split/`、`include/`、`docs/`）。
+这些工具只读取随包数据；`query_sdk.py` 不写盘，`export_index.py` 只写 `--out` 指定目录（默认 `./sdk_index_out`；拒绝写入仓库内 `json/`、`split/`、`include/`、`docs/`、`tools/`、`.git/`）。
 
-- `python3 tools/query_sdk.py --class <类>` —— 类摘要（父类、大小、包、CDO key 是否存在、属性、函数、native 匹配）。
-- `python3 tools/query_sdk.py --field <名>` —— 属性检索；可加 `--offset <十进制|0x十六进制>` 和/或 `--class <子串>` 缩小范围；单独 `--offset` 列出该偏移的全部属性。
+- `python3 tools/query_sdk.py --class <类>` —— 类摘要（父类、大小、包、CDO key 是否存在、属性、函数、native 匹配）。每个函数后附同包 `_functions.hpp` 中 `Call_` 原型（若有）及 `Params::` / `kPs` / `kExec` / 状态标记。
+- `python3 tools/query_sdk.py --field <名>` —— 属性检索；可加 `--offset <十进制|0x十六进制>` 和/或 `--class <子串>` 缩小范围；`--offset` 单独使用时列出覆盖该偏移的全部属性，含所属类、字段、类型与 `[offset, offset+size)` 范围。多候选全部列出并标记 `ambiguous=yes`。
 - `python3 tools/query_sdk.py --func <名>` —— 函数检索，显示 ParmsSize、参数个数、native 地址，以及命中时的 native_ext `entry_kind` / `confidence`。
-- `python3 tools/query_sdk.py --va <十进制|0x十六进制>` —— 按数值 VA 同时查 `native.json` 与 `native_ext.json`；显示 shared-VA 标记、confidence 与 `ida_evidence` 行号。
-- 通用选项：`--exact`（精确名称匹配）、`--limit N`（默认 40）、`--sdk <根目录>`（默认仓库根）。退出码 0 = 命中、1 = 无匹配、2 = 错误。
-- `python3 tools/export_index.py --out ../sdk_index_out [--format csv|sqlite|both] [--sdk <根目录>]` —— 写出 `classes.csv`、`properties.csv`、`functions.csv`、`natives.csv` 和/或 `sdk_index.sqlite`（表 `classes`、`properties`、`functions`、`natives`、`meta`，带索引）。默认格式 `both`。
+- `python3 tools/query_sdk.py --va <十进制|0x十六进制>` —— 按数值 VA 同时查 `native.json` 与 `native_ext.json`；列出所有命中，多个匹配时标记 `ambiguous=yes`；显示 shared-VA 标记、confidence、`ida_evidence` 行号，若存在则附 `Call_` wrapper 原型与定义文件。
+- 通用选项：`--exact`（精确名称匹配）、`--limit N`（class/field/func 默认 40；offset 与 VA 反查未指定时列出全部）、`--json`（机器可读输出）、`--sdk <根目录>`（默认仓库根）。退出码 0 = 命中、1 = 无匹配、2 = 错误。
+- `python3 tools/export_index.py --out ../sdk_index_out [--format csv|sqlite|both] [--sdk <根目录>]` —— 写出 `classes.csv`、`properties.csv`、`functions.csv`、`natives.csv` 和/或 `sdk_index.sqlite`（表 `classes`、`properties`、`functions`、`natives`、`meta`，带索引）。每个表/行带 `sdk_version` 与 `manifest_sha256`，SQLite 的 `meta` 表另有 `manifest_entries`。默认格式 `both`；导出文件属生成产物，不提交。
 - 仅静态查询（无运行时验证）；已知缺口见 `docs/CndaunTlessSDK1147_static_gap_register.zh-CN.md`。
+
+## 静态校验（只读）
+
+以下脚本仅用 Python 标准库；除冒烟测试的临时导出目录（用后删除）外不写盘，失败时退出码非 0：
+
+- `python3 tools/verify_manifest.py` —— 校验 `MANIFEST.txt` 中所有跟踪文件的大小、SHA-256 与声明条目数。
+- `python3 tools/check_consistency.py` —— 校验 `Call_*` wrapper 与 `Params::` 结构体（名称、参数赋值、`Runtime::Exec` 形态）、`kPs_*` / `static_assert` 大小、`kExec_*` 声明、`_functions.hpp` 四种状态标记，以及 `native_ext.json` 计数。预期：27,845 个参数结构体、29,098 个 wrapper（24,854 带参 + 4,244 无参）、11,637 条 `kExec_*`、13,414 条 native_ext（verified 13,370 / exact 41 / name_only 3）；产物变化只报警告，不回写文件。
+- `python3 tools/check_docs.py` —— 校验 README 中英文件表字节数与实际文件、随包文档本地 Markdown 链接、中英文文档索引对称。
+- `python3 tools/smoke_test_tools.py` —— 跑通上述校验、查询（类、类原型、字段、偏移反查、VA 反查）与带指纹列的导出成功路径。
 
 ## 路径
 

@@ -2,6 +2,17 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## Static consistency and docs checks; lookup/export enhancements (2026-12-18)
+
+No generated JSON, headers, `split/`, or `include/` changed; generator logic and runtime data were not touched:
+
+- Added `tools/check_consistency.py` (read-only, standard library): validates `Call_*` wrappers against `Params::` structs (names, assignments, `Runtime::Exec` shape), `kPs_*` / `static_assert` sizes, `kExec_*` declarations, the four `_functions.hpp` state markers, and `native_ext` counts; changed counts are reported as failures and never rewritten. Current result: `checked=356165 ok=356165 fail=0`.
+- Added `tools/check_docs.py`: checks README EN/ZH Files-table byte sizes against actual files, local Markdown links, and EN/ZH documentation-index symmetry. Current result: `checked=161 ok=161 fail=0`.
+- Enhanced `tools/query_sdk.py`: class lookup attaches `Call_` prototypes and `Params::` / `kPs` / `kExec` / state; `--offset` reverse lookup returns owner, field, type, `[offset, offset+size)` range and lists every candidate with `ambiguous=yes` when several match; `--va` reverse lookup lists every native match and attaches the `Call_` wrapper; added `--json`; offset/VA lookups list all matches by default.
+- Enhanced `tools/export_index.py`: every CSV/SQLite row carries `sdk_version` and `manifest_sha256`; SQLite `meta` also has `manifest_entries`; exports into `json/`, `split/`, `include/`, `docs/`, `tools/`, or `.git/` are refused.
+- Added `tools/smoke_test_tools.py` covering the standard-library success paths; updated README EN/ZH and tools/README EN/ZH; regenerated `MANIFEST.txt`; `verify_manifest.py`, `check_consistency.py`, `check_docs.py`, and `smoke_test_tools.py` all report `fail=0`.
+- No exported CSV/SQLite artifacts are committed; no runtime verification was done.
+
 ## External UE4SS runtime environment reference (2026-12-18)
 
 No generated JSON, headers, `split/`, or `include/` changed; only documentation and `MANIFEST.txt`:

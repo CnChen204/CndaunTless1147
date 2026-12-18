@@ -82,7 +82,7 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 | `docs/CndaunTlessSDK1147_native_ext.md` | 1,832,522 | native extension notes and grouped details |
 | `docs/CndaunTlessSDK1147_runtime_env_external.md` | 5,712 | External UE4SS 1.14.7 runtime environment reference (English; not verified SDK data) |
 | `docs/CndaunTlessSDK1147_runtime_env_external.zh-CN.md` | 5,268 | External UE4SS 1.14.7 runtime environment reference (简体中文; not verified SDK data) |
-| `MANIFEST.txt` | 2,853,761 | Bytes + SHA-256 for every other tracked file (integrity check) |
+| `MANIFEST.txt` | 2,854,076 | Bytes + SHA-256 for every other tracked file (integrity check) |
 
 ## Fixed version and integrity check
 
@@ -94,11 +94,24 @@ python3 tools/verify_manifest.py
 
 The command is read-only and prints `checked`, `ok`, `fail`, and any failing path; a missing or changed file exits non-zero. See [Coverage chain and data boundaries](docs/CndaunTlessSDK1147_coverage_chain.md) for evidence levels and boundaries.
 
+Static checks and smoke tests (all read-only, standard library, exit code 0 on `fail=0`):
+
+```bash
+python3 tools/check_consistency.py
+python3 tools/check_docs.py
+python3 tools/smoke_test_tools.py
+```
+
+- `check_consistency.py` checks `Call_*` wrappers against `Params::` parameter structs (names, assignments, `Runtime::Exec` shape), `kPs_*` / `static_assert` sizes, `kExec_*` declarations and the four `_functions.hpp` state markers (expected: 27,845 parameter structs, 29,098 wrappers — 24,854 with parameters + 4,244 no-argument, 11,637 `kExec_*`), and `native_ext.json` counts (13,414 entries; verified 13,370 / exact 41 / name_only 3).
+- `check_docs.py` checks README EN/ZH Files-table byte sizes against actual files, local Markdown links, and EN/ZH documentation-index symmetry.
+- `smoke_test_tools.py` runs the success path of `verify_manifest.py`, `check_consistency.py`, `check_docs.py`, class/field/offset/VA lookups, and an export into a temporary directory (removed afterwards); exported rows carry `sdk_version` and `manifest_sha256`.
+
 ### Maintenance rules
 
 - This repository is a fixed-version static SDK; `VERSION` and `MANIFEST.txt` are the version fingerprint and prevent mixing builds.
 - After changing any documentation, script, or metadata, update the byte size and SHA-256 entries for the affected files in `MANIFEST.txt`.
 - After updating, run `python3 tools/verify_manifest.py` from the repository root and require `fail=0` (exit code 0).
+- Before committing, run `python3 tools/check_consistency.py`, `python3 tools/check_docs.py`, and `python3 tools/smoke_test_tools.py`; each must report `fail=0` / exit code 0.
 - Do not hand-edit generated artifacts under `split/`, `include/`, or `json/`; record anomalies as pending rebuild items instead.
 - `MANIFEST.txt` verification only proves files are unchanged; it does not mean runtime behavior is verified.
 
@@ -107,7 +120,7 @@ The command is read-only and prints `checked`, `ok`, `fail`, and any failing pat
 This is an entry-point index over existing data, not inferred gameplay semantics or a hotspot list:
 
 1. Start from the target in `json/CndaunTlessSDK1147.json` (`classes` / `structs` / `enums`); inspect class `pp` (offset, size, type, `ts`) and `fn` (`ps`, `p`).
-2. Fast path — read-only lookup tools: `python3 tools/query_sdk.py --class <Class>` / `--field <name>` / `--func <name>` / `--va 0x...` (add `--offset` or `--class` to narrow field searches), and `python3 tools/export_index.py --out ../sdk_index_out` to export CSV/SQLite indexes outside the repository. See [tools/README.md](tools/README.md).
+2. Fast path — read-only lookup tools: `python3 tools/query_sdk.py --class <Class>` / `--field <name>` / `--func <name>` / `--va 0x...` (add `--offset` or `--class` to narrow field searches; add `--json` for machine-readable output). Class results attach `proto:` wrapper signatures, `Params::` names, `kPs` / `kExec` values and state from the package `_functions.hpp`. Offset lookup (`--offset 0x...`) returns owner, field, type and `[offset, offset+size)` range, lists every candidate when several match and prints `ambiguous=yes`; VA lookup lists every native match and attaches the `Call_` wrapper when present. `python3 tools/export_index.py --out ../sdk_index_out` exports CSV/SQLite indexes outside the repository, with `sdk_version` and `manifest_sha256` columns on every table/row. See [tools/README.md](tools/README.md).
 3. For layout details open `split/<Package>_classes.hpp` or `include/...`; cross-check the curated `docs/CndaunTlessSDK1147_offsets.md` and conflicts in `docs/CndaunTlessSDK1147_validation.md`.
 4. To call a function, check its parameter struct in `split/<Package>_parameters.hpp`, `kPs_*` / `kExec_*` in `_functions.hpp`, and the wrapper in `_functions.cpp` / `_functions.hpp`; see "Using the Call layer" below. A missing wrapper/struct is a coverage boundary, not proof of absence.
 5. For native entries inspect `json/CndaunTlessSDK1147_native.json` and `json/CndaunTlessSDK1147_native_ext.json` (`entry_kind`, `confidence`); never call `(vm)` or `shared_va` directly (see the table above).

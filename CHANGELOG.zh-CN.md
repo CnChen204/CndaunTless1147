@@ -2,6 +2,17 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## 静态一致性/文档校验与检索导出增强（2026-12-18）
+
+未改动任何生成 JSON、头文件、`split/` 或 `include/`；未改生成器逻辑与运行时数据：
+
+- 新增 `tools/check_consistency.py`（只读、仅标准库）：校验 `Call_*` wrapper 与 `Params::` 结构体（名称、赋值、`Runtime::Exec` 形态）、`kPs_*` / `static_assert` 大小、`kExec_*` 声明、`_functions.hpp` 四种状态标记与 `native_ext` 计数；计数变化按失败报告且不回写。当前结果：`checked=356165 ok=356165 fail=0`。
+- 新增 `tools/check_docs.py`：校验 README 中英文件表字节数与实际文件、本地 Markdown 链接、中英文文档索引对称。当前结果：`checked=161 ok=161 fail=0`。
+- 增强 `tools/query_sdk.py`：类查询附带 `Call_` 原型与 `Params::` / `kPs` / `kExec` / 状态；`--offset` 反查返回所属类、字段、类型与 `[offset, offset+size)` 范围，多候选全部列出并标注 `ambiguous=yes`；`--va` 反查列出全部 native 命中并附 `Call_` wrapper；新增 `--json`；offset/VA 反查默认列出全部匹配。
+- 增强 `tools/export_index.py`：每个 CSV/SQLite 行带 `sdk_version` 与 `manifest_sha256`；SQLite `meta` 表增加 `manifest_entries`；拒绝写入 `json/`、`split/`、`include/`、`docs/`、`tools/`、`.git/`。
+- 新增 `tools/smoke_test_tools.py` 覆盖标准库成功路径；更新 README 中英与 tools/README 中英；重新生成 `MANIFEST.txt`；`verify_manifest.py`、`check_consistency.py`、`check_docs.py`、`smoke_test_tools.py` 均报告 `fail=0`。
+- 不提交导出的 CSV/SQLite 产物；未做运行时验证。
+
 ## 外部 UE4SS 运行环境参考（2026-12-18）
 
 未改动任何生成 JSON、头文件、`split/` 或 `include/`；仅新增文档与同步 `MANIFEST.txt`：

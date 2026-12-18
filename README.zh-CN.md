@@ -80,7 +80,7 @@
 | `docs/CndaunTlessSDK1147_native_ext.md` | 1,832,522 | native 扩展说明与分组明细 |
 | `docs/CndaunTlessSDK1147_runtime_env_external.md` | 5,712 | 外部 UE4SS 1.14.7 运行环境参考（English；非已验证 SDK 数据） |
 | `docs/CndaunTlessSDK1147_runtime_env_external.zh-CN.md` | 5,268 | 外部 UE4SS 1.14.7 运行环境参考（简体中文；非已验证 SDK 数据） |
-| `MANIFEST.txt` | 2,853,761 | 其余每个跟踪文件的字节数 + SHA-256（完整性校验） |
+| `MANIFEST.txt` | 2,854,076 | 其余每个跟踪文件的字节数 + SHA-256（完整性校验） |
 
 ## 固定版本与完整性校验
 
@@ -92,11 +92,24 @@ python3 tools/verify_manifest.py
 
 命令只读，输出 `checked`、`ok`、`fail` 与失败文件路径；缺失或被修改的文件会让退出码非 0。证据等级与数据边界见 [覆盖链与数据边界](docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md)。
 
+静态校验与冒烟测试（均只读、仅标准库，`fail=0` 时退出码 0）：
+
+```bash
+python3 tools/check_consistency.py
+python3 tools/check_docs.py
+python3 tools/smoke_test_tools.py
+```
+
+- `check_consistency.py` 校验 `Call_*` wrapper 与 `Params::` 参数结构体（名称、赋值、`Runtime::Exec` 形态）、`kPs_*` / `static_assert` 大小、`kExec_*` 声明以及 `_functions.hpp` 四种状态标记（预期：27,845 个参数结构体、29,098 个 wrapper——24,854 带参 + 4,244 无参、11,637 条 `kExec_*`），并核对 `native_ext.json` 计数（13,414 条；verified 13,370 / exact 41 / name_only 3）。
+- `check_docs.py` 校验 README 中英文件表字节数与实际文件大小、本地 Markdown 链接，以及中英文文档索引对称。
+- `smoke_test_tools.py` 跑通 `verify_manifest.py`、`check_consistency.py`、`check_docs.py`、类/字段/偏移/VA 查询，以及导出到临时目录（用后删除）的成功路径；导出表每行带 `sdk_version` 与 `manifest_sha256`。
+
 ### 维护规则
 
 - 本仓库是固定版本的静态 SDK；`VERSION` 与 `MANIFEST.txt` 用于版本指纹与防混用。
 - 修改任何文档、脚本或元数据后，必须同步更新 `MANIFEST.txt` 中受影响文件的字节数与 SHA-256。
 - 更新后在仓库根目录运行 `python3 tools/verify_manifest.py`，要求 `fail=0`（退出码 0）。
+- 提交前运行 `python3 tools/check_consistency.py`、`python3 tools/check_docs.py` 与 `python3 tools/smoke_test_tools.py`，均须 `fail=0` / 退出码 0。
 - 禁止手改 `split/`、`include/`、`json/` 等生成产物；发现异常应记录为待重建项。
 - MANIFEST 校验只证明文件未被改动，不代表运行时行为已验证。
 
@@ -105,7 +118,7 @@ python3 tools/verify_manifest.py
 只是现有数据入口的索引，不推断玩法语义、不编造热点：
 
 1. 在 `json/CndaunTlessSDK1147.json` 的 `classes` / `structs` / `enums` 中找到目标；看类的 `pp`（偏移、大小、类型、`ts`）与 `fn`（`ps`、`p`）。
-2. 轻量检索工具（只读）：`python3 tools/query_sdk.py --class <类>` / `--field <名>` / `--func <名>` / `--va 0x...`（字段检索可加 `--offset` 或 `--class` 缩小范围）；`python3 tools/export_index.py --out ../sdk_index_out` 可把 CSV/SQLite 索引导出到仓库外。见 [tools/README.zh-CN.md](tools/README.zh-CN.md)。
+2. 轻量检索工具（只读）：`python3 tools/query_sdk.py --class <类>` / `--field <名>` / `--func <名>` / `--va 0x...`（字段检索可加 `--offset` 或 `--class` 缩小范围；加 `--json` 输出机器可读结果）。类查询附带 `proto:` wrapper 签名、`Params::` 名称、`kPs` / `kExec` 与同包 `_functions.hpp` 的状态。偏移反查（`--offset 0x...`）返回所属类、字段、类型与 `[offset, offset+size)` 范围，多个候选全部列出并标注 `ambiguous=yes`；VA 反查列出所有 native 命中，若存在则附带 `Call_` wrapper。`python3 tools/export_index.py --out ../sdk_index_out` 可把 CSV/SQLite 索引导出到仓库外，所有表/行带 `sdk_version` 与 `manifest_sha256` 列。见 [tools/README.zh-CN.md](tools/README.zh-CN.md)。
 3. 查布局细节打开 `split/<Package>_classes.hpp` 或 `include/...`；结合 `docs/CndaunTlessSDK1147_offsets.md` 与 `docs/CndaunTlessSDK1147_validation.md` 的冲突记录核对。
 4. 调函数前检查 `split/<Package>_parameters.hpp` 的参数结构体、`_functions.hpp` 的 `kPs_*` / `kExec_*`，以及 `_functions.cpp` / `_functions.hpp` 的 wrapper；用法见下文「Call 层怎么用」。缺少 wrapper/结构体是覆盖率边界，不证明函数不存在。
 5. 查 native 条目用 `json/CndaunTlessSDK1147_native.json` 与 `json/CndaunTlessSDK1147_native_ext.json`（`entry_kind`、`confidence`）；绝不直接调用 `(vm)` 或 `shared_va`（见上表）。
