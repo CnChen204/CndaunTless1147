@@ -17,7 +17,7 @@
 - [无效修改排查索引](docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md) —— 按症状组织的静态排查步骤与运行时验证边界。
 - [静态数据缺口登记表](docs/CndaunTlessSDK1147_static_gap_register.zh-CN.md) —— 已知静态数据缺口、阻塞项与原因。
 - [死代码 / UI 激活调查模板](docs/CndaunTlessSDK1147_ui_activation_investigation.zh-CN.md) —— “控件/改动没效果”排查清单与证据等级。
-- [角色数据：骨架、模型、动画、体态](data/character/README.zh-CN.md) —— 1.14.7 静态资产解析：434 骨玩家骨架、121 个 SkeletalMesh、1,213 个动画资产、2 行体态。
+- [角色数据：骨架、模型、动画、体态](data/character/README.zh-CN.md) —— 1.14.7 静态资产解析：434 骨玩家骨架、121 个 SkeletalMesh、1,213 个动画资产、2 行体态、第一轮网格几何索引（6 个网格；blob 在仓库外）。
 - [固定版本与完整性校验](#固定版本与完整性校验)
 - [轻量检索路径](#轻量检索路径)
 
@@ -86,9 +86,10 @@
 | `data/character/bodytypes.json` | 2,820 | BodyTypeData_Type 定义 + bodytype_table 行（Masculine、Feminine）+ bodytype_library 导出清单 |
 | `data/character/animations.json` | 3,029,030 | `/Character/Player/Anims/` 下 1,213 个动画资产 |
 | `data/character/models.json` | 813,631 | 121 个 SkeletalMesh + 2 个 Skeleton + 6 个 PhysicsAsset 资产（LOD 信息、morph target 名、材质引用） |
-| `data/character/README.md` | 4,420 | 角色数据说明与边界（English） |
-| `data/character/README.zh-CN.md` | 4,465 | 角色数据说明与边界（简体中文） |
-| `MANIFEST.txt` | 2,854,729 | 其余每个跟踪文件的字节数 + SHA-256（完整性校验） |
+| `data/character/geometry/geometry_index.json` | 41,606 | 第一轮网格几何索引：6 个 SkeletalMesh（24 个 LOD、71,910 顶点、123,743 三角形、841 条 morph target 条目）；blob 在仓库外 |
+| `data/character/README.md` | 6,196 | 角色数据说明与边界（English） |
+| `data/character/README.zh-CN.md` | 6,281 | 角色数据说明与边界（简体中文） |
+| `MANIFEST.txt` | 2,855,578 | 其余每个跟踪文件的字节数 + SHA-256（完整性校验） |
 
 ## 固定版本与完整性校验
 

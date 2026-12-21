@@ -1,6 +1,12 @@
-﻿# stale backup snapshots, not part of the SDK deliverable
+# stale backup snapshots, not part of the SDK deliverable
 _archive/
 split.p0bak/
 split.p0bbak/
 __pycache__/
 *.pyc
+# character geometry blobs and C# build outputs (kept outside git)
+data/character/geometry/blobs/
+*.cndgeo
+*.cndgeo.z
+tools/char_geometry/CharGeoExtract/bin/
+tools/char_geometry/CharGeoExtract/obj/

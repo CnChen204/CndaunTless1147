@@ -2,6 +2,16 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## 角色网格几何（第一轮，2026-12-21）
+
+通过 CUE4Parse 从 `Archon_Player_0..3-WindowsClient.pak` 的松散 UE 4.26 cooked 角色资产静态提取 `SkeletalMesh` 几何；未改动任何生成 JSON、头文件、`split/` 或 `include/`；未做运行时验证：
+
+- 新增 `data/character/geometry/geometry_index.json`（41,606 B）—— 6 个网格的元数据索引（第一轮：`male_basic_skin_00`、`male_basic_head_00`、`female_basic_skin_00`、`female_basic_head_00`、`female_basic_head_1`、`female_hair_01`）：24 个 LOD、71,910 顶点、123,743 三角形、841 条 morph target 条目
+- 新增 `tools/char_geometry/` —— `CharGeoExtract`（C# / CUE4Parse，写 `CNDGEO01` 容器）、`pack_geometry.py`（zlib 压缩 + 索引）、`verify_geometry.py`（只读全量校验）及中英文 README
+- 几何 blob（`<mesh>.cndgeo.z`，zlib）存放在仓库外（默认 `E:\DaimtlessDX\char_geometry\blobs\`；不入库）：压缩后 36,493,152 B / 原始 56,023,428 B；`.gitignore` 排除几何 blob、`*.cndgeo`、`*.cndgeo.z` 及 C# 构建产物
+- 数据边界：法线/切线由 8 位 `FPackedNormal` 解码；蒙皮权重为原始字节；仅保存 UV0；27 条 0-delta morph LOD 条目的 `chunk=null`；两个女性头各有 10 个 morph target 的 LOD1/LOD2 delta 引用 LOD0 顶点索引（40 个 chunk，按 cooked 原样保留）；`female_basic_head_1` 通过 `same_geometry_as` 指向 `female_basic_head_00`；`reference_skeleton.poses` 部分骨与 `skeleton.json` 的 rest 变换不同，未合并
+- `verify_geometry.py` 结果：`checked=28220 ok=28220 fail=0`；同步更新 `data/character/README.md` / `.zh-CN.md`、README 中英文索引与文件表，重新生成 `MANIFEST.txt`
+
 ## 角色模型、骨架、动画与体态数据（2026-12-21）
 
 从本机 `Dauntless_1.14.7` 安装目录的 `Archon_Player_0..3-WindowsClient.pak` 静态解析的新增数据（repak + UAssetGUI `VER_UE4_26`）；未改动任何生成 JSON、头文件、`split/` 或 `include/`；未做运行时验证：

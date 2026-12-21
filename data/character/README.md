@@ -11,6 +11,7 @@ Not runtime verified: every fact below is a static parse of the shipped 1.14.7 a
 | `data/character/bodytypes.json` | 2,820 | BodyTypeData_Type struct definition, all 2 rows of `bodytype_table` (`Masculine`, `Feminine`), and the export list of `bodytype_library` |
 | `data/character/animations.json` | 3,029,030 | 1,213 animation assets under `/Character/Player/Anims/`: sequences, montages, blend spaces, aim offsets, pose assets, anim blueprints, anim-set struct definitions |
 | `data/character/models.json` | 813,631 | 121 SkeletalMesh assets (hair 116, player_female 3, player_male 2), 2 Skeleton assets, 6 PhysicsAsset assets |
+| `data/character/geometry/geometry_index.json` | 41,606 | Round-1 mesh geometry index: 6 SkeletalMesh (24 LODs, 71,910 vertices, 123,743 triangles, 841 morph-target entries); blobs live outside the repository |
 
 ## animations.json
 
@@ -31,9 +32,17 @@ Not runtime verified: every fact below is a static parse of the shipped 1.14.7 a
 - Totals: 121 meshes; 84 meshes with 4 LODs, 37 with 1 LOD; 2,393 morph targets across 33 meshes; 220 material references.
 - `physics_assets[]`: 6 assets with export-class counts.
 
+## geometry_index.json (round 1)
+
+- `_meta`: generation time (UTC), format `CNDGEO01`, source game dir, input/raw/blob dirs, compression, round scope and notes; `blob_dir_note` explains that blobs are not stored in git.
+- `meshes[]`: `name`, `asset_path`, `category`, `pak`, `source_package`, `source_uexp_bytes`, `lod_count`, `reference_bone_count`, `materials`, `lods[]` (`vertex_count`, `triangle_count`, `index_count`, `section_count`, `has_vertex_colors`, `uv_set_count`, `bbox_min`, `bbox_max`), `morph_target_count`, `morph_targets[]`, `morph_delta_count`, `morph_deltas_per_lod`, `blob` (`file`, `compressed_bytes`, `compressed_sha256`, `raw_bytes`, `raw_sha256`), `stored_bounds`, `same_geometry_as`.
+- Round 1 covers 6 meshes: `male_basic_skin_00`, `male_basic_head_00`, `female_basic_skin_00`, `female_basic_head_00`, `female_basic_head_1` and `female_hair_01`. Totals: 24 LODs, 71,910 vertices, 123,743 triangles, 841 morph-target entries, 56,023,428 raw bytes, 36,493,152 compressed bytes.
+- The compressed blobs (`<mesh>.cndgeo.z`, zlib) are stored outside the repository, default `E:\DaimtlessDX\char_geometry\blobs\` (see `_meta.blob_dir`; `.gitignore` excludes `data/character/geometry/blobs/`, `*.cndgeo`, `*.cndgeo.z`). `female_basic_head_1` matches `female_basic_head_00` through `same_geometry_as` (same geometry chunks, different asset identity).
+- Full binary format, extraction/pack/verify commands and boundaries: [character geometry tools](../../tools/char_geometry/README.md). Static parse only; no runtime verification.
+
 ## Data boundaries
 
-- Geometry data (vertices, indices, skin weights) lives in the unparsed `Extras` base64 blob of each SkeletalMesh export; it is not decoded here.
+- Mesh geometry is decoded separately in `data/character/geometry/geometry_index.json` with external blobs (round 1: 6 meshes); it is not part of `models.json`.
 - `material_refs` come from the asset import table (MaterialInstanceConstant / Material); material slot order and `LODMaterialMap` semantics are not resolved.
 - 3 Texture2D assets failed UAssetGUI `tojson` (`facepaint_49_n`, `p_bead_dmk_34`, `p_horns_c_23`) and are excluded from the non-mesh class histogram. They are texture assets, not meshes.
 - `.uasset_bytes` / `.uexp_bytes` are unpacked file sizes, not compressed pak sizes.

@@ -2,6 +2,16 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## Character mesh geometry, round 1 (2026-12-21)
+
+Static extraction of `SkeletalMesh` geometry from loose UE 4.26 cooked character assets of `Archon_Player_0..3-WindowsClient.pak` via CUE4Parse; no generated JSON, headers, `split/`, or `include/` changed; no runtime verification:
+
+- Added `data/character/geometry/geometry_index.json` (41,606 B) — metadata index for 6 meshes (round 1: `male_basic_skin_00`, `male_basic_head_00`, `female_basic_skin_00`, `female_basic_head_00`, `female_basic_head_1`, `female_hair_01`): 24 LODs, 71,910 vertices, 123,743 triangles, 841 morph-target entries
+- Added `tools/char_geometry/` — `CharGeoExtract` (C# / CUE4Parse, writes `CNDGEO01` containers), `pack_geometry.py` (zlib compression + index), `verify_geometry.py` (read-only full validation), and README EN/ZH
+- Geometry blobs (`<mesh>.cndgeo.z`, zlib) are stored outside the repository (default `E:\DaimtlessDX\char_geometry\blobs\`; not committed): 36,493,152 compressed bytes / 56,023,428 raw bytes; `.gitignore` excludes geometry blobs, `*.cndgeo`, `*.cndgeo.z`, and the C# build outputs
+- Data boundaries: normals/tangents decoded from 8-bit `FPackedNormal`; skin weights are raw bytes; UV0 only; 27 zero-delta morph LOD entries carry `chunk=null`; 10 female-head morph targets reference LOD0 vertex indices in their LOD1/LOD2 deltas (40 chunks, preserved as cooked); `female_basic_head_1` is linked by `same_geometry_as` to `female_basic_head_00`; `reference_skeleton.poses` differ from `skeleton.json` rest transforms for some bones and are not merged
+- `verify_geometry.py` result: `checked=28220 ok=28220 fail=0`; updated `data/character/README.md` / `.zh-CN.md`, README EN/ZH index and file table, and regenerated `MANIFEST.txt`
+
 ## Character model, skeleton, animation, and body-type data (2026-12-21)
 
 New static asset data parsed from `Archon_Player_0..3-WindowsClient.pak` of the local `Dauntless_1.14.7` installation (repak + UAssetGUI `VER_UE4_26`); no generated JSON, headers, `split/`, or `include/` changed; no runtime verification:
