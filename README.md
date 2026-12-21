@@ -17,6 +17,7 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 - [No-effect troubleshooting index](docs/CndaunTlessSDK1147_no_effect_troubleshooting.md) — symptom-based static checks and runtime-verification boundaries.
 - [Static gap register](docs/CndaunTlessSDK1147_static_gap_register.md) — known static data gaps, blockers, and reasons.
 - [Dead code / UI activation investigation template](docs/CndaunTlessSDK1147_ui_activation_investigation.md) — checklist and evidence levels for "widget/change has no effect" investigations.
+- [Character data: skeleton, models, animations, body types](data/character/README.md) — static 1.14.7 asset parse: 434-bone player skeleton, 121 SkeletalMesh, 1,213 animation assets, 2 body-type rows.
 - [Fixed version and integrity check](#fixed-version-and-integrity-check)
 - [Quick lookup path](#quick-lookup-path)
 
@@ -43,6 +44,7 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 | Runtime dump | 1,103,537 lines, merged from many per-scene exports |
 | native entries (IDA) | **212** entries / 212 modules (212 matched to class/ParmsSize) |
 | Blueprint bytecode | **14,772** functions / 3,918,166 B (`json/CndaunTlessSDK1147_bytecode.json`) |
+| Character data (static asset parse) | skeleton 434 bones / 64 sockets / 4 slot groups; 2 body-type rows; 1,213 animation assets; 121 SkeletalMesh |
 
 ## Files
 
@@ -82,7 +84,13 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 | `docs/CndaunTlessSDK1147_native_ext.md` | 1,832,522 | native extension notes and grouped details |
 | `docs/CndaunTlessSDK1147_runtime_env_external.md` | 5,712 | External UE4SS 1.14.7 runtime environment reference (English; not verified SDK data) |
 | `docs/CndaunTlessSDK1147_runtime_env_external.zh-CN.md` | 5,268 | External UE4SS 1.14.7 runtime environment reference (简体中文; not verified SDK data) |
-| `MANIFEST.txt` | 2,854,076 | Bytes + SHA-256 for every other tracked file (integrity check) |
+| `data/character/skeleton.json` | 255,403 | Player skeleton: 434 bones, 64 sockets, 4 slot groups |
+| `data/character/bodytypes.json` | 2,820 | BodyTypeData_Type definition + bodytype_table rows (Masculine, Feminine) + bodytype_library exports |
+| `data/character/animations.json` | 3,029,030 | 1,213 animation assets under /Character/Player/Anims/ |
+| `data/character/models.json` | 813,631 | 121 SkeletalMesh + 2 Skeleton + 6 PhysicsAsset assets (LOD info, morph target names, material refs) |
+| `data/character/README.md` | 4,420 | Character data notes and boundaries (English) |
+| `data/character/README.zh-CN.md` | 4,465 | Character data notes and boundaries (简体中文) |
+| `MANIFEST.txt` | 2,854,729 | Bytes + SHA-256 for every other tracked file (integrity check) |
 
 ## Fixed version and integrity check
 

@@ -2,6 +2,17 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## 角色模型、骨架、动画与体态数据（2026-12-21）
+
+从本机 `Dauntless_1.14.7` 安装目录的 `Archon_Player_0..3-WindowsClient.pak` 静态解析的新增数据（repak + UAssetGUI `VER_UE4_26`）；未改动任何生成 JSON、头文件、`split/` 或 `include/`；未做运行时验证：
+
+- 新增 `data/character/skeleton.json` —— `/Game/Character/Player/player_skeleton`：434 根骨（索引/名称/父级/重定向模式/rest 变换）、64 个 socket、4 个 slot group
+- 新增 `data/character/bodytypes.json` —— `BodyTypeData_Type` 定义、`bodytype_table` 全部 2 行（`Masculine`、`Feminine`）及 `bodytype_library` 导出清单
+- 新增 `data/character/animations.json` —— `/Character/Player/Anims/` 下 1,213 个资产：AnimSequence 725、AnimMontage 451、BlendSpace 23、AimOffsetBlendSpace 5、UserDefinedStruct 3、AnimBlueprint 2、PoseAsset 2、AimOffsetBlendSpace1D 1、BlendSpace1D 1；6,039 条 notify、290 个混合样本、1,133 个资产引用 `player_skeleton`
+- 新增 `data/character/models.json` —— 121 个 SkeletalMesh（hair 116、player_female 3、player_male 2）、2 个 Skeleton 资产、6 个 PhysicsAsset 资产；LOD 信息、33 个网格共 2,393 个 morph target 名、220 条材质引用
+- 新增 `data/character/README.md` / `.zh-CN.md` 说明并在 README 中英索引与文件表登记；重新生成 `MANIFEST.txt`
+- 数据边界：网格几何（`Extras` blob）、材质槽顺序与 `PoseAsset` SmartName 条目未解码；3 个 Texture2D 资产 `tojson` 失败已排除；`.uasset_bytes` / `.uexp_bytes` 为解包后大小
+
 ## 静态一致性/文档校验与检索导出增强（2026-12-18）
 
 未改动任何生成 JSON、头文件、`split/` 或 `include/`；未改生成器逻辑与运行时数据：

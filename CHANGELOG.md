@@ -2,6 +2,17 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## Character model, skeleton, animation, and body-type data (2026-12-21)
+
+New static asset data parsed from `Archon_Player_0..3-WindowsClient.pak` of the local `Dauntless_1.14.7` installation (repak + UAssetGUI `VER_UE4_26`); no generated JSON, headers, `split/`, or `include/` changed; no runtime verification:
+
+- Added `data/character/skeleton.json` — `/Game/Character/Player/player_skeleton`: 434 bones (index/name/parent/retarget mode/rest transform), 64 sockets, 4 slot groups
+- Added `data/character/bodytypes.json` — `BodyTypeData_Type` definition, all 2 `bodytype_table` rows (`Masculine`, `Feminine`), and the `bodytype_library` export list
+- Added `data/character/animations.json` — 1,213 assets under `/Character/Player/Anims/`: AnimSequence 725, AnimMontage 451, BlendSpace 23, AimOffsetBlendSpace 5, UserDefinedStruct 3, AnimBlueprint 2, PoseAsset 2, AimOffsetBlendSpace1D 1, BlendSpace1D 1; 6,039 notifies, 290 blend samples, 1,133 assets reference `player_skeleton`
+- Added `data/character/models.json` — 121 SkeletalMesh (hair 116, player_female 3, player_male 2), 2 Skeleton assets, 6 PhysicsAsset assets; LOD info, 2,393 morph target names across 33 meshes, 220 material references
+- Added `data/character/README.md` / `.zh-CN.md` notes and index entries in README EN/ZH; regenerated `MANIFEST.txt`
+- Data boundaries: mesh geometry (`Extras` blob), material slot order, and `PoseAsset` SmartName entries are not decoded; 3 Texture2D assets failed `tojson` and are excluded; `.uasset_bytes` / `.uexp_bytes` are unpacked sizes
+
 ## Static consistency and docs checks; lookup/export enhancements (2026-12-18)
 
 No generated JSON, headers, `split/`, or `include/` changed; generator logic and runtime data were not touched:

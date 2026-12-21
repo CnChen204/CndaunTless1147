@@ -17,6 +17,7 @@
 - [无效修改排查索引](docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md) —— 按症状组织的静态排查步骤与运行时验证边界。
 - [静态数据缺口登记表](docs/CndaunTlessSDK1147_static_gap_register.zh-CN.md) —— 已知静态数据缺口、阻塞项与原因。
 - [死代码 / UI 激活调查模板](docs/CndaunTlessSDK1147_ui_activation_investigation.zh-CN.md) —— “控件/改动没效果”排查清单与证据等级。
+- [角色数据：骨架、模型、动画、体态](data/character/README.zh-CN.md) —— 1.14.7 静态资产解析：434 骨玩家骨架、121 个 SkeletalMesh、1,213 个动画资产、2 行体态。
 - [固定版本与完整性校验](#固定版本与完整性校验)
 - [轻量检索路径](#轻量检索路径)
 
@@ -43,6 +44,7 @@
 | 运行时 dump | 1,103,537 行（多份进程导出合并） |
 | native 条目（IDA） | **212** 条 / 212 模块（212 条匹配到类/ParmsSize） |
 | 蓝图字节码 | **14,772** 个函数 / 3,918,166 B（`json/CndaunTlessSDK1147_bytecode.json`） |
+| 角色数据（静态资产解析） | 骨架 434 骨 / 64 socket / 4 slot group；2 行体态；1,213 个动画资产；121 个 SkeletalMesh |
 
 ## 文件说明
 
@@ -80,7 +82,13 @@
 | `docs/CndaunTlessSDK1147_native_ext.md` | 1,832,522 | native 扩展说明与分组明细 |
 | `docs/CndaunTlessSDK1147_runtime_env_external.md` | 5,712 | 外部 UE4SS 1.14.7 运行环境参考（English；非已验证 SDK 数据） |
 | `docs/CndaunTlessSDK1147_runtime_env_external.zh-CN.md` | 5,268 | 外部 UE4SS 1.14.7 运行环境参考（简体中文；非已验证 SDK 数据） |
-| `MANIFEST.txt` | 2,854,076 | 其余每个跟踪文件的字节数 + SHA-256（完整性校验） |
+| `data/character/skeleton.json` | 255,403 | 玩家骨架：434 骨、64 socket、4 slot group |
+| `data/character/bodytypes.json` | 2,820 | BodyTypeData_Type 定义 + bodytype_table 行（Masculine、Feminine）+ bodytype_library 导出清单 |
+| `data/character/animations.json` | 3,029,030 | `/Character/Player/Anims/` 下 1,213 个动画资产 |
+| `data/character/models.json` | 813,631 | 121 个 SkeletalMesh + 2 个 Skeleton + 6 个 PhysicsAsset 资产（LOD 信息、morph target 名、材质引用） |
+| `data/character/README.md` | 4,420 | 角色数据说明与边界（English） |
+| `data/character/README.zh-CN.md` | 4,465 | 角色数据说明与边界（简体中文） |
+| `MANIFEST.txt` | 2,854,729 | 其余每个跟踪文件的字节数 + SHA-256（完整性校验） |
 
 ## 固定版本与完整性校验
 
