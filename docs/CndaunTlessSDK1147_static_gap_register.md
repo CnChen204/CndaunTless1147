@@ -29,6 +29,10 @@ Frozen snapshot: `1.14.7-r20261129` (see [`VERSION`](../VERSION)). This register
 - Targeted regeneration count: 0.
 - No runtime validation (no game process, no call matrix, no CDO instance probing).
 
+## IDA static anchor review (2026-12-22)
+
+A curated set of 11 client-binary RVA anchors from an external full IDA decompilation is documented in [Native RVA anchors](CndaunTlessSDK1147_native_rva_notes.md) (lookup: `tools/ida/query_decomp.py`). Reviewed against this register on 2026-12-22: none of the six entries above can be closed by those anchors — #1/#2 need a generator identifier-disambiguation decision, #3 needs the missing runtime reflection dump, #4 needs a generator rule plus a full rerun, #5/#6 are already recorded non-conflicts. Statuses are unchanged and no generated artifact was modified; the anchors are static notes only (no runtime verification).
+
 ## Inspection
 
 Use [`tools/query_sdk.py`](../tools/query_sdk.py) to inspect the affected entries without loading the full JSON manually, and see [`tools/README.md`](../tools/README.md) for query/export usage. Use `python tools/verify_manifest.py` to confirm the frozen files are unchanged.

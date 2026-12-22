@@ -1,0 +1,396 @@
+{
+  "schema": "cndauntless-rva-index-1",
+  "generated": "2026-12-22",
+  "game_version": "Dauntless 1.14.7 (rel-1.14.7-e3ba1016)",
+  "image_base": "0x140000000",
+  "binary": "Dauntless-Win64-Shipping.exe (client)",
+  "evidence_level": "IDA static reverse-engineering (pseudocode review); not runtime verified",
+  "source": {
+    "decomp_dir": "D:\\ida_db\\all_decomp (external, not committed)",
+    "index": "functions_index.jsonl / functions_index.tsv",
+    "master_functions": 340948,
+    "decompiled_ok": 340941,
+    "decompiled_failed": 7
+  },
+  "notes": [
+    "RVA = VA - image base 0x140000000; every entry has both RVA and VA.",
+    "All entries are functions in the client executable. No server-side implementation was confirmed in this IDA database.",
+    "These anchors are informational only: none is added to the SDK native tables or the Call layer. The SDK relation field records whether an entry already exists in json/CndaunTlessSDK1147_native.json, native_ext.json, or split/ wrappers.",
+    "Evidence locations are chunk numbers and line ranges in the external all_decomp/parts/part_<chunk:04d>.c files, mirrored by functions_index.jsonl/.tsv records.",
+    "The previously mentioned address 0x143821B0 is not a function entry in this database and is excluded; 0x143B821B0 (a callee of 0x1437924F0) was confirmed and recorded instead."
+  ],
+  "entries": [
+    {
+      "rva": "0x3C0F530",
+      "va": "0x143C0F530",
+      "name": "sub_143C0F530",
+      "known_as": "SkelCompat (probe name)",
+      "attribute": "client-binary static anchor",
+      "component": "skeleton / mesh compatibility check",
+      "purpose": "Checks every mesh bone against the referenced skeleton: counts mesh bones (mesh+0x1B0), walks the 12-byte mesh bone table (mesh+0x1C8), maps each mesh bone FName to a skeleton bone index, and calls SkelBone (0x143BFE300). Returns false on the first mapping failure (\"Missing joint on skeleton.\") or hierarchy mismatch (\"Hierarchy does not match.\"); returns true only when at least one bone was checked and all pass.",
+      "key_offsets": [
+        "mesh + 0x1B0: bone count (int32)",
+        "mesh + 0x1C8: bone table pointer (12-byte entries: FName 8B, ParentIndex int32 at +8)",
+        "skel + 0xE8 / +0x120 / +0x128 / +0x130: FName-to-bone-index map storage/buckets/pointer/mask"
+      ],
+      "evidence": {
+        "chunk": 1236,
+        "part": "parts/part_1236.c",
+        "lines": "15244-15506",
+        "status": "ok",
+        "size": 1375
+      },
+      "evidence_level": "IDA static pseudocode; not runtime verified",
+      "runtime_verified": false,
+      "sdk": {
+        "in_native_table": false,
+        "in_native_ext": false,
+        "class": null,
+        "function": null,
+        "wrapper": null,
+        "note": "Not present in native.json (212 entries) or native_ext.json (13,414 entries); no SDK class or Call wrapper. Recorded only as a static anchor for skeleton compatibility behavior."
+      }
+    },
+    {
+      "rva": "0x3BFE300",
+      "va": "0x143BFE300",
+      "name": "sub_143BFE300",
+      "known_as": "SkelBone (probe name)",
+      "attribute": "client-binary static anchor",
+      "component": "skeleton / mesh per-bone hierarchy check",
+      "purpose": "Per-bone check called by SkelCompat. For index 0 compares the first 8-byte FName of both bone tables; otherwise resolves skeleton[index] FName in the mesh name lookup (mesh+0x1A8), then walks both parent chains comparing ancestor FNames and returns true only if both chains terminate together (-1). Does not require equal bone indices.",
+      "key_offsets": [
+        "skel + 0x78: bone table (12-byte entries: FName at +0, ParentIndex at +8)",
+        "mesh + 0x1A8: FName-to-index lookup used by sub_141038900 (mesh+0x1A8, &name)",
+        "mesh + 0x1C8: mesh bone table; entry +8 is ParentIndex"
+      ],
+      "evidence": {
+        "chunk": 1235,
+        "part": "parts/part_1235.c",
+        "lines": "16846-16883",
+        "status": "ok",
+        "size": 216
+      },
+      "evidence_level": "IDA static pseudocode; not runtime verified",
+      "runtime_verified": false,
+      "sdk": {
+        "in_native_table": false,
+        "in_native_ext": false,
+        "class": null,
+        "function": null,
+        "wrapper": null,
+        "note": "Not present in native.json or native_ext.json; no SDK class or Call wrapper."
+      }
+    },
+    {
+      "rva": "0x147F660",
+      "va": "0x14147F660",
+      "name": "sub_14147F660",
+      "known_as": "CharacterBodyTypeStatic::BodyTypeToString",
+      "attribute": "client-binary function (SDK class/wrapper exists)",
+      "component": "LocalizationFramework / CharacterBodyTypeStatic",
+      "purpose": "Blueprint static function BodyTypeToString(InBodyType): reads the byte parameter from the FFrame and calls sub_141479B30 (0x141479B30), which looks up enum ECharacterBodyType, resolves the enum value to its name, splits it at \"::\" and returns the suffix as FString.",
+      "key_offsets": [
+        "FFrame parameter readers: sub_142865070 / sub_1428650A0 (call sites 1436 / 1441)",
+        "core sub_141479B30: enum name L\"ECharacterBodyType\" (0x141479B30, chunk 613 lines 14536-14662), separator L\"::\""
+      ],
+      "evidence": {
+        "chunk": 614,
+        "part": "parts/part_0614.c",
+        "lines": "1422-1461",
+        "status": "ok",
+        "size": 194
+      },
+      "evidence_level": "IDA static pseudocode; not runtime verified",
+      "runtime_verified": false,
+      "sdk": {
+        "in_native_table": false,
+        "in_native_ext": true,
+        "native_ext": {
+          "entry_kind": "native",
+          "confidence": "verified",
+          "ida_evidence_line": 28960761,
+          "va_shared": 1,
+          "in_sdk": false
+        },
+        "class": "/Script/LocalizationFramework.CharacterBodyTypeStatic",
+        "function": "BodyTypeToString",
+        "ps": 24,
+        "wrapper": "split/LocalizationFramework_functions.hpp / .cpp (Call_CharacterBodyTypeStatic_BodyTypeToString)",
+        "note": "Present in native_ext.json as verified/native; not in the 212-entry native.json. The class, function and Call wrapper already exist in the bundled SDK (split/LocalizationFramework_*; kExec state (native) at 0x14147F660). No new SDK entry was created."
+      }
+    },
+    {
+      "rva": "0x147FFA0",
+      "va": "0x14147FFA0",
+      "name": "sub_14147FFA0",
+      "known_as": "CharacterBodyTypeStatic::GetNextBodyType",
+      "attribute": "client-binary function (SDK class/wrapper exists)",
+      "component": "LocalizationFramework / CharacterBodyTypeStatic",
+      "purpose": "Blueprint static function GetNextBodyType(InBodyType): reads the byte parameter from the FFrame and calls sub_14147ACE0 (0x14147ACE0), which computes (value & 1) + 1. With SDK enum ECharacterBodyType (Unspecified=0, Masculine=1, Feminine=2) this yields 0->1, 1->2, 2->1.",
+      "key_offsets": [
+        "FFrame parameter readers: sub_142865070 / sub_1428650A0 (call sites 1897 / 1902)",
+        "core sub_14147ACE0: LOBYTE(value) = value & 1; return value + 1 (chunk 613 lines 15452-15460)"
+      ],
+      "evidence": {
+        "chunk": 614,
+        "part": "parts/part_0614.c",
+        "lines": "1886-1910",
+        "status": "ok",
+        "size": 122
+      },
+      "evidence_level": "IDA static pseudocode; not runtime verified",
+      "runtime_verified": false,
+      "sdk": {
+        "in_native_table": false,
+        "in_native_ext": true,
+        "native_ext": {
+          "entry_kind": "native",
+          "confidence": "verified",
+          "ida_evidence_line": 28960764,
+          "va_shared": 1,
+          "in_sdk": false
+        },
+        "class": "/Script/LocalizationFramework.CharacterBodyTypeStatic",
+        "function": "GetNextBodyType",
+        "ps": 2,
+        "wrapper": "split/LocalizationFramework_functions.hpp / .cpp (Call_CharacterBodyTypeStatic_GetNextBodyType)",
+        "note": "Present in native_ext.json as verified/native; not in the 212-entry native.json. Enum values from split/CndaunTlessSDK1147_enums.hpp (ECharacterBodyType: Unspecified=0, Masculine=1, Feminine=2)."
+      }
+    },
+    {
+      "rva": "0x1480160",
+      "va": "0x141480160",
+      "name": "sub_141480160",
+      "known_as": "CharacterBodyTypeStatic::ParseBodyType",
+      "attribute": "client-binary function (SDK class/wrapper exists)",
+      "component": "LocalizationFramework / CharacterBodyTypeStatic",
+      "purpose": "Blueprint static function ParseBodyType(InBodyType: FString): reads the FString parameter from the FFrame and calls sub_14147CA50 (0x14147CA50), which resolves enum ECharacterBodyType by name; if not found, parses with wtoi and range-checks the value, otherwise returns 0.",
+      "key_offsets": [
+        "FFrame parameter readers: sub_142865070 / sub_1428650A0 (call sites 1998 / 2003)",
+        "core sub_14147CA50: enum name L\"ECharacterBodyType\" (chunk 613 lines 16960-16995), string->FName sub_1426517C0, enum lookup sub_1427F0E00, range check sub_1427F3CA0"
+      ],
+      "evidence": {
+        "chunk": 614,
+        "part": "parts/part_0614.c",
+        "lines": "1981-2016",
+        "status": "ok",
+        "size": 152
+      },
+      "evidence_level": "IDA static pseudocode; not runtime verified",
+      "runtime_verified": false,
+      "sdk": {
+        "in_native_table": false,
+        "in_native_ext": true,
+        "native_ext": {
+          "entry_kind": "native",
+          "confidence": "verified",
+          "ida_evidence_line": 28960766,
+          "va_shared": 1,
+          "in_sdk": false
+        },
+        "class": "/Script/LocalizationFramework.CharacterBodyTypeStatic",
+        "function": "ParseBodyType",
+        "ps": 17,
+        "wrapper": "split/LocalizationFramework_functions.hpp / .cpp (Call_CharacterBodyTypeStatic_ParseBodyType)",
+        "note": "Present in native_ext.json as verified/native; not in the 212-entry native.json. The class, function and Call wrapper already exist in the bundled SDK."
+      }
+    },
+    {
+      "rva": "0x1479B30",
+      "va": "0x141479B30",
+      "name": "sub_141479B30",
+      "known_as": "BodyTypeToString core (called by 0x14147F660)",
+      "attribute": "client-binary helper (not in native tables)",
+      "component": "LocalizationFramework / ECharacterBodyType -> FString",
+      "purpose": "Helper called by BodyTypeToString. Looks up enum ECharacterBodyType via sub_142887D40(..., L\"ECharacterBodyType\"), resolves the value via sub_1427EF810, converts the FName to a string (sub_1426601A0), finds the first \"::\" separator and returns the substring after it.",
+      "key_offsets": [
+        "literal L\"ECharacterBodyType\" and L\"::\"",
+        "enum lookup: sub_1427F0C50 -> sub_142887D40(enum name) -> sub_1427EF810(enum, value)"
+      ],
+      "evidence": {
+        "chunk": 613,
+        "part": "parts/part_0613.c",
+        "lines": "14536-14662",
+        "status": "ok",
+        "size": 698
+      },
+      "evidence_level": "IDA static pseudocode; not runtime verified",
+      "runtime_verified": false,
+      "sdk": {
+        "in_native_table": false,
+        "in_native_ext": false,
+        "class": null,
+        "function": null,
+        "wrapper": null,
+        "note": "Helper only; not present in native.json or native_ext.json."
+      }
+    },
+    {
+      "rva": "0x147ACE0",
+      "va": "0x14147ACE0",
+      "name": "sub_14147ACE0",
+      "known_as": "GetNextBodyType core (called by 0x14147FFA0)",
+      "attribute": "client-binary helper (not in native tables)",
+      "component": "LocalizationFramework / ECharacterBodyType -> next value",
+      "purpose": "Helper called by GetNextBodyType. The whole function is: LOBYTE(a1) = a1 & 1; return (unsigned int)(a1 + 1); i.e. (value & 1) + 1 (0->1, 1->2, 2->1, ...).",
+      "key_offsets": [],
+      "evidence": {
+        "chunk": 613,
+        "part": "parts/part_0613.c",
+        "lines": "15452-15460",
+        "status": "ok",
+        "size": 7
+      },
+      "evidence_level": "IDA static pseudocode; not runtime verified",
+      "runtime_verified": false,
+      "sdk": {
+        "in_native_table": false,
+        "in_native_ext": false,
+        "class": null,
+        "function": null,
+        "wrapper": null,
+        "note": "Helper only; not present in native.json or native_ext.json."
+      }
+    },
+    {
+      "rva": "0x147CA50",
+      "va": "0x14147CA50",
+      "name": "sub_14147CA50",
+      "known_as": "ParseBodyType core (called by 0x141480160)",
+      "attribute": "client-binary helper (not in native tables)",
+      "component": "LocalizationFramework / FString -> ECharacterBodyType",
+      "purpose": "Helper called by ParseBodyType. Looks up enum ECharacterBodyType by the input FString; if named lookup fails (negative index), calls wtoi, validates with sub_1427F3CA0 and returns the number or 0.",
+      "key_offsets": [
+        "enum name L\"ECharacterBodyType\"",
+        "sub_1427F0E00 enum lookup; sub_1427F3CA0 range check; wtoi fallback"
+      ],
+      "evidence": {
+        "chunk": 613,
+        "part": "parts/part_0613.c",
+        "lines": "16960-16995",
+        "status": "ok",
+        "size": 177
+      },
+      "evidence_level": "IDA static pseudocode; not runtime verified",
+      "runtime_verified": false,
+      "sdk": {
+        "in_native_table": false,
+        "in_native_ext": false,
+        "class": null,
+        "function": null,
+        "wrapper": null,
+        "note": "Helper only; not present in native.json or native_ext.json."
+      }
+    },
+    {
+      "rva": "0x3B90A00",
+      "va": "0x143B90A00",
+      "name": "sub_143B90A00",
+      "known_as": "weight projection helper (previously cited for server-side investigation)",
+      "attribute": "client-binary static reference (not a server implementation; not callable SDK native)",
+      "component": "weight array helper (E8-byte records: index + float)",
+      "purpose": "Zeroes the 8-byte output array (count at a2+8), then for each input record (8 bytes: u32 index at +0, f32 scale at +4) computes weight = weight_array[index] * scale; when weight > 1e-5 it writes (index, weight) to the same output slot, otherwise the slot stays zero.",
+      "key_offsets": [
+        "output count at a2+8; records are 8 bytes (u32 index, f32 weight)",
+        "threshold 0.0000099999997 (float32 ~1e-5)"
+      ],
+      "evidence": {
+        "chunk": 1230,
+        "part": "parts/part_1230.c",
+        "lines": "3359-3393",
+        "status": "ok",
+        "size": 138
+      },
+      "evidence_level": "IDA static pseudocode; not runtime verified",
+      "runtime_verified": false,
+      "context": {
+        "callers": [
+          "sub_1437924F0 (chunk 1155 line 2701)",
+          "sub_1437B6D10 (chunk 1156 line 1683)",
+          "sub_1437BF3E0 (chunk 1156 line 7538)"
+        ]
+      },
+      "sdk": {
+        "in_native_table": false,
+        "in_native_ext": false,
+        "class": null,
+        "function": null,
+        "wrapper": null,
+        "note": "Not present in native.json or native_ext.json; no SDK class or Call wrapper. Client binary code; the earlier server-side citation is only a reference to this client pseudo-code, not a server function."
+      }
+    },
+    {
+      "rva": "0x37924F0",
+      "va": "0x1437924F0",
+      "name": "sub_1437924F0",
+      "known_as": "weight-table workspace refresh (previously cited for server-side investigation)",
+      "attribute": "client-binary static reference (not a server implementation; not callable SDK native)",
+      "component": "weight/workspace refresh (calls 0x143B821B0 and 0x143B90A00)",
+      "purpose": "Updates a weight workspace: when predicate sub_1437B42C0(a1, v9) passes, calls sub_143B821B0(a1+0x60, a1+0x30, v9), copies vectors v9+0x160/+0x170 into a1+0x70/+0x80; resizes the array at a1+0x90 to count v8+0x528 and fills it via the index map v8+0x590; calls sub_143B90A00(a1+0x90, a1+0xA0, a1+0x40); counts u16 entries at v8+0x5E0 (count v8+0x5E8, 0xFFFF skipped); per entry calls sub_143C07C60 and maps through arrays v8+0x5A0/+0x5A8; writes a byte table at a1+0xB0.",
+      "key_offsets": [
+        "outer object v8 = *a2; v9 = *(v8+0xB0)",
+        "v8 + 0x528 count, +0x590 index map, +0x5A0/+0x5A8 arrays, +0x5E0 u16 array, +0x5E8 count",
+        "state a1: +0x30 input array (16-byte elements), +0x60 weight table, +0x90/+0xA0 arrays, +0xB0 byte table"
+      ],
+      "evidence": {
+        "chunk": 1155,
+        "part": "parts/part_1155.c",
+        "lines": "2603-2815",
+        "status": "ok",
+        "size": 828
+      },
+      "evidence_level": "IDA static pseudocode; not runtime verified",
+      "runtime_verified": false,
+      "context": {
+        "callers": [
+          "sub_1437B6D10 (chunk 1156 line 1637 calls 0x143B821B0)",
+          "sub_1437BF3E0 (chunk 1156 line 7532 calls sub_1437B6D10)"
+        ]
+      },
+      "sdk": {
+        "in_native_table": false,
+        "in_native_ext": false,
+        "class": null,
+        "function": null,
+        "wrapper": null,
+        "note": "Not present in native.json or native_ext.json; no SDK class or Call wrapper. Purpose category is summarized from the pseudocode data flow only; UE reflection naming/runtime behavior was not verified."
+      }
+    },
+    {
+      "rva": "0x3B821B0",
+      "va": "0x143B821B0",
+      "name": "sub_143B821B0",
+      "known_as": "bone-weight table rebuild (callee of 0x1437924F0)",
+      "attribute": "client-binary static reference (not a server implementation; not callable SDK native)",
+      "component": "weight table rebuild (FName -> bone index -> ancestor weights)",
+      "purpose": "Rebuilds an 8-byte (bone index, weight) table: iterates a2 (array of 16-byte elements, each with nested 12-byte records: FName 8B + divisor int at +8); maps each FName to a bone index via the a3+0xE8 name map (a3+0x240/0x284/0x288/0x296/0x304 map internals); walks parents via the bone table a3+0x78; adds (depth+1)/divisor to each target entry and clamps to [0,1]; output size comes from a3+0x80. Called by sub_1437924F0 (chunk 1155 line 2656) and sub_1437B6D10 (chunk 1156 line 1637).",
+      "key_offsets": [
+        "a3 + 0x80 output entry count; a3 + 0x78 bone table; a3 + 0xE8/+0x288 map storage/buckets"
+      ],
+      "evidence": {
+        "chunk": 1229,
+        "part": "parts/part_1229.c",
+        "lines": "7963-8129",
+        "status": "ok",
+        "size": 699
+      },
+      "evidence_level": "IDA static pseudocode; not runtime verified",
+      "runtime_verified": false,
+      "context": {
+        "callers": [
+          "sub_1437924F0 (chunk 1155 line 2656)",
+          "sub_1437B6D10 (chunk 1156 line 1637)"
+        ]
+      },
+      "sdk": {
+        "in_native_table": false,
+        "in_native_ext": false,
+        "class": null,
+        "function": null,
+        "wrapper": null,
+        "note": "Not present in native.json or native_ext.json; no SDK class or Call wrapper. The address 0x143821B0 cited earlier is not a function entry; 0x143B821B0 is this callee of 0x1437924F0."
+      }
+    }
+  ]
+}

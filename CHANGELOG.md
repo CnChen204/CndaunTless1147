@@ -2,6 +2,17 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## Curated IDA native RVA anchors (2026-12-22)
+
+Static IDA anchors curated from the external full decompilation (`D:\ida_db\all_decomp`); no generated JSON, headers, `split/`, or `include/` changed; no runtime verification:
+
+- Added `docs/CndaunTlessSDK1147_native_rva_notes.md` / `.zh-CN.md` and `tools/ida/rva_index.json` (11 anchors: `SkelCompat` `0x143C0F530`, `SkelBone` `0x143BFE300`, `CharacterBodyTypeStatic::BodyTypeToString` `0x14147F660`, `GetNextBodyType` `0x14147FFA0`, `ParseBodyType` `0x141480160`, BodyType helpers `0x141479B30` / `0x14147ACE0` / `0x14147CA50`, weight-cluster `0x1437924F0` / `0x143B821B0` / `0x143B90A00`); evidence chunk/line ranges recorded, `runtime_verified=false` on every entry
+- SDK relation verified: only the three BodyType functions already exist in `native_ext.json` (`verified`, `native`, `in_sdk=false`) and in the bundled SDK class/wrappers (`split/LocalizationFramework_functions.*`); the other eight anchors are not in either native table; no native table, class, wrapper, or generated artifact changed
+- Excluded `0x143821B0` (not a function entry in the database) and recorded the confirmed `0x143B821B0` (callee of `0x1437924F0`) instead; the weight cluster is client-binary code, not a server implementation
+- Added `tools/ida/query_decomp.py` (read-only standard-library lookup; `--rva` repeatable and accepts multiple values, VA >= `0x140000000` converted to RVA, `--max-lines` default 40 cap 200, `--no-code`, `--json`, exit 0/1/2; never writes and never copies the decompilation) and `tools/ida/README.md` / `.zh-CN.md`
+- Extended `tools/smoke_test_tools.py` (fixture-based `query_decomp` tests: help, missing-directory error, JSONL/TSV lookups); added an IDA review paragraph to `docs/CndaunTlessSDK1147_static_gap_register.md` / `.zh-CN.md` (no status change); updated README EN/ZH index and Files table, `tools/README.md` / `.zh-CN.md`, and regenerated `MANIFEST.txt` (22,698 files)
+- Checks: `verify_manifest.py` `checked=22698 ok=22698 fail=0`; `check_docs.py` `checked=219 ok=219 fail=0`; `check_consistency.py` `checked=356165 ok=356165 fail=0`; `smoke_test_tools.py` `checked=15 ok=15 fail=0`; `verify_geometry.py` `checked=68616 ok=68616 fail=0`
+
 ## Character mesh geometry, all 121 meshes (round 2, 2026-12-21)
 
 Static extraction of `SkeletalMesh` geometry for all 121 player meshes of `models.json` from loose UE 4.26 cooked assets of `Archon_Player_0..3-WindowsClient.pak` via CUE4Parse; no generated JSON, headers, `split/`, or `include/` changed; no runtime verification:

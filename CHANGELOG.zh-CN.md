@@ -2,6 +2,17 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## IDA 静态精选 Native RVA 锚点（2026-12-22）
+
+从外部完整反编译（`D:\ida_db\all_decomp`）精选的静态 IDA 锚点；未改动任何生成 JSON、头文件、`split/` 或 `include/`；未做运行时验证：
+
+- 新增 `docs/CndaunTlessSDK1147_native_rva_notes.md` / `.zh-CN.md` 与 `tools/ida/rva_index.json`（11 条锚点：`SkelCompat` `0x143C0F530`、`SkelBone` `0x143BFE300`、`CharacterBodyTypeStatic::BodyTypeToString` `0x14147F660`、`GetNextBodyType` `0x14147FFA0`、`ParseBodyType` `0x141480160`、BodyType 辅助 `0x141479B30` / `0x14147ACE0` / `0x14147CA50`、权重簇 `0x1437924F0` / `0x143B821B0` / `0x143B90A00`）；记录证据分片/行号范围，每条 `runtime_verified=false`
+- 已核对 SDK 关系：只有 3 个 BodyType 函数已存在于 `native_ext.json`（`verified`、`native`、`in_sdk=false`）与随包 SDK 类/wrapper（`split/LocalizationFramework_functions.*`）；其余 8 条不在任一 native 表；未改动 native 表、类、wrapper 或任何生成产物
+- 排除 `0x143821B0`（数据库中没有该函数条目），改记已确认的 `0x143B821B0`（`0x1437924F0` 的被调函数）；权重簇属客户端二进制代码，不是服务端实现
+- 新增 `tools/ida/query_decomp.py`（只读标准库查询；`--rva` 可重复且支持一次多个值，VA >= `0x140000000` 自动换算 RVA，`--max-lines` 默认 40、上限 200，`--no-code`、`--json`，退出码 0/1/2；不写盘、不复制完整反编译）及 `tools/ida/README.md` / `.zh-CN.md`
+- 扩展 `tools/smoke_test_tools.py`（基于临时夹具的 `query_decomp` 测试：帮助、缺目录报错、JSONL/TSV 查询）；在 `docs/CndaunTlessSDK1147_static_gap_register.md` / `.zh-CN.md` 补 IDA 复核段落（状态不变）；更新 README 中英索引与文件表、`tools/README.md` / `.zh-CN.md`，并重新生成 `MANIFEST.txt`（22,698 个文件）
+- 校验结果：`verify_manifest.py` `checked=22698 ok=22698 fail=0`；`check_docs.py` `checked=219 ok=219 fail=0`；`check_consistency.py` `checked=356165 ok=356165 fail=0`；`smoke_test_tools.py` `checked=15 ok=15 fail=0`；`verify_geometry.py` `checked=68616 ok=68616 fail=0`
+
 ## 角色网格几何（全部 121 个网格，第二轮，2026-12-21）
 
 通过 CUE4Parse 从 `Archon_Player_0..3-WindowsClient.pak` 的松散 UE 4.26 cooked 资产静态提取 `models.json` 中全部 121 个玩家网格的 `SkeletalMesh` 几何；未改动任何生成 JSON、头文件、`split/` 或 `include/`；未做运行时验证：

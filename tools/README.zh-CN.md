@@ -24,6 +24,12 @@
 - `python3 tools/export_index.py --out ../sdk_index_out [--format csv|sqlite|both] [--sdk <根目录>]` —— 写出 `classes.csv`、`properties.csv`、`functions.csv`、`natives.csv` 和/或 `sdk_index.sqlite`（表 `classes`、`properties`、`functions`、`natives`、`meta`，带索引）。每个表/行带 `sdk_version` 与 `manifest_sha256`，SQLite 的 `meta` 表另有 `manifest_entries`。默认格式 `both`；导出文件属生成产物，不提交。
 - 仅静态查询（无运行时验证）；已知缺口见 `docs/CndaunTlessSDK1147_static_gap_register.zh-CN.md`。
 
+## IDA 静态锚点（只读）
+
+- `python3 tools/ida/query_decomp.py --rva <RVA|VA> [--rva ...] [--max-lines N] [--no-code] [--json]` —— 对仓库外反编译目录（`IDA_DECOMP_DIR` 或 `--all-decomp`，默认 `D:\ida_db\all_decomp`）只读查询精选 IDA 锚点；打印函数记录与限长伪代码窗口。退出码 0 = 命中，1 = 未命中，2 = 错误。外部反编译数据不入库。
+- 锚点精选索引在 `tools/ida/rva_index.json`，说明见 `docs/CndaunTlessSDK1147_native_rva_notes.zh-CN.md` / 英文版；数据布局与新增锚点流程见 `tools/ida/README.zh-CN.md` / `README.md`。锚点不向 native 表或 `Call_` wrapper 新增条目。
+- `smoke_test_tools.py` 用临时夹具覆盖查询工具（帮助、缺目录报错、JSONL/TSV 查询），不依赖外部数据。
+
 ## 静态校验（只读）
 
 以下脚本仅用 Python 标准库；除冒烟测试的临时导出目录（用后删除）外不写盘，失败时退出码非 0：

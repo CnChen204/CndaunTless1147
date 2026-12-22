@@ -24,6 +24,12 @@ These tools only read bundled data; `query_sdk.py` writes nothing, and `export_i
 - `python3 tools/export_index.py --out ../sdk_index_out [--format csv|sqlite|both] [--sdk <root>]` — writes `classes.csv`, `properties.csv`, `functions.csv`, `natives.csv` and/or `sdk_index.sqlite` (tables `classes`, `properties`, `functions`, `natives`, `meta` with indexes). Every row/table carries `sdk_version` and `manifest_sha256`; the SQLite `meta` table also has `manifest_entries`. Default format: `both`. Exported files are generated output and are not committed.
 - Static lookups only (no runtime verification); known gaps: `docs/CndaunTlessSDK1147_static_gap_register.md`.
 
+## IDA static anchors (read-only)
+
+- `python3 tools/ida/query_decomp.py --rva <RVA|VA> [--rva ...] [--max-lines N] [--no-code] [--json]` — read-only lookup of the curated IDA anchors against the external decompilation directory (`IDA_DECOMP_DIR` or `--all-decomp`, default `D:\ida_db\all_decomp`); prints the function record and a capped pseudocode window. Exit code 0 = hit, 1 = no match, 2 = error. The external decompilation is not committed.
+- Anchors are curated in `tools/ida/rva_index.json` and described in `docs/CndaunTlessSDK1147_native_rva_notes.md` / `.zh-CN.md`; see `tools/ida/README.md` / `.zh-CN.md` for the data layout and adding-anchor workflow. Anchors do not add entries to the native tables or `Call_` wrappers.
+- `smoke_test_tools.py` covers the lookup tool with a temporary fixture (help, missing-directory error, JSONL/TSV lookups) and does not require the external data.
+
 ## Static checks (read-only)
 
 All four scripts use only the Python standard library, write nothing except the smoke test's temporary export directory (removed afterwards), and exit non-zero on failure:

@@ -16,6 +16,7 @@
 - [覆盖链与数据边界](docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md) —— 静态层级地图、证据等级、实测数字与边界。
 - [无效修改排查索引](docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md) —— 按症状组织的静态排查步骤与运行时验证边界。
 - [静态数据缺口登记表](docs/CndaunTlessSDK1147_static_gap_register.zh-CN.md) —— 已知静态数据缺口、阻塞项与原因。
+- [Native RVA 锚点（IDA 静态精选笔记）](docs/CndaunTlessSDK1147_native_rva_notes.zh-CN.md) —— 来自外部完整 IDA 反编译的 11 条客户端二进制 RVA 锚点，含与 SDK 的关系与查询工具；仅静态，未做运行时验证。
 - [死代码 / UI 激活调查模板](docs/CndaunTlessSDK1147_ui_activation_investigation.zh-CN.md) —— “控件/改动没效果”排查清单与证据等级。
 - [角色数据：骨架、模型、动画、体态](data/character/README.zh-CN.md) —— 1.14.7 静态资产解析：434 骨玩家骨架、121 个 SkeletalMesh、1,213 个动画资产、2 行体态、第二轮网格几何索引（全部 121 个网格、373 个 LOD；blob 在仓库外）。
 - [固定版本与完整性校验](#固定版本与完整性校验)
@@ -65,8 +66,10 @@
 | `docs/CndaunTlessSDK1147_validation.md` | 7,556 | 三源核对报告 + native 交叉验证 |
 | `docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md` | 13,848 | 覆盖链与数据边界（简体中文） |
 | `docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md` | 15,809 | 无效修改排查索引（简体中文） |
-| `docs/CndaunTlessSDK1147_static_gap_register.md` | 3,734 | 已知静态数据缺口与阻塞项（English） |
-| `docs/CndaunTlessSDK1147_static_gap_register.zh-CN.md` | 3,582 | 已知静态数据缺口与阻塞项（简体中文） |
+| `docs/CndaunTlessSDK1147_static_gap_register.md` | 4,407 | 已知静态数据缺口与阻塞项（English） |
+| `docs/CndaunTlessSDK1147_static_gap_register.zh-CN.md` | 4,188 | 已知静态数据缺口与阻塞项（简体中文） |
+| `docs/CndaunTlessSDK1147_native_rva_notes.md` | 12,415 | IDA native RVA 精选锚点（11 条），含与 SDK 的关系与边界（English） |
+| `docs/CndaunTlessSDK1147_native_rva_notes.zh-CN.md` | 11,901 | IDA native RVA 精选锚点（11 条），含与 SDK 的关系与边界（简体中文） |
 | `docs/CndaunTlessSDK1147_ui_activation_investigation.md` | 4,615 | 死代码 / UI 激活调查模板（English） |
 | `docs/CndaunTlessSDK1147_ui_activation_investigation.zh-CN.md` | 4,287 | 死代码 / UI 激活调查模板（简体中文） |
 | `docs/CndaunTlessSDK1147_tmap_overrides_fmodel.json` | 44,704 | FModel TMap 类型覆盖（469 个属性名，从 jmap MapProperty 汇总） |
@@ -89,7 +92,7 @@
 | `data/character/geometry/geometry_index.json` | 359,489 | 第二轮网格几何索引：全部 121 个 SkeletalMesh（373 个 LOD、1,561,447 顶点、1,888,384 三角形、2,393 条 morph target 条目）；blob 在仓库外 |
 | `data/character/README.md` | 6,960 | 角色数据说明与边界（English） |
 | `data/character/README.zh-CN.md` | 7,118 | 角色数据说明与边界（简体中文） |
-| `MANIFEST.txt` | 2,855,578 | 其余每个跟踪文件的字节数 + SHA-256（完整性校验） |
+| `MANIFEST.txt` | 2,856,249 | 其余每个跟踪文件的字节数 + SHA-256（完整性校验） |
 
 ## 固定版本与完整性校验
 

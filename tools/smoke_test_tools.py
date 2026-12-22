@@ -7,7 +7,9 @@ Runs from any directory using the repository next to this script:
   - check_docs.py: success path;
   - query_sdk.py: class, field, offset reverse lookup, VA reverse lookup;
   - export_index.py: exports CSV + SQLite into a temporary directory and checks
-    the version / manifest fingerprint columns.
+    the version / manifest fingerprint columns;
+  - ida/query_decomp.py: help, missing external directory error, and JSONL/TSV
+    fixture lookups (no external decompilation directory required).
 
 The temporary export directory is removed afterwards. No repository file is
 written and no game/runtime check is performed.
@@ -143,6 +145,74 @@ def main() -> int:
             if natives != 13414:
                 errors.append(f"sqlite natives count {natives} != 13414")
         check(not errors, "export fingerprint columns", "; ".join(errors))
+
+    rc, out, err = run("ida/query_decomp.py", "--help")
+    check(rc == 0 and "usage:" in out.lower(), "query_decomp help", f"rc={rc} out={out[:200]} err={err[:200]}")
+
+    with tempfile.TemporaryDirectory(prefix="sdk_ida_smoke_") as tmp:
+        missing = Path(tmp) / "missing_all_decomp"
+        rc, out, err = run("ida/query_decomp.py", "--all-decomp", str(missing), "--rva", "0x140001000")
+        check(
+            rc == 2 and "error:" in err and "not found" in err.lower(),
+            "query_decomp missing dir",
+            f"rc={rc} out={out[:200]} err={err[:200]}",
+        )
+
+        base = Path(tmp) / "all_decomp"
+        parts = base / "parts"
+        parts.mkdir(parents=True)
+        (parts / "part_0000.c").write_text(
+            "// FUNC 0x140001000  sub_140001000  size=12\n"
+            "// ====\n"
+            "int __fastcall sub_140001000(void) {\n"
+            "  return 7;\n"
+            "}\n",
+            encoding="utf-8",
+        )
+        record = {
+            "ea": "0x140001000",
+            "name": "sub_140001000",
+            "size": 12,
+            "chunk": 0,
+            "line_start": 1,
+            "line_end": 5,
+            "status": "ok",
+        }
+        (base / "functions_index.jsonl").write_text(json.dumps(record) + "\n", encoding="utf-8")
+        (base / "functions_index.tsv").write_text(
+            "ea\tname\tsize\tchunk\tline_start\tline_end\tstatus\n"
+            "0x140001000\tsub_140001000\t12\t0\t1\t5\tok\n",
+            encoding="utf-8",
+        )
+        rc, out, err = run("ida/query_decomp.py", "--all-decomp", str(base), "--rva", "0x1000")
+        check(
+            rc == 0
+            and "chunk=0" in out
+            and "lines=1-5" in out
+            and "sub_140001000" in out
+            and "return 7;" in out,
+            "query_decomp jsonl",
+            f"rc={rc} out={out[:300]} err={err[:200]}",
+        )
+        rc, out, err = run(
+            "ida/query_decomp.py",
+            "--all-decomp",
+            str(base),
+            "--index",
+            str(base / "functions_index.tsv"),
+            "--rva",
+            "0x140001000",
+            "--no-code",
+        )
+        check(
+            rc == 0
+            and "chunk=0" in out
+            and "lines=1-5" in out
+            and "sub_140001000" in out
+            and "return 7;" not in out,
+            "query_decomp tsv no-code",
+            f"rc={rc} out={out[:300]} err={err[:200]}",
+        )
 
     print(f"smoke: checked={checked} ok={checked - failed} fail={failed}")
     return 1 if failed else 0

@@ -29,6 +29,10 @@
 - 定向重生成项数：0。
 - 未做运行时验证（无游戏进程、无调用矩阵、无 CDO 实例探测）。
 
+## IDA 静态锚点复核（2026-12-22）
+
+来自外部完整 IDA 反编译的 11 条客户端二进制 RVA 精选锚点见 [Native RVA 锚点](CndaunTlessSDK1147_native_rva_notes.zh-CN.md)（查询：`tools/ida/query_decomp.py`）。2026-12-22 对照本表复核：上面 6 项均不能由这些锚点关闭 —— 缺口 1/2 需生成器标识符消歧规则决策，缺口 3 需缺失的运行时反射 dump，缺口 4 需生成器规则并完整重跑，缺口 5/6 已是留档的非冲突项。状态保持不变，未改动任何生成产物；锚点仅为静态笔记（未做运行时验证）。
+
 ## 查询方式
 
 可用 [`tools/query_sdk.py`](../tools/query_sdk.py) 直接查询上述条目，无需手动打开全量 JSON；查询/导出用法见 [`tools/README.zh-CN.md`](../tools/README.zh-CN.md)。用 `python tools/verify_manifest.py` 确认冻结文件未被改动。

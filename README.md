@@ -16,6 +16,7 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 - [Coverage chain and data boundaries](docs/CndaunTlessSDK1147_coverage_chain.md) — static layer map, evidence levels, measured numbers, and boundaries.
 - [No-effect troubleshooting index](docs/CndaunTlessSDK1147_no_effect_troubleshooting.md) — symptom-based static checks and runtime-verification boundaries.
 - [Static gap register](docs/CndaunTlessSDK1147_static_gap_register.md) — known static data gaps, blockers, and reasons.
+- [Native RVA anchors (curated IDA static notes)](docs/CndaunTlessSDK1147_native_rva_notes.md) — 11 curated client-binary RVA anchors from an external full IDA decompilation, with SDK relation and lookup tool; static only, no runtime verification.
 - [Dead code / UI activation investigation template](docs/CndaunTlessSDK1147_ui_activation_investigation.md) — checklist and evidence levels for "widget/change has no effect" investigations.
 - [Character data: skeleton, models, animations, body types](data/character/README.md) — static 1.14.7 asset parse: 434-bone player skeleton, 121 SkeletalMesh, 1,213 animation assets, 2 body-type rows, round-2 mesh geometry index (all 121 meshes, 373 LODs; external blobs).
 - [Fixed version and integrity check](#fixed-version-and-integrity-check)
@@ -67,8 +68,10 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 | `docs/CndaunTlessSDK1147_coverage_chain.zh-CN.md` | 13,848 | Coverage chain and data boundaries (简体中文) |
 | `docs/CndaunTlessSDK1147_no_effect_troubleshooting.md` | 17,321 | No-effect troubleshooting index (English) |
 | `docs/CndaunTlessSDK1147_no_effect_troubleshooting.zh-CN.md` | 15,809 | No-effect troubleshooting index (简体中文) |
-| `docs/CndaunTlessSDK1147_static_gap_register.md` | 3,734 | Known static gaps and blockers (English) |
-| `docs/CndaunTlessSDK1147_static_gap_register.zh-CN.md` | 3,582 | Known static gaps and blockers (简体中文) |
+| `docs/CndaunTlessSDK1147_static_gap_register.md` | 4,407 | Known static gaps and blockers (English) |
+| `docs/CndaunTlessSDK1147_static_gap_register.zh-CN.md` | 4,188 | Known static gaps and blockers (简体中文) |
+| `docs/CndaunTlessSDK1147_native_rva_notes.md` | 12,415 | Curated IDA native RVA anchors (11 entries) with SDK relation and boundaries (English) |
+| `docs/CndaunTlessSDK1147_native_rva_notes.zh-CN.md` | 11,901 | Curated IDA native RVA anchors (11 entries) with SDK relation and boundaries (简体中文) |
 | `docs/CndaunTlessSDK1147_ui_activation_investigation.md` | 4,615 | Dead code / UI activation investigation template (English) |
 | `docs/CndaunTlessSDK1147_ui_activation_investigation.zh-CN.md` | 4,287 | Dead code / UI activation investigation template (简体中文) |
 | `docs/CndaunTlessSDK1147_tmap_overrides_fmodel.json` | 44,704 | FModel TMap type overrides (469 property names, from jmap MapProperty) |
@@ -91,7 +94,7 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 | `data/character/geometry/geometry_index.json` | 359,489 | Round-2 mesh geometry index: all 121 SkeletalMesh (373 LODs, 1,561,447 vertices, 1,888,384 triangles, 2,393 morph-target entries); blobs outside repo |
 | `data/character/README.md` | 6,960 | Character data notes and boundaries (English) |
 | `data/character/README.zh-CN.md` | 7,118 | Character data notes and boundaries (简体中文) |
-| `MANIFEST.txt` | 2,855,578 | Bytes + SHA-256 for every other tracked file (integrity check) |
+| `MANIFEST.txt` | 2,856,249 | Bytes + SHA-256 for every other tracked file (integrity check) |
 
 ## Fixed version and integrity check
 
