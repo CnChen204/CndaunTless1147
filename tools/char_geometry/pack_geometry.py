@@ -203,7 +203,7 @@ def main():
             "blob_dir_note": "Blobs are NOT stored in this git repository; keep them in this external work directory (override --blob-dir / --blob-dir at verify time or re-run CharGeoExtract + pack_geometry.py).",
             "compression": "zlib (RFC1950), level 9",
             "single_blob_limit_bytes": SINGLE_BLOB_LIMIT,
-            "round": "round 1: 5 base player meshes (2 skins, 3 heads) + 1 hair, all LODs",
+            "round": "round 2: all 121 player meshes (5 basic player meshes + 116 hair), all LODs",
             "note": "Static parse of loose UE4.26 cooked assets via CUE4Parse; NOT runtime verified. Normals/tangents are decoded from FPackedNormal (8-bit normalised, ~0.0078 step). Skin weights are raw bytes (sum ~255) indexed into each mesh's ReferenceSkeleton (included in the container header). Morph delta struct '<Iffffff' = SourceIdx(u32), PositionDelta(xyz f32), TangentZDelta(xyz f32), 28 bytes. Morph LOD entries with delta_count=0 carry chunk=null (no chunk); in the female heads, 10 corrective/tongue/lip morph targets have LOD1/LOD2 delta SourceIdx values up to the LOD0 vertex count (cooked data quirk, preserved as-is; SourceIdx < LOD0 vertex count). Vertex colors are only present when has_vertex_colors=true. This index is small metadata; the per-vertex arrays live in the compressed blobs.",
             "models_source": "data/character/models.json (UAssetGUI JSON metadata); skeleton reference: data/character/skeleton.json",
         },

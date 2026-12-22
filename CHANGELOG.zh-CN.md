@@ -2,6 +2,17 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## 角色网格几何（全部 121 个网格，第二轮，2026-12-21）
+
+通过 CUE4Parse 从 `Archon_Player_0..3-WindowsClient.pak` 的松散 UE 4.26 cooked 资产静态提取 `models.json` 中全部 121 个玩家网格的 `SkeletalMesh` 几何；未改动任何生成 JSON、头文件、`split/` 或 `include/`；未做运行时验证：
+
+- 重新生成 `data/character/geometry/geometry_index.json`（359,489 B），覆盖全部 121 个网格（5 个基础玩家网格 + 116 个头发网格）：373 个 LOD、1,561,447 顶点、1,888,384 三角形、33 个网格共 2,393 条 morph-target 条目（4,206,612 条 delta）、109 个网格带顶点色
+- 外部 blob 位于 `E:\DaimtlessDX\char_geometry\blobs\`（不入库）：压缩后 133,950,282 B / 原始 259,489,943 B；第一轮 6 个 blob 已保留，重打包后字节一致；没有任何 `*.cndgeo` 或 blob 路径被跟踪
+- 2 组 `same_geometry_as`：`female_basic_head_1` → `female_basic_head_00`、`male_hair_03` → `female_hair_03`；每个成员都保留自己的 blob
+- 更新 `tools/char_geometry/`（`pack_geometry.py` 轮次标注；`verify_geometry.py`）：同几何组可任意多且恰好一个 canonical，同级骨架处理（`ponytail_skeleton` 按 `models.json` 骨名；`playerbanner_00_Skeleton` 容器子集对照 `skeleton.json`），修复 material-index 与 bbox 容差，并记录 FPackedNormal 占位法线/切线
+- 头发异常仅记录，未改 schema：`male_beard_00` LOD0 有 4 个顶点 y=742515.1875（x/z ±7.4352，bbox 在 float32 舍入内一致）；`female_hair_03`、`male_hair_03`、`male_hair_05`、`female_hair_29`、`male_hair_29` 共 9 个占位法线/切线事件（33 个顶点）；`male_bk_hair_02` 的骨架名 `playerbanner_00_Skeleton` 不在 `models.json` 的 `skeletons[]` 中；`male_hair_05_ponytail` 的 `ponytail_skeleton` 父级链未解析
+- `verify_geometry.py` 结果：`checked=68616 ok=68616 fail=0`；同步更新 `tools/char_geometry/README.md` / `.zh-CN.md`、`data/character/README.md` / `.zh-CN.md`、README 中英文索引与文件表，重新生成 `MANIFEST.txt`
+
 ## 角色网格几何（第一轮，2026-12-21）
 
 通过 CUE4Parse 从 `Archon_Player_0..3-WindowsClient.pak` 的松散 UE 4.26 cooked 角色资产静态提取 `SkeletalMesh` 几何；未改动任何生成 JSON、头文件、`split/` 或 `include/`；未做运行时验证：

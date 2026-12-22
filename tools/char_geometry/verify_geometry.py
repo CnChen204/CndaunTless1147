@@ -27,6 +27,10 @@ FORMAT_VERSION = 1
 HEADER_PREFIX = 16  # magic(8) + u32 version + u32 header_len
 DTYPE_SIZE = {"float32": 4, "uint32": 4, "uint16": 2, "uint8": 1, "delta28": 28}
 DELTA_STRUCT = struct.Struct("<Iffffff")
+# Decoded FPackedNormal placeholder observed in some cooked hair LODs: all three components equal (~1/255).
+VECTOR_PLACEHOLDER_COMPONENT = 0.003921628
+VECTOR_PLACEHOLDER_TOL = 2e-5
+VECTOR_PLACEHOLDER_EVENTS = []
 
 
 class Verifier(object):
@@ -57,6 +61,10 @@ def is_num(v):
 
 def approx(a, b, tol=1e-3):
     return abs(a - b) <= tol
+
+
+def approx_bbox(a, b):
+    return abs(a - b) <= 1e-2 + 1e-5 * max(abs(a), abs(b))
 
 
 def load_json(path):
@@ -213,15 +221,28 @@ def check_lod(v, mesh_name, lod_idx, lod, header, table):
         if bb_min and bb_max and len(bb_min) == 3 and len(bb_max) == 3 and n > 0:
             lo = [min(vals[i::3]) for i in range(3)]
             hi = [max(vals[i::3]) for i in range(3)]
-            same = all(approx(lo[i], bb_min[i], 1e-2) and approx(hi[i], bb_max[i], 1e-2) for i in range(3))
+            same = all(approx_bbox(lo[i], bb_min[i]) and approx_bbox(hi[i], bb_max[i]) for i in range(3))
             v.check(same, "lod", "%s lod%d bbox matches positions" % (mesh_name, lod_idx))
     for field, data in (("normals", normals), ("tangents", tangents)):
         if data is not None:
             vals = f32(data)
             v.check(all(math.isfinite(x) for x in vals), "lod", "%s lod%d %s finite" % (mesh_name, lod_idx, field))
-            unit = all(abs(math.sqrt(vals[i] ** 2 + vals[i + 1] ** 2 + vals[i + 2] ** 2) - 1.0) <= 0.05
-                       for i in range(0, len(vals), 3))
-            v.check(unit, "lod", "%s lod%d %s unit length (8-bit FPackedNormal tolerance)" % (mesh_name, lod_idx, field))
+            ph = 0
+            bad_nonph = 0
+            for i in range(0, len(vals), 3):
+                x, y, z = vals[i], vals[i + 1], vals[i + 2]
+                if abs(math.sqrt(x * x + y * y + z * z) - 1.0) <= 0.05:
+                    continue
+                if all(abs(c - VECTOR_PLACEHOLDER_COMPONENT) <= VECTOR_PLACEHOLDER_TOL for c in (x, y, z)):
+                    ph += 1
+                else:
+                    bad_nonph += 1
+            if ph:
+                VECTOR_PLACEHOLDER_EVENTS.append((mesh_name, lod_idx, field, ph))
+                print("anomaly vector-placeholder mesh=%s lod=%d field=%s vertices=%d" % (mesh_name, lod_idx, field, ph))
+            v.check(bad_nonph == 0, "lod",
+                    "%s lod%d %s unit length except recognized FPackedNormal placeholders (placeholder=%d, bad=%d)" %
+                    (mesh_name, lod_idx, field, ph, bad_nonph))
     if uvs is not None:
         v.check(all(math.isfinite(x) for x in f32(uvs)), "lod", "%s lod%d uvs finite" % (mesh_name, lod_idx))
 
@@ -281,7 +302,9 @@ def main():
     skeleton = load_json(args.skeleton)
     skel_bones = {b["name"]: b for b in skeleton.get("bones", [])}
     skel_by_index = skeleton.get("bones", [])
+    skel_name = skeleton.get("name") or (skeleton.get("asset_path") or "").split("/")[-1]
     model_by_path = {m["asset_path"]: m for m in models.get("meshes", [])}
+    models_skeletons = {s.get("name"): s for s in (models.get("skeletons") or [])}
 
     meta = index.get("_meta", {})
     v.check(meta.get("format") == "CNDGEO01", "meta", "index format CNDGEO01")
@@ -293,6 +316,11 @@ def main():
     loaded = {}
     cross_lod_refs = 0
     zero_delta_entries = 0
+    skel_modes = {"skeleton.json": 0, "skeleton.json subset": 0,
+                  "models.json bone_names": 0, "self-consistent only": 0}
+    skel_limitations = {"ponytail_parent_chain_unparsed": 0,
+                        "self_consistent_only": 0,
+                        "name_unmapped_subset_match": 0}
     for m in meshes:
         name = m.get("name") or "?"
         for key in ("asset_path", "source_package", "lod_count", "reference_bone_count", "materials",
@@ -324,6 +352,20 @@ def main():
         v.check(ref.get("bone_count") == len(bones) == m.get("reference_bone_count"), "skeleton",
                 "%s reference bone_count consistent" % name)
         v.check(len(poses) == len(bones), "skeleton", "%s poses length == bones length" % name)
+        model_s = model_by_path.get(m.get("asset_path"))
+        sk_name = ((model_s or {}).get("skeleton") or {}).get("name")
+        seen_names = set()
+        self_ok = True
+        for bi, b in enumerate(bones):
+            pi = b.get("parent", -1)
+            bn = b.get("name")
+            if not isinstance(bn, str) or bn == "" or bn in seen_names:
+                self_ok = False
+            seen_names.add(bn)
+            if not (isinstance(pi, int) and -1 <= pi < len(bones) and pi != bi):
+                self_ok = False
+        v.check(self_ok, "skeleton",
+                "%s reference skeleton structurally self-consistent (unique names, parent in range)" % name)
         bad_sk = []
         for b in bones:
             sb = skel_bones.get(b.get("name"))
@@ -337,9 +379,49 @@ def main():
                 spname = skel_by_index[spi]["name"] if 0 <= spi < len(skel_by_index) else None
                 if pname is None or spname is None or pname != spname:
                     bad_sk.append("%s parent %r != skeleton.json %r" % (b.get("name"), pname, spname))
-        v.check(not bad_sk, "skeleton",
-                "%s reference bones exist in skeleton.json with matching parents%s" %
-                (name, (" (" + "; ".join(bad_sk[:3]) + ")") if bad_sk else ""))
+        msk = models_skeletons.get(sk_name) or {}
+        msk_names = msk.get("bone_names_from_namemap")
+        if not msk_names and msk.get("bones"):
+            msk_names = [b.get("name") for b in msk.get("bones") or []]
+        cnames = [b.get("name") for b in bones]
+        if sk_name == skel_name:
+            sk_mode = "skeleton.json"
+            v.check(not bad_sk, "skeleton",
+                    "%s reference bones exist in skeleton.json with matching parents%s" %
+                    (name, (" (" + "; ".join(bad_sk[:3]) + ")") if bad_sk else ""))
+        elif msk_names:
+            sk_mode = "models.json bone_names"
+            v.check(len(cnames) == len(msk_names) and set(cnames) == set(msk_names), "skeleton",
+                    "%s reference bone names == models.json skeleton %s bone names" % (name, sk_name))
+            if msk.get("bones"):
+                msk_parent = {b.get("name"): b.get("parent") for b in msk.get("bones") or []}
+                bad_m = []
+                for bi, b in enumerate(bones):
+                    pi = b.get("parent", -1)
+                    pn = bones[pi].get("name") if 0 <= pi < len(bones) else None
+                    mp = msk_parent.get(b.get("name"))
+                    if mp is not None:
+                        mpn = cnames[mp] if 0 <= mp < len(cnames) else None
+                        if pn != mpn:
+                            bad_m.append("%s parent %r != models.json %r" % (b.get("name"), pn, mpn))
+                v.check(not bad_m, "skeleton",
+                        "%s reference parents == models.json skeleton %s%s" %
+                        (name, sk_name, (" (" + "; ".join(bad_m[:3]) + ")") if bad_m else ""))
+            else:
+                skel_limitations["ponytail_parent_chain_unparsed"] += 1
+                print("skeleton limitation: %s uses models.json skeleton %s bone names only; parent chain not parsed" % (name, sk_name))
+        elif not bad_sk:
+            sk_mode = "skeleton.json subset"
+            if sk_name != skel_name and sk_name not in models_skeletons:
+                skel_limitations["name_unmapped_subset_match"] += 1
+                print("skeleton note: %s skeleton name %r is not in models.json skeletons; container bones match skeleton.json subset" % (name, sk_name))
+            v.check(True, "skeleton",
+                    "%s reference bones exist in skeleton.json with matching parents" % name)
+        else:
+            sk_mode = "self-consistent only"
+            skel_limitations["self_consistent_only"] += 1
+            print("skeleton limitation: %s skeleton %r not in skeleton.json/models.json; container self-consistency only" % (name, sk_name))
+        skel_modes[sk_mode] += 1
         pose_ok = True
         for p in poses:
             tr = p.get("translation") or []
@@ -379,7 +461,7 @@ def main():
             }
             idx_lod = (m.get("lods") or [])[li] if li < len(m.get("lods") or []) else {}
             same = all(idx_lod.get(k) == val for k, val in hdr_check.items())
-            mat_indices = [s.get("material_index") for s in lod.get("sections") or []]
+            mat_indices = sorted({s.get("material_index") for s in lod.get("sections") or []})
             same = same and idx_lod.get("material_indices") == mat_indices
             bb_ok = True
             for k in ("bbox_min", "bbox_max"):
@@ -470,13 +552,13 @@ def main():
                     "%s same_geometry_as target %s is the canonical entry" % (name, other))
     for sig, group in by_sig.items():
         canon = [n for n in group if (entry_by_name.get(n) or {}).get("same_geometry_as") is None]
-        v.check(len(canon) >= 1, "same-geometry", "chunk signature group has a canonical entry: %r" % group)
-        v.check(len(group) <= 2, "same-geometry", "chunk signature group at most 2 containers: %r" % group)
+        v.check(len(canon) == 1, "same-geometry", "chunk signature group has exactly one canonical entry: %r" % (group,))
+        canonical = canon[0] if canon else None
         for n in group:
             if n in canon:
                 continue
-            v.check((entry_by_name.get(n) or {}).get("same_geometry_as") == canon[0], "same-geometry",
-                    "%s points at canonical %s" % (n, canon[0]))
+            v.check(canonical is not None and (entry_by_name.get(n) or {}).get("same_geometry_as") == canonical,
+                    "same-geometry", "%s points at canonical %r" % (n, canonical))
 
     print("checked=%d ok=%d fail=%d" % (v.checked, v.ok, v.fail))
     print("blob_dir=%s" % blob_dir)
@@ -488,6 +570,10 @@ def main():
         sum(m.get("morph_target_count", 0) for m in meshes),
     ))
     print("morph_zero_delta_chunkless_entries=%d morph_cross_lod_source_refs=%d" % (zero_delta_entries, cross_lod_refs))
+    print("skeleton_modes=%r" % (skel_modes,))
+    print("skeleton_limitations=%r" % (skel_limitations,))
+    print("vector_placeholder_events=%d vector_placeholder_vertices=%d" % (
+        len(VECTOR_PLACEHOLDER_EVENTS), sum(e[3] for e in VECTOR_PLACEHOLDER_EVENTS)))
     return 1 if v.fail else 0
 
 

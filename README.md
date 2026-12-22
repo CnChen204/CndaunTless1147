@@ -17,7 +17,7 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 - [No-effect troubleshooting index](docs/CndaunTlessSDK1147_no_effect_troubleshooting.md) — symptom-based static checks and runtime-verification boundaries.
 - [Static gap register](docs/CndaunTlessSDK1147_static_gap_register.md) — known static data gaps, blockers, and reasons.
 - [Dead code / UI activation investigation template](docs/CndaunTlessSDK1147_ui_activation_investigation.md) — checklist and evidence levels for "widget/change has no effect" investigations.
-- [Character data: skeleton, models, animations, body types](data/character/README.md) — static 1.14.7 asset parse: 434-bone player skeleton, 121 SkeletalMesh, 1,213 animation assets, 2 body-type rows, round-1 mesh geometry index (6 meshes; external blobs).
+- [Character data: skeleton, models, animations, body types](data/character/README.md) — static 1.14.7 asset parse: 434-bone player skeleton, 121 SkeletalMesh, 1,213 animation assets, 2 body-type rows, round-2 mesh geometry index (all 121 meshes, 373 LODs; external blobs).
 - [Fixed version and integrity check](#fixed-version-and-integrity-check)
 - [Quick lookup path](#quick-lookup-path)
 
@@ -88,9 +88,9 @@ A same-version, three-source merged SDK for Dauntless 1.14.7 (`rel-1.14.7-e3ba10
 | `data/character/bodytypes.json` | 2,820 | BodyTypeData_Type definition + bodytype_table rows (Masculine, Feminine) + bodytype_library exports |
 | `data/character/animations.json` | 3,029,030 | 1,213 animation assets under /Character/Player/Anims/ |
 | `data/character/models.json` | 813,631 | 121 SkeletalMesh + 2 Skeleton + 6 PhysicsAsset assets (LOD info, morph target names, material refs) |
-| `data/character/geometry/geometry_index.json` | 41,606 | Round-1 mesh geometry index: 6 SkeletalMesh (24 LODs, 71,910 vertices, 123,743 triangles, 841 morph-target entries); blobs outside repo |
-| `data/character/README.md` | 6,196 | Character data notes and boundaries (English) |
-| `data/character/README.zh-CN.md` | 6,281 | Character data notes and boundaries (简体中文) |
+| `data/character/geometry/geometry_index.json` | 359,489 | Round-2 mesh geometry index: all 121 SkeletalMesh (373 LODs, 1,561,447 vertices, 1,888,384 triangles, 2,393 morph-target entries); blobs outside repo |
+| `data/character/README.md` | 6,960 | Character data notes and boundaries (English) |
+| `data/character/README.zh-CN.md` | 7,118 | Character data notes and boundaries (简体中文) |
 | `MANIFEST.txt` | 2,855,578 | Bytes + SHA-256 for every other tracked file (integrity check) |
 
 ## Fixed version and integrity check

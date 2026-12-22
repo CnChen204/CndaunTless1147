@@ -2,6 +2,17 @@
 
 [English](CHANGELOG.md) | [简体中文](CHANGELOG.zh-CN.md)
 
+## Character mesh geometry, all 121 meshes (round 2, 2026-12-21)
+
+Static extraction of `SkeletalMesh` geometry for all 121 player meshes of `models.json` from loose UE 4.26 cooked assets of `Archon_Player_0..3-WindowsClient.pak` via CUE4Parse; no generated JSON, headers, `split/`, or `include/` changed; no runtime verification:
+
+- Re-generated `data/character/geometry/geometry_index.json` (359,489 B) with all 121 meshes (5 basic player meshes + 116 hair): 373 LODs, 1,561,447 vertices, 1,888,384 triangles, 2,393 morph-target entries across 33 meshes (4,206,612 deltas), 109 meshes with vertex colors
+- External blobs in `E:\DaimtlessDX\char_geometry\blobs\` (not committed): 133,950,282 compressed bytes / 259,489,943 raw bytes; the 6 round-1 blobs were retained and are byte-identical after repacking; no `*.cndgeo` or blob path is tracked
+- Two `same_geometry_as` pairs: `female_basic_head_1` → `female_basic_head_00` and `male_hair_03` → `female_hair_03`; both members keep their own blob
+- Updated `tools/char_geometry/` (`pack_geometry.py` round label; `verify_geometry.py`): same-geometry groups of any size with exactly one canonical, sibling skeleton handling (`ponytail_skeleton` by `models.json` bone names; `playerbanner_00_Skeleton` container subset vs `skeleton.json`), material-index and bbox tolerance fixes, and recorded FPackedNormal placeholder normals/tangents
+- Recorded hair anomalies without schema changes: `male_beard_00` LOD0 has 4 vertices at y=742515.1875 (x/z ±7.4352, bbox matches within float32 rounding); 9 placeholder normal/tangent events (33 vertices) across `female_hair_03`, `male_hair_03`, `male_hair_05`, `female_hair_29`, `male_hair_29`; `male_bk_hair_02` name `playerbanner_00_Skeleton` absent from `models.json` skeletons; `male_hair_05_ponytail` `ponytail_skeleton` parent chain not parsed
+- `verify_geometry.py` result: `checked=68616 ok=68616 fail=0`; updated `tools/char_geometry/README.md` / `.zh-CN.md`, `data/character/README.md` / `.zh-CN.md`, README EN/ZH index and file table, and regenerated `MANIFEST.txt`
+
 ## Character mesh geometry, round 1 (2026-12-21)
 
 Static extraction of `SkeletalMesh` geometry from loose UE 4.26 cooked character assets of `Archon_Player_0..3-WindowsClient.pak` via CUE4Parse; no generated JSON, headers, `split/`, or `include/` changed; no runtime verification:
